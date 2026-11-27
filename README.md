@@ -97,26 +97,38 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 All URIs are relative to *https://api.geekflare.com*
 
-| Class        | Method                                                  | HTTP request            | Description                                         |
-| ------------ | ------------------------------------------------------- | ----------------------- | --------------------------------------------------- |
-| _ApiToolApi_ | [**brand**](docs/ApiToolApi.md#brand)                   | **POST** /brand         | Get brand data for a domain                         |
-| _ApiToolApi_ | [**broken_link**](docs/ApiToolApi.md#broken_link)       | **POST** /brokenlink    | Check if a webpage contains broken links            |
-| _ApiToolApi_ | [**dns_record**](docs/ApiToolApi.md#dns_record)         | **POST** /dnsrecord     | Retrieve DNS records for a given domain             |
-| _ApiToolApi_ | [**dns_sec**](docs/ApiToolApi.md#dns_sec)               | **POST** /dnssec        | Check if DNSSEC is enabled for a domain             |
-| _ApiToolApi_ | [**lighthouse**](docs/ApiToolApi.md#lighthouse)         | **POST** /lighthouse    | Run Lighthouse audit on a website                   |
-| _ApiToolApi_ | [**load_time**](docs/ApiToolApi.md#load_time)           | **POST** /loadtime      | Measure the page load time for a given URL          |
-| _ApiToolApi_ | [**meta_scrape**](docs/ApiToolApi.md#meta_scrape)       | **POST** /metascraping  | Scrape a webpage meta with custom options           |
-| _ApiToolApi_ | [**mixed_content**](docs/ApiToolApi.md#mixed_content)   | **POST** /mixedcontent  | Check for mixed content on a site                   |
-| _ApiToolApi_ | [**mtr**](docs/ApiToolApi.md#mtr)                       | **POST** /mtr           | Perform MTR (My Traceroute) network diagnostic test |
-| _ApiToolApi_ | [**open_ports**](docs/ApiToolApi.md#open_ports)         | **POST** /openport      | Scan a website for open ports                       |
-| _ApiToolApi_ | [**ping**](docs/ApiToolApi.md#ping)                     | **POST** /ping          | Perform ICMP Ping test on a given URL or IP         |
-| _ApiToolApi_ | [**redirect_check**](docs/ApiToolApi.md#redirect_check) | **POST** /redirectcheck | Check the redirection chain of a given URL          |
-| _ApiToolApi_ | [**screenshot**](docs/ApiToolApi.md#screenshot)         | **POST** /screenshot    | Capture a full-page screenshot of a website         |
-| _ApiToolApi_ | [**search**](docs/ApiToolApi.md#search)                 | **POST** /search        | Search API for AI Agents &amp; LLMs                 |
-| _ApiToolApi_ | [**site_status**](docs/ApiToolApi.md#site_status)       | **POST** /up            | Check if a site is up or down                       |
-| _ApiToolApi_ | [**tls_scan**](docs/ApiToolApi.md#tls_scan)             | **POST** /tlsscan       | Perform TLS scan for a given domain                 |
-| _ApiToolApi_ | [**url2_pdf**](docs/ApiToolApi.md#url2_pdf)             | **POST** /url2pdf       | Capture a full-page Url2Pdf of a website            |
-| _ApiToolApi_ | [**web_scrape**](docs/ApiToolApi.md#web_scrape)         | **POST** /webscraping   | Scrape a webpage with custom options                |
+| Class        | Method                                                              | HTTP request                 | Description                                                     |
+| ------------ | ------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------- |
+| _ApiToolApi_ | [**brand**](docs/ApiToolApi.md#brand)                               | **POST** /brand              | Get brand data for a domain                                     |
+| _ApiToolApi_ | [**broken_link**](docs/ApiToolApi.md#broken_link)                   | **POST** /brokenlink         | Check if a webpage contains broken links                        |
+| _ApiToolApi_ | [**crawl_cancel_api**](docs/ApiToolApi.md#crawl_cancel_api)         | **POST** /crawl/{id}/cancel  | Cancel a running crawl                                          |
+| _ApiToolApi_ | [**crawl_download_api**](docs/ApiToolApi.md#crawl_download_api)     | **GET** /crawl/{id}/download | Get a ZIP of the crawled pages                                  |
+| _ApiToolApi_ | [**crawl_errors_api**](docs/ApiToolApi.md#crawl_errors_api)         | **GET** /crawl/{id}/errors   | List failed pages of a crawl with error details                 |
+| _ApiToolApi_ | [**crawl_list_api**](docs/ApiToolApi.md#crawl_list_api)             | **GET** /crawl               | List crawls                                                     |
+| _ApiToolApi_ | [**crawl_start_api**](docs/ApiToolApi.md#crawl_start_api)           | **POST** /crawl              | Start an asynchronous crawl                                     |
+| _ApiToolApi_ | [**crawl_status_api**](docs/ApiToolApi.md#crawl_status_api)         | **GET** /crawl/{id}          | Get crawl status, progress, timing and pages                    |
+| _ApiToolApi_ | [**crawl_sync_api**](docs/ApiToolApi.md#crawl_sync_api)             | **POST** /crawl/sync         | Crawl a small site and return page content in the same response |
+| _ApiToolApi_ | [**crawl_trace_api**](docs/ApiToolApi.md#crawl_trace_api)           | **GET** /crawl/{id}/trace    | Show how a URL was reached from the seed                        |
+| _ApiToolApi_ | [**crawl_webhooks_api**](docs/ApiToolApi.md#crawl_webhooks_api)     | **GET** /crawl/{id}/webhooks | List webhook deliveries for a crawl                             |
+| _ApiToolApi_ | [**dns_record**](docs/ApiToolApi.md#dns_record)                     | **POST** /dnsrecord          | Retrieve DNS records for a given domain                         |
+| _ApiToolApi_ | [**dns_sec**](docs/ApiToolApi.md#dns_sec)                           | **POST** /dnssec             | Check if DNSSEC is enabled for a domain                         |
+| _ApiToolApi_ | [**lighthouse**](docs/ApiToolApi.md#lighthouse)                     | **POST** /lighthouse         | Run Lighthouse audit on a website                               |
+| _ApiToolApi_ | [**load_time**](docs/ApiToolApi.md#load_time)                       | **POST** /loadtime           | Measure the page load time for a given URL                      |
+| _ApiToolApi_ | [**map_api**](docs/ApiToolApi.md#map_api)                           | **POST** /map                | Map the URLs of a website                                       |
+| _ApiToolApi_ | [**map_async_api**](docs/ApiToolApi.md#map_async_api)               | **POST** /map/async          | Start a map as a background job                                 |
+| _ApiToolApi_ | [**map_async_status_api**](docs/ApiToolApi.md#map_async_status_api) | **GET** /map/async/{id}      | Get map job status/result                                       |
+| _ApiToolApi_ | [**meta_scrape**](docs/ApiToolApi.md#meta_scrape)                   | **POST** /metascraping       | Scrape a webpage meta with custom options                       |
+| _ApiToolApi_ | [**mixed_content**](docs/ApiToolApi.md#mixed_content)               | **POST** /mixedcontent       | Check for mixed content on a site                               |
+| _ApiToolApi_ | [**mtr**](docs/ApiToolApi.md#mtr)                                   | **POST** /mtr                | Perform MTR (My Traceroute) network diagnostic test             |
+| _ApiToolApi_ | [**open_ports**](docs/ApiToolApi.md#open_ports)                     | **POST** /openport           | Scan a website for open ports                                   |
+| _ApiToolApi_ | [**ping**](docs/ApiToolApi.md#ping)                                 | **POST** /ping               | Perform ICMP Ping test on a given URL or IP                     |
+| _ApiToolApi_ | [**redirect_check**](docs/ApiToolApi.md#redirect_check)             | **POST** /redirectcheck      | Check the redirection chain of a given URL                      |
+| _ApiToolApi_ | [**screenshot**](docs/ApiToolApi.md#screenshot)                     | **POST** /screenshot         | Capture a full-page screenshot of a website                     |
+| _ApiToolApi_ | [**search**](docs/ApiToolApi.md#search)                             | **POST** /search             | Search API for AI Agents &amp; LLMs                             |
+| _ApiToolApi_ | [**site_status**](docs/ApiToolApi.md#site_status)                   | **POST** /up                 | Check if a site is up or down                                   |
+| _ApiToolApi_ | [**tls_scan**](docs/ApiToolApi.md#tls_scan)                         | **POST** /tlsscan            | Perform TLS scan for a given domain                             |
+| _ApiToolApi_ | [**url2_pdf**](docs/ApiToolApi.md#url2_pdf)                         | **POST** /url2pdf            | Capture a full-page Url2Pdf of a website                        |
+| _ApiToolApi_ | [**web_scrape**](docs/ApiToolApi.md#web_scrape)                     | **POST** /webscraping        | Scrape a webpage with custom options                            |
 
 ## Documentation For Models
 
@@ -142,8 +154,32 @@ All URIs are relative to *https://api.geekflare.com*
 - [BrokenLinkMetaDto](docs/BrokenLinkMetaDto.md)
 - [BrokenLinkResponseDto](docs/BrokenLinkResponseDto.md)
 - [BrokenLinkSummaryDto](docs/BrokenLinkSummaryDto.md)
+- [CrawlArchiveResponseDto](docs/CrawlArchiveResponseDto.md)
+- [CrawlCreditsDto](docs/CrawlCreditsDto.md)
+- [CrawlErrorDto](docs/CrawlErrorDto.md)
+- [CrawlErrorSummaryDto](docs/CrawlErrorSummaryDto.md)
+- [CrawlErrorsResponseDto](docs/CrawlErrorsResponseDto.md)
+- [CrawlJobResponseDto](docs/CrawlJobResponseDto.md)
+- [CrawlListResponseDto](docs/CrawlListResponseDto.md)
+- [CrawlPageDto](docs/CrawlPageDto.md)
+- [CrawlPaginationDto](docs/CrawlPaginationDto.md)
+- [CrawlStartRequestDto](docs/CrawlStartRequestDto.md)
+- [CrawlSyncDataDto](docs/CrawlSyncDataDto.md)
+- [CrawlSyncMetaDto](docs/CrawlSyncMetaDto.md)
+- [CrawlSyncPageDto](docs/CrawlSyncPageDto.md)
+- [CrawlSyncResponseDto](docs/CrawlSyncResponseDto.md)
+- [CrawlTimingDto](docs/CrawlTimingDto.md)
+- [CrawlTraceResponseDto](docs/CrawlTraceResponseDto.md)
+- [CrawlTraceStepDto](docs/CrawlTraceStepDto.md)
+- [CrawlWebhookInfoDto](docs/CrawlWebhookInfoDto.md)
 - [DefaultExtractionFieldDto](docs/DefaultExtractionFieldDto.md)
 - [DetectedServiceDto](docs/DetectedServiceDto.md)
+- [DiscoveredUrlDto](docs/DiscoveredUrlDto.md)
+- [DiscoveryDataDto](docs/DiscoveryDataDto.md)
+- [DiscoveryJobResponseDto](docs/DiscoveryJobResponseDto.md)
+- [DiscoveryMetaDto](docs/DiscoveryMetaDto.md)
+- [DiscoveryRequestDto](docs/DiscoveryRequestDto.md)
+- [DiscoveryResponseDto](docs/DiscoveryResponseDto.md)
 - [DnsMetaDto](docs/DnsMetaDto.md)
 - [DnsRecordDto](docs/DnsRecordDto.md)
 - [DnsRecordResponseDto](docs/DnsRecordResponseDto.md)
@@ -214,6 +250,19 @@ All URIs are relative to *https://api.geekflare.com*
 - [SearchRequestDto](docs/SearchRequestDto.md)
 - [SearchResponseDto](docs/SearchResponseDto.md)
 - [SearchResultItemDto](docs/SearchResultItemDto.md)
+- [SearchSerpDataDto](docs/SearchSerpDataDto.md)
+- [SearchSerpDataDtoAiOverview](docs/SearchSerpDataDtoAiOverview.md)
+- [SearchSerpDataDtoAiOverviewReferencesInner](docs/SearchSerpDataDtoAiOverviewReferencesInner.md)
+- [SearchSerpDataDtoGeneral](docs/SearchSerpDataDtoGeneral.md)
+- [SearchSerpDataDtoInput](docs/SearchSerpDataDtoInput.md)
+- [SearchSerpDataDtoNavigationInner](docs/SearchSerpDataDtoNavigationInner.md)
+- [SearchSerpDataDtoOrganicInner](docs/SearchSerpDataDtoOrganicInner.md)
+- [SearchSerpDataDtoOrganicInnerExtensionsInner](docs/SearchSerpDataDtoOrganicInnerExtensionsInner.md)
+- [SearchSerpDataDtoPagination](docs/SearchSerpDataDtoPagination.md)
+- [SearchSerpDataDtoPaginationPagesInner](docs/SearchSerpDataDtoPaginationPagesInner.md)
+- [SearchSerpDataDtoPeopleAlsoAskInner](docs/SearchSerpDataDtoPeopleAlsoAskInner.md)
+- [SearchSerpDataDtoRelatedInner](docs/SearchSerpDataDtoRelatedInner.md)
+- [SearchSerpResponseDto](docs/SearchSerpResponseDto.md)
 - [SelectorExtractionFieldDto](docs/SelectorExtractionFieldDto.md)
 - [SentimentAiPromptDto](docs/SentimentAiPromptDto.md)
 - [ServiceHealthResponseDto](docs/ServiceHealthResponseDto.md)
@@ -245,6 +294,9 @@ All URIs are relative to *https://api.geekflare.com*
 - [WebScrapeMetaDto](docs/WebScrapeMetaDto.md)
 - [WebScrapeResponseDto](docs/WebScrapeResponseDto.md)
 - [WebScrapeResponseDtoData](docs/WebScrapeResponseDtoData.md)
+- [WebhookDeliveriesResponseDto](docs/WebhookDeliveriesResponseDto.md)
+- [WebhookDeliveryDto](docs/WebhookDeliveryDto.md)
+- [WebhookPaginationDto](docs/WebhookPaginationDto.md)
 
 <a id="documentation-for-authorization"></a>
 
