@@ -22,21 +22,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LoadTimeMultiLocationMetaDto(BaseModel):
     """
     LoadTimeMultiLocationMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The tested URL", json_schema_extra={"examples": ["https://logi.com"]})
+    url: StrictStr = Field(description="The tested URL")
     test: TestMetaDto = Field(description="Metadata about the test execution")
-    target_countries: List[StrictStr] = Field(description="The full list of locations tested: the default US server plus every requested targetCountries entry", alias="targetCountries", json_schema_extra={"examples": [["us", "gb", "ca"]]})
-    follow_redirect: Optional[StrictBool] = Field(default=None, description="Indicates if redirects were followed during the test", alias="followRedirect", json_schema_extra={"examples": [True]})
+    target_countries: List[StrictStr] = Field(description="The full list of locations tested: the default US server plus every requested targetCountries entry", alias="targetCountries")
+    follow_redirect: Optional[StrictBool] = Field(default=None, description="Indicates if redirects were followed during the test", alias="followRedirect")
     __properties: ClassVar[List[str]] = ["url", "test", "targetCountries", "followRedirect"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,7 +46,8 @@ class LoadTimeMultiLocationMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

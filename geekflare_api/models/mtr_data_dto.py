@@ -21,27 +21,25 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class MtrDataDto(BaseModel):
     """
     MtrDataDto
     """ # noqa: E501
-    hop: Union[StrictFloat, StrictInt] = Field(description="Hop number in the traceroute path", json_schema_extra={"examples": [1]})
-    host: StrictStr = Field(description="Host IP or domain name at this hop", json_schema_extra={"examples": ["240.192.18.19"]})
-    asn: StrictStr = Field(description="Autonomous System Number (ASN) for the host", json_schema_extra={"examples": ["AS???"]})
-    loss: Union[StrictFloat, StrictInt] = Field(description="Packet loss percentage at this hop", json_schema_extra={"examples": [0]})
-    sent: Union[StrictFloat, StrictInt] = Field(description="Number of packets sent to this hop", json_schema_extra={"examples": [2]})
-    last: Union[StrictFloat, StrictInt] = Field(description="Last recorded round-trip time (RTT) in milliseconds", json_schema_extra={"examples": [0.28]})
-    avg: Union[StrictFloat, StrictInt] = Field(description="Average RTT across packets", json_schema_extra={"examples": [0.29]})
-    best: Union[StrictFloat, StrictInt] = Field(description="Best (lowest) RTT observed", json_schema_extra={"examples": [0.28]})
-    worst: Union[StrictFloat, StrictInt] = Field(description="Worst (highest) RTT observed", json_schema_extra={"examples": [0.3]})
-    std_dev: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of RTT measurements", alias="stdDev", json_schema_extra={"examples": [0.01]})
+    hop: Union[StrictFloat, StrictInt] = Field(description="Hop number in the traceroute path")
+    host: StrictStr = Field(description="Host IP or domain name at this hop")
+    asn: StrictStr = Field(description="Autonomous System Number (ASN) for the host")
+    loss: Union[StrictFloat, StrictInt] = Field(description="Packet loss percentage at this hop")
+    sent: Union[StrictFloat, StrictInt] = Field(description="Number of packets sent to this hop")
+    last: Union[StrictFloat, StrictInt] = Field(description="Last recorded round-trip time (RTT) in milliseconds")
+    avg: Union[StrictFloat, StrictInt] = Field(description="Average RTT across packets")
+    best: Union[StrictFloat, StrictInt] = Field(description="Best (lowest) RTT observed")
+    worst: Union[StrictFloat, StrictInt] = Field(description="Worst (highest) RTT observed")
+    std_dev: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of RTT measurements", alias="stdDev")
     __properties: ClassVar[List[str]] = ["hop", "host", "asn", "loss", "sent", "last", "avg", "best", "worst", "stdDev"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,7 +51,8 @@ class MtrDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

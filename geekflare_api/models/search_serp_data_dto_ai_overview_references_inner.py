@@ -21,21 +21,19 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class SearchSerpDataDtoAiOverviewReferencesInner(BaseModel):
     """
     SearchSerpDataDtoAiOverviewReferencesInner
     """ # noqa: E501
-    title: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["The Best Laptops Under $1,000 We've Tested for 2026 | PCMag"]})
-    url: Optional[StrictStr] = Field(default=None, description="Source URL. Can be null when Google doesn't expose one", json_schema_extra={"examples": ["https://www.pcmag.com/picks/best-laptops-under-1000"]})
-    source: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["PCMag"]})
+    title: Optional[StrictStr] = None
+    url: Optional[StrictStr] = Field(default=None, description="Source URL. Can be null when Google doesn't expose one")
+    source: Optional[StrictStr] = None
     snippet: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["title", "url", "source", "snippet"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,7 +45,8 @@ class SearchSerpDataDtoAiOverviewReferencesInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

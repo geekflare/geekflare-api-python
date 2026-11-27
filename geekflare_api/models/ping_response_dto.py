@@ -23,15 +23,14 @@ from geekflare_api.models.ping_data_dto import PingDataDto
 from geekflare_api.models.ping_meta_dto import PingMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class PingResponseDto(BaseModel):
     """
     PingResponseDto
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1788851167291]})
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
     meta: PingMetaDto = Field(description="Metadata about the Ping test execution")
     data: PingDataDto = Field(description="Ping result statistics")
     __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "meta", "data"]
@@ -44,8 +43,7 @@ class PingResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,7 +55,8 @@ class PingResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

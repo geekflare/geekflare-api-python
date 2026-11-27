@@ -1,0 +1,37 @@
+# DiscoveryDataDto
+
+
+## Properties
+
+Name | Type | Description | Notes
+------------ | ------------- | ------------- | -------------
+**urls** | [**List[DiscoveredUrlDto]**](DiscoveredUrlDto.md) |  | 
+**count** | **float** |  | 
+**failed_count** | **float** |  | 
+**elapsed_seconds** | **float** |  | 
+**partial** | **bool** |  | [default to False]
+**discovery_complete** | **bool** | Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count | [optional] [default to True]
+**confidence** | **str** | \&quot;high\&quot; once discoveryComplete is true; \&quot;low\&quot; while the count may still be a moving target | [optional] [default to 'high']
+**estimated_credits** | **float** | Estimated minimum credits a crawl of these URLs would cost. Counts only pages a crawl would scrape (status below 400) at the base per-page rate. Proxy surcharges are added at scrape time and are not included. | [optional] 
+**error** | **object** |  | [optional] 
+
+## Example
+
+```python
+from geekflare_api.models.discovery_data_dto import DiscoveryDataDto
+
+# TODO update the JSON string below
+json = "{}"
+# create an instance of DiscoveryDataDto from a JSON string
+discovery_data_dto_instance = DiscoveryDataDto.from_json(json)
+# print the JSON string representation of the object
+print(DiscoveryDataDto.to_json())
+
+# convert the object into a dict
+discovery_data_dto_dict = discovery_data_dto_instance.to_dict()
+# create an instance of DiscoveryDataDto from a dict
+discovery_data_dto_from_dict = DiscoveryDataDto.from_dict(discovery_data_dto_dict)
+```
+[[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
+
+

@@ -22,18 +22,17 @@ from typing import Any, ClassVar, Dict, List
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class BrandMetaDto(BaseModel):
     """
     BrandMetaDto
     """ # noqa: E501
-    domain: StrictStr = Field(description="The domain that was queried", json_schema_extra={"examples": ["stripe.com"]})
-    mode: StrictStr = Field(description="Mode requested", json_schema_extra={"examples": ["standard"]})
-    cached: StrictBool = Field(description="Whether this response was served from cache", json_schema_extra={"examples": [True]})
-    last_updated: StrictStr = Field(description="When the underlying data was last fetched/updated", alias="lastUpdated", json_schema_extra={"examples": ["2026-06-15T08:32:00Z"]})
-    data_age: StrictStr = Field(description="Human-readable age of the cached data", alias="dataAge", json_schema_extra={"examples": ["5d"]})
-    refresh_requested: StrictBool = Field(description="Whether a forced refresh was requested", alias="refreshRequested", json_schema_extra={"examples": [False]})
+    domain: StrictStr = Field(description="The domain that was queried")
+    mode: StrictStr = Field(description="Mode requested")
+    cached: StrictBool = Field(description="Whether this response was served from cache")
+    last_updated: StrictStr = Field(description="When the underlying data was last fetched/updated", alias="lastUpdated")
+    data_age: StrictStr = Field(description="Human-readable age of the cached data", alias="dataAge")
+    refresh_requested: StrictBool = Field(description="Whether a forced refresh was requested", alias="refreshRequested")
     test: TestMetaDto = Field(description="Test details object")
     __properties: ClassVar[List[str]] = ["domain", "mode", "cached", "lastUpdated", "dataAge", "refreshRequested", "test"]
 
@@ -45,8 +44,7 @@ class BrandMetaDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,7 +56,8 @@ class BrandMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

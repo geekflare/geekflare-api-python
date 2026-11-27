@@ -130,11 +130,11 @@
                     "proxyCountry": "gb"
                   }
                 },
-                "withProxyAuto": {
-                  "summary": "Proxy on demand (auto)",
+                "withoutProxy": {
+                  "summary": "Never use a proxy",
                   "value": {
                     "url": "https://example.com",
-                    "proxyMode": "auto"
+                    "proxyMode": "false"
                   }
                 },
                 "withTemplate": {
@@ -174,7 +174,7 @@
                         "stealth": false,
                         "waitTime": 0,
                         "extractionMode": "default",
-                        "proxyMode": "false",
+                        "proxyMode": "auto",
                         "proxyUsed": false,
                         "test": { "id": "abc123" }
                       },
@@ -198,7 +198,7 @@
                         "waitTime": 1,
                         "extractionMode": "template",
                         "template": "contact",
-                        "proxyMode": "false",
+                        "proxyMode": "auto",
                         "proxyUsed": false,
                         "test": { "id": "8f3a07aa-8b8d-4f21-b0d6-706d3fea5dc0" }
                       },
@@ -284,7 +284,7 @@
                         "waitTime": 1,
                         "extractionMode": "template",
                         "template": "product",
-                        "proxyMode": "false",
+                        "proxyMode": "auto",
                         "proxyUsed": false,
                         "test": { "id": "22c8fcbf-dcf9-42e5-aaec-a0a3df4b334a" }
                       },
@@ -2328,6 +2328,499 @@
         "summary": "Get brand data for a domain",
         "tags": ["api-tool"]
       }
+    },
+    "/map": {
+      "post": {
+        "operationId": "mapApi",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscoveryRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Map completed successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseErrorResponseDto"
+                },
+                "example": {
+                  "timestamp": 1700000000000,
+                  "apiStatus": "failure",
+                  "apiCode": 400,
+                  "message": "INVALID_URL",
+                  "details": "The URL must be a valid HTTP or HTTPS URL."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Map the URLs of a website",
+        "tags": ["api-tool"]
+      }
+    },
+    "/map/async": {
+      "post": {
+        "operationId": "mapAsyncApi",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/DiscoveryRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "Map job queued",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryJobResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseErrorResponseDto"
+                },
+                "example": {
+                  "timestamp": 1700000000000,
+                  "apiStatus": "failure",
+                  "apiCode": 400,
+                  "message": "INVALID_URL",
+                  "details": "The URL must be a valid HTTP or HTTPS URL."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start a map as a background job",
+        "tags": ["api-tool"]
+      }
+    },
+    "/map/async/{id}": {
+      "get": {
+        "operationId": "mapAsyncStatusApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job status/result",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DiscoveryJobResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get map job status/result",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/sync": {
+      "post": {
+        "operationId": "crawlSyncApi",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrawlStartRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlSyncResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseErrorResponseDto"
+                },
+                "example": {
+                  "timestamp": 1700000000000,
+                  "apiStatus": "failure",
+                  "apiCode": 400,
+                  "message": "INVALID_URL",
+                  "details": "The URL must be a valid HTTP or HTTPS URL."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Crawl a small site and return page content in the same response",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl": {
+      "post": {
+        "operationId": "crawlStartApi",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CrawlStartRequestDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlJobResponseDto"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid URL.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BaseErrorResponseDto"
+                },
+                "example": {
+                  "timestamp": 1700000000000,
+                  "apiStatus": "failure",
+                  "apiCode": 400,
+                  "message": "INVALID_URL",
+                  "details": "The URL must be a valid HTTP or HTTPS URL."
+                }
+              }
+            }
+          }
+        },
+        "summary": "Start an asynchronous crawl",
+        "tags": ["api-tool"]
+      },
+      "get": {
+        "operationId": "crawlListApi",
+        "parameters": [
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "status",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlListResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List crawls",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/{id}": {
+      "get": {
+        "operationId": "crawlStatusApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlJobResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get crawl status, progress, timing and pages",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/{id}/errors": {
+      "get": {
+        "operationId": "crawlErrorsApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "errorType",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlErrorsResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List failed pages of a crawl with error details",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/{id}/trace": {
+      "get": {
+        "operationId": "crawlTraceApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "url",
+            "required": true,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlTraceResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Show how a URL was reached from the seed",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/{id}/cancel": {
+      "post": {
+        "operationId": "crawlCancelApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlJobResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Cancel a running crawl",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/{id}/webhooks": {
+      "get": {
+        "operationId": "crawlWebhooksApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "offset",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          },
+          {
+            "name": "limit",
+            "required": false,
+            "in": "query",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WebhookDeliveriesResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "List webhook deliveries for a crawl",
+        "tags": ["api-tool"]
+      }
+    },
+    "/crawl/{id}/download": {
+      "get": {
+        "operationId": "crawlDownloadApi",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "retry",
+            "required": false,
+            "in": "query",
+            "description": "Set to true to rebuild after a failed build",
+            "schema": {}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlArchiveResponseDto"
+                }
+              }
+            }
+          },
+          "202": {
+            "description": "Archive is being built. Call again shortly.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CrawlArchiveResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Get a ZIP of the crawled pages",
+        "tags": ["api-tool"]
+      }
     }
   },
   "components": {
@@ -2839,8 +3332,8 @@
             "description": "Whether to render JavaScript. If omitted, rendering is automatic: the page is fetched without a browser first, and JavaScript is only rendered if the page needs it. Set explicitly to true or false to force rendering on or off."
           },
           "proxyMode": {
-            "description": "Controls when a proxy is used. `false` doesn't use a proxy (default), `auto` tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.",
-            "default": false,
+            "description": "Controls when a proxy is used. `auto` (default) tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy, `false` never uses one. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.",
+            "default": "auto",
             "oneOf": [
               {
                 "type": "boolean",
@@ -2965,7 +3458,7 @@
             ]
           },
           "aiPrompt": {
-            "description": "Ask AI to extract or analyze the scraped page. Always runs against the Markdown of the page regardless of the format field. Adds +7 credits on top of the base scraping cost.",
+            "description": "Ask AI to extract or analyze the scraped page. Always runs against the Markdown of the page regardless of the format field. Costs 8 credits per request in total.",
             "oneOf": [
               {
                 "$ref": "#/components/schemas/PromptAiPromptDto"
@@ -3144,8 +3637,8 @@
           },
           "proxyMode": {
             "type": "string",
-            "description": "Proxy mode requested for this request, echoed as a string (\"false\", \"auto\", or \"true\")",
-            "example": "false"
+            "description": "Proxy mode requested for this request, echoed as a string (\"auto\", \"true\", or \"false\")",
+            "example": "auto"
           },
           "proxyUsed": {
             "type": "boolean",
@@ -3235,7 +3728,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -3346,7 +3839,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -3700,7 +4193,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -3799,7 +4292,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -3931,7 +4424,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -4086,7 +4579,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -4325,7 +4818,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -4482,7 +4975,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -4895,7 +5388,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -5232,7 +5725,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1787223157468
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -5484,7 +5977,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -5607,7 +6100,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -5768,7 +6261,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -5916,7 +6409,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -6038,7 +6531,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -6144,6 +6637,16 @@
             "description": "Number of URLs scraped",
             "example": 3
           },
+          "scrapedCount": {
+            "type": "number",
+            "description": "Number of result pages whose content was successfully scraped and billed",
+            "example": 3
+          },
+          "device": {
+            "type": "string",
+            "description": "Device the search was run as",
+            "example": "desktop"
+          },
           "test": {
             "description": "Test metadata",
             "allOf": [
@@ -6161,6 +6664,7 @@
           "time",
           "scrape",
           "scrapeLimit",
+          "device",
           "test"
         ]
       },
@@ -6211,7 +6715,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -6268,7 +6772,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -6299,7 +6803,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -6328,7 +6832,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -6392,7 +6896,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -7382,7 +7886,7 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1788851167291
+            "example": 1793778962863
           },
           "apiStatus": {
             "type": "string",
@@ -7494,6 +7998,1064 @@
           }
         },
         "required": ["timestamp", "apiStatus", "apiCode", "message", "services"]
+      },
+      "DiscoveryRequestDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target URL",
+            "example": "https://example.com"
+          },
+          "maxDepth": {
+            "type": "number",
+            "default": 3,
+            "description": "Max hops from the seed URL"
+          },
+          "maxPages": {
+            "type": "number",
+            "default": 500
+          },
+          "includeExternal": {
+            "type": "boolean",
+            "default": false
+          },
+          "allowPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "denyPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeout": {
+            "type": "number",
+            "default": 99
+          },
+          "webhookUrl": {
+            "type": "string",
+            "description": "HTTPS URL that receives job events. Only used by async jobs."
+          }
+        },
+        "required": ["url"]
+      },
+      "DiscoveryMetaDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "maxDepth": {
+            "type": "number"
+          },
+          "maxPages": {
+            "type": "number"
+          },
+          "includeExternal": {
+            "type": "boolean"
+          },
+          "test": {
+            "description": "Test details object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestMetaDto"
+              }
+            ]
+          }
+        },
+        "required": ["url", "maxDepth", "maxPages", "includeExternal", "test"]
+      },
+      "DiscoveredUrlDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "object",
+            "nullable": true
+          },
+          "depth": {
+            "type": "number"
+          }
+        },
+        "required": ["url", "status", "depth"]
+      },
+      "DiscoveryDataDto": {
+        "type": "object",
+        "properties": {
+          "urls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiscoveredUrlDto"
+            }
+          },
+          "count": {
+            "type": "number"
+          },
+          "failedCount": {
+            "type": "number"
+          },
+          "elapsedSeconds": {
+            "type": "number"
+          },
+          "partial": {
+            "type": "boolean",
+            "default": false
+          },
+          "discoveryComplete": {
+            "type": "boolean",
+            "description": "Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count",
+            "default": true
+          },
+          "confidence": {
+            "type": "string",
+            "description": "\"high\" once discoveryComplete is true; \"low\" while the count may still be a moving target",
+            "enum": ["low", "medium", "high"],
+            "default": "high"
+          },
+          "estimatedCredits": {
+            "type": "number",
+            "description": "Estimated minimum credits a crawl of these URLs would cost. Counts only pages a crawl would scrape (status below 400) at the base per-page rate. Proxy surcharges are added at scrape time and are not included."
+          },
+          "error": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "urls",
+          "count",
+          "failedCount",
+          "elapsedSeconds",
+          "partial"
+        ]
+      },
+      "DiscoveryResponseDto": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "number",
+            "description": "Timestamp of the request in milliseconds",
+            "example": 1793778962863
+          },
+          "apiStatus": {
+            "type": "string",
+            "description": "API status message",
+            "example": "success",
+            "enum": ["success", "failure"]
+          },
+          "apiCode": {
+            "type": "number",
+            "description": "API status code",
+            "example": 200
+          },
+          "message": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/DiscoveryMetaDto"
+          },
+          "data": {
+            "$ref": "#/components/schemas/DiscoveryDataDto"
+          }
+        },
+        "required": [
+          "timestamp",
+          "apiStatus",
+          "apiCode",
+          "message",
+          "meta",
+          "data"
+        ]
+      },
+      "DiscoveryJobResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["queued", "running", "completed", "failed", "cancelled"]
+          },
+          "count": {
+            "type": "number"
+          },
+          "failedCount": {
+            "type": "number"
+          },
+          "partial": {
+            "type": "boolean"
+          },
+          "urls": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DiscoveredUrlDto"
+            }
+          },
+          "estimatedCredits": {
+            "type": "number",
+            "description": "Estimated minimum credits a crawl of the discovered URLs would cost. Present once the job is completed. Proxy surcharges are not included."
+          },
+          "error": {
+            "type": "object",
+            "nullable": true
+          },
+          "credits": {
+            "type": "number",
+            "description": "Credits charged for this discovery job"
+          },
+          "startedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "completedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "webhookSecret": {
+            "type": "string",
+            "description": "Signing secret. Returned once, when the job is created."
+          }
+        },
+        "required": ["id", "status"]
+      },
+      "CrawlStartRequestDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "Target URL",
+            "example": "https://example.com"
+          },
+          "maxDepth": {
+            "type": "number",
+            "default": 3,
+            "description": "Max hops from the seed URL"
+          },
+          "maxPages": {
+            "type": "number",
+            "default": 500
+          },
+          "includeExternal": {
+            "type": "boolean",
+            "default": false
+          },
+          "allowPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "denyPatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "timeout": {
+            "type": "number",
+            "default": 99
+          },
+          "webhookUrl": {
+            "type": "string",
+            "description": "HTTPS URL that receives job events. Only used by async jobs."
+          },
+          "device": {
+            "type": "string",
+            "description": "Device type to emulate. Defaults to desktop.",
+            "example": "desktop",
+            "enum": ["desktop", "mobile"],
+            "default": "desktop"
+          },
+          "blockAds": {
+            "type": "boolean",
+            "description": "Whether to block ads",
+            "example": true,
+            "default": true
+          },
+          "renderJS": {
+            "type": "boolean",
+            "description": "Whether to render JavaScript",
+            "example": true,
+            "default": true
+          },
+          "proxyCountry": {
+            "type": "string",
+            "description": "Proxy country code to route the request",
+            "example": "us"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["markdown", "html"],
+            "default": "markdown"
+          },
+          "maxRetries": {
+            "type": "number",
+            "default": 1,
+            "description": "Retries per page before it is counted as failed"
+          },
+          "proxyMode": {
+            "type": "string",
+            "enum": ["auto", "true", "false"],
+            "default": "false",
+            "description": "Pages that succeed through a proxy cost extra credits"
+          },
+          "webhookEvents": {
+            "type": "array",
+            "description": "Defaults to started, on_hold, resumed, completed, failed and cancelled. Add crawl.page for one call per page.",
+            "items": {
+              "type": "string",
+              "enum": [
+                "crawl.started",
+                "crawl.page",
+                "crawl.on_hold",
+                "crawl.resumed",
+                "crawl.completed",
+                "crawl.failed",
+                "crawl.cancelled"
+              ]
+            }
+          }
+        },
+        "required": ["url"]
+      },
+      "CrawlSyncMetaDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "maxDepth": {
+            "type": "number"
+          },
+          "maxPages": {
+            "type": "number"
+          },
+          "includeExternal": {
+            "type": "boolean"
+          },
+          "format": {
+            "type": "string",
+            "enum": ["markdown", "html"]
+          },
+          "test": {
+            "description": "Test details object",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/TestMetaDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "url",
+          "maxDepth",
+          "maxPages",
+          "includeExternal",
+          "format",
+          "test"
+        ]
+      },
+      "CrawlSyncPageDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "on_hold",
+              "completed",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "depth": {
+            "type": "number"
+          },
+          "httpStatusCode": {
+            "type": "object",
+            "nullable": true,
+            "description": "The target site's HTTP status. A 404 here is still a successful scrape."
+          },
+          "contentUrl": {
+            "type": "object",
+            "nullable": true,
+            "description": "Temporary signed link to the page content. Call GET /crawl/{id} again for a fresh link. Null once the content has expired."
+          },
+          "durationMs": {
+            "type": "object",
+            "nullable": true
+          },
+          "error": {
+            "type": "object",
+            "nullable": true
+          },
+          "proxyUsed": {
+            "type": "boolean",
+            "description": "Whether a proxy was needed to scrape this page"
+          },
+          "credits": {
+            "type": "number",
+            "description": "Credits charged for this page"
+          },
+          "content": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": ["url", "status", "depth"]
+      },
+      "CrawlSyncDataDto": {
+        "type": "object",
+        "properties": {
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrawlSyncPageDto"
+            }
+          },
+          "totalDiscovered": {
+            "type": "number"
+          },
+          "completedPages": {
+            "type": "number"
+          },
+          "failedPages": {
+            "type": "number"
+          },
+          "elapsedSeconds": {
+            "type": "number"
+          },
+          "partial": {
+            "type": "boolean",
+            "description": "True if the page cap, discovery budget, sync time budget or credit balance cut the crawl short"
+          },
+          "estimatedCredits": {
+            "type": "number"
+          },
+          "creditsConsumed": {
+            "type": "number",
+            "description": "Credits charged for this crawl, including proxy surcharges"
+          }
+        },
+        "required": [
+          "pages",
+          "totalDiscovered",
+          "completedPages",
+          "failedPages",
+          "elapsedSeconds",
+          "partial",
+          "estimatedCredits",
+          "creditsConsumed"
+        ]
+      },
+      "CrawlSyncResponseDto": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "number",
+            "description": "Timestamp of the request in milliseconds",
+            "example": 1793778962863
+          },
+          "apiStatus": {
+            "type": "string",
+            "description": "API status message",
+            "example": "success",
+            "enum": ["success", "failure"]
+          },
+          "apiCode": {
+            "type": "number",
+            "description": "API status code",
+            "example": 200
+          },
+          "message": {
+            "type": "string"
+          },
+          "meta": {
+            "$ref": "#/components/schemas/CrawlSyncMetaDto"
+          },
+          "data": {
+            "$ref": "#/components/schemas/CrawlSyncDataDto"
+          }
+        },
+        "required": [
+          "timestamp",
+          "apiStatus",
+          "apiCode",
+          "message",
+          "meta",
+          "data"
+        ]
+      },
+      "CrawlTimingDto": {
+        "type": "object",
+        "properties": {
+          "startedAt": {
+            "type": "object",
+            "nullable": true
+          },
+          "elapsedMs": {
+            "type": "number"
+          },
+          "avgMsPerPage": {
+            "type": "object",
+            "nullable": true,
+            "description": "Rolling average over the last 50 completed pages"
+          },
+          "throughputPagesPerSec": {
+            "type": "object",
+            "nullable": true,
+            "description": "Finished pages divided by the elapsed time of the job"
+          },
+          "estimatedRemainingMs": {
+            "type": "object",
+            "nullable": true
+          },
+          "estimatedCompletionAt": {
+            "type": "object",
+            "nullable": true
+          },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          }
+        },
+        "required": ["elapsedMs", "confidence"]
+      },
+      "CrawlCreditsDto": {
+        "type": "object",
+        "properties": {
+          "estimated": {
+            "type": "number",
+            "description": "Scraping cost of all discovered pages at the same per-page rate as /webscraping. Proxy surcharges are added as pages complete. A crawl is not charged for mapping the site."
+          },
+          "consumed": {
+            "type": "number",
+            "description": "Credits actually charged so far, including proxy surcharges"
+          }
+        },
+        "required": ["estimated", "consumed"]
+      },
+      "CrawlPageDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "on_hold",
+              "completed",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "depth": {
+            "type": "number"
+          },
+          "httpStatusCode": {
+            "type": "object",
+            "nullable": true,
+            "description": "The target site's HTTP status. A 404 here is still a successful scrape."
+          },
+          "contentUrl": {
+            "type": "object",
+            "nullable": true,
+            "description": "Temporary signed link to the page content. Call GET /crawl/{id} again for a fresh link. Null once the content has expired."
+          },
+          "durationMs": {
+            "type": "object",
+            "nullable": true
+          },
+          "error": {
+            "type": "object",
+            "nullable": true
+          },
+          "proxyUsed": {
+            "type": "boolean",
+            "description": "Whether a proxy was needed to scrape this page"
+          },
+          "credits": {
+            "type": "number",
+            "description": "Credits charged for this page"
+          }
+        },
+        "required": ["url", "status", "depth"]
+      },
+      "CrawlPaginationDto": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": ["limit", "offset", "total"]
+      },
+      "WebhookDeliveryDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Sent as the X-Geekflare-Delivery header and as the event id. Use it to de-duplicate."
+          },
+          "event": {
+            "type": "string",
+            "enum": [
+              "crawl.started",
+              "crawl.page",
+              "crawl.on_hold",
+              "crawl.resumed",
+              "crawl.completed",
+              "crawl.failed",
+              "crawl.cancelled",
+              "map.completed",
+              "map.failed"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["pending", "delivered", "failed"]
+          },
+          "attempts": {
+            "type": "number"
+          },
+          "lastHttpStatus": {
+            "type": "object",
+            "nullable": true
+          },
+          "lastError": {
+            "type": "object",
+            "nullable": true
+          },
+          "nextAttemptAt": {
+            "type": "object",
+            "nullable": true
+          },
+          "deliveredAt": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": ["id", "event", "status", "attempts", "createdAt"]
+      },
+      "CrawlWebhookInfoDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "deliveries": {
+            "description": "The most recent deliveries with their attempts and errors. Use GET /crawl/{id}/webhooks for the full history.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookDeliveryDto"
+            }
+          }
+        },
+        "required": ["url", "events", "deliveries"]
+      },
+      "CrawlJobResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "on_hold",
+              "completed",
+              "failed",
+              "cancelled"
+            ],
+            "description": "on_hold means the crawl is paused: credits ran out or billing is unavailable (it continues by itself when credits are added and fails if holdExpiresAt passes first), or it is paused for maintenance and continues by itself afterwards (holdReason maintenance, no holdExpiresAt). The pages scraped so far stay available."
+          },
+          "url": {
+            "type": "string"
+          },
+          "totalPages": {
+            "type": "number"
+          },
+          "completedPages": {
+            "type": "number"
+          },
+          "failedPages": {
+            "type": "number",
+            "description": "Always present and never subtracted from totalPages"
+          },
+          "discoveryComplete": {
+            "type": "boolean",
+            "description": "True once discovery has finished and totalPages is final"
+          },
+          "discoveryPartial": {
+            "type": "boolean",
+            "description": "True if discovery was cut off by maxPages or its time budget"
+          },
+          "timing": {
+            "$ref": "#/components/schemas/CrawlTimingDto"
+          },
+          "credits": {
+            "$ref": "#/components/schemas/CrawlCreditsDto"
+          },
+          "pages": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrawlPageDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CrawlPaginationDto"
+          },
+          "holdReason": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["credits", "billing", "maintenance", "resuming"],
+            "description": "Why the crawl is on hold. Null otherwise."
+          },
+          "holdExpiresAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "While on hold: when the crawl fails if credits have not been added. Null otherwise."
+          },
+          "expiresAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "When the pages and the ZIP of the crawl are deleted. Set once the crawl has finished. The job record is kept."
+          },
+          "contentStatus": {
+            "type": "string",
+            "enum": ["available", "expired"],
+            "description": "expired once the pages and the ZIP have been deleted: contentUrl is then null and the ZIP can no longer be built."
+          },
+          "linkExpiresAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "When the contentUrl links in this response stop working. Never later than expiresAt."
+          },
+          "webhook": {
+            "description": "Present when the crawl has a webhookUrl.",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/CrawlWebhookInfoDto"
+              }
+            ]
+          },
+          "error": {
+            "type": "object",
+            "nullable": true
+          },
+          "createdAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "completedAt": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "webhookSecret": {
+            "type": "string",
+            "description": "Signing secret. Returned once, when the job is created."
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "url",
+          "totalPages",
+          "completedPages",
+          "failedPages",
+          "discoveryComplete",
+          "discoveryPartial",
+          "credits",
+          "contentStatus"
+        ]
+      },
+      "CrawlListResponseDto": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrawlJobResponseDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CrawlPaginationDto"
+          }
+        },
+        "required": ["items", "pagination"]
+      },
+      "CrawlErrorSummaryDto": {
+        "type": "object",
+        "properties": {
+          "errorType": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          }
+        },
+        "required": ["errorType", "count"]
+      },
+      "CrawlErrorDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "depth": {
+            "type": "number"
+          },
+          "errorType": {
+            "type": "object",
+            "nullable": true
+          },
+          "errorMessage": {
+            "type": "object",
+            "nullable": true
+          },
+          "httpStatusCode": {
+            "type": "object",
+            "nullable": true
+          },
+          "retryCount": {
+            "type": "number"
+          },
+          "proxyUsed": {
+            "type": "boolean"
+          },
+          "durationMs": {
+            "type": "object",
+            "nullable": true
+          },
+          "failedAt": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": [
+          "url",
+          "depth",
+          "errorType",
+          "errorMessage",
+          "retryCount",
+          "proxyUsed"
+        ]
+      },
+      "CrawlErrorsResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "on_hold",
+              "completed",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "crawlError": {
+            "type": "object",
+            "nullable": true,
+            "description": "Crawl-level error, for example credits exhausted or no pages discovered"
+          },
+          "totalFailed": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrawlErrorSummaryDto"
+            }
+          },
+          "errors": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrawlErrorDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/CrawlPaginationDto"
+          }
+        },
+        "required": [
+          "id",
+          "status",
+          "totalFailed",
+          "summary",
+          "errors",
+          "pagination"
+        ]
+      },
+      "CrawlTraceStepDto": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "depth": {
+            "type": "number"
+          },
+          "discoveredVia": {
+            "type": "string",
+            "nullable": true,
+            "enum": ["seed", "html", "sitemap", "text"],
+            "description": "How this URL was first found: the seed, an HTML link, a sitemap entry or a link in a text/markdown file"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "queued",
+              "running",
+              "on_hold",
+              "completed",
+              "failed",
+              "cancelled"
+            ]
+          },
+          "httpStatusCode": {
+            "type": "object",
+            "nullable": true
+          }
+        },
+        "required": ["url", "depth", "status"]
+      },
+      "CrawlTraceResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "url": {
+            "type": "string"
+          },
+          "found": {
+            "type": "boolean",
+            "description": "False if the URL is not part of this crawl"
+          },
+          "complete": {
+            "type": "boolean",
+            "description": "False if the chain back to the seed could not be fully reconstructed, for example for crawls started before tracing existed"
+          },
+          "path": {
+            "description": "Seed first, requested URL last. Shows the first link that led to each page, not every link.",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CrawlTraceStepDto"
+            }
+          },
+          "page": {
+            "$ref": "#/components/schemas/CrawlPageDto"
+          }
+        },
+        "required": ["id", "url", "found", "complete", "path"]
+      },
+      "WebhookPaginationDto": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "offset": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": ["limit", "offset", "total"]
+      },
+      "WebhookDeliveriesResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "Id of the crawl or map job these deliveries belong to"
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WebhookDeliveryDto"
+            }
+          },
+          "pagination": {
+            "$ref": "#/components/schemas/WebhookPaginationDto"
+          }
+        },
+        "required": ["id", "items", "pagination"]
+      },
+      "CrawlArchiveResponseDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["building", "ready", "failed"]
+          },
+          "downloadUrl": {
+            "type": "object",
+            "nullable": true,
+            "description": "Temporary link to the ZIP. Present when status is ready."
+          },
+          "linkExpiresAt": {
+            "type": "object",
+            "nullable": true,
+            "description": "When downloadUrl stops working. Call the endpoint again for a fresh link."
+          },
+          "availableUntil": {
+            "type": "object",
+            "nullable": true,
+            "description": "When the archive is deleted. This is the end of the crawl retention period; after it the endpoint answers 410."
+          },
+          "sizeBytes": {
+            "type": "object",
+            "nullable": true
+          },
+          "error": {
+            "type": "object",
+            "nullable": true,
+            "description": "Why the build failed. Call with retry=true to try again."
+          }
+        },
+        "required": ["id", "status"]
       }
     }
   }

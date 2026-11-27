@@ -23,19 +23,18 @@ from geekflare_api.models.open_port_meta_dto import OpenPortMetaDto
 from geekflare_api.models.port_service_detection_result_dto import PortServiceDetectionResultDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class OpenPortResponseDto(BaseModel):
     """
     OpenPortResponseDto
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1788851167291]})
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
     meta: OpenPortMetaDto = Field(description="Metadata about the request")
     data: List[Union[StrictFloat, StrictInt]] = Field(description="List of open ports found")
     services: Optional[List[PortServiceDetectionResultDto]] = Field(default=None, description="Service/version detection results, present only when detectServices was requested and succeeded")
-    services_error: Optional[StrictStr] = Field(default=None, description="Present only when detectServices was requested but could not complete (e.g. nmap error/timeout) — the port list in `data` is still accurate regardless", alias="servicesError", json_schema_extra={"examples": ["Service detection could not complete for this target; the port list above is still accurate."]})
+    services_error: Optional[StrictStr] = Field(default=None, description="Present only when detectServices was requested but could not complete (e.g. nmap error/timeout) — the port list in `data` is still accurate regardless", alias="servicesError")
     __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "meta", "data", "services", "servicesError"]
 
     @field_validator('api_status')
@@ -46,8 +45,7 @@ class OpenPortResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,7 +57,8 @@ class OpenPortResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

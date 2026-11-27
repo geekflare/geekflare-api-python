@@ -6,10 +6,22 @@ Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**brand**](ApiToolApi.md#brand) | **POST** /brand | Get brand data for a domain
 [**broken_link**](ApiToolApi.md#broken_link) | **POST** /brokenlink | Check if a webpage contains broken links
+[**crawl_cancel_api**](ApiToolApi.md#crawl_cancel_api) | **POST** /crawl/{id}/cancel | Cancel a running crawl
+[**crawl_download_api**](ApiToolApi.md#crawl_download_api) | **GET** /crawl/{id}/download | Get a ZIP of the crawled pages
+[**crawl_errors_api**](ApiToolApi.md#crawl_errors_api) | **GET** /crawl/{id}/errors | List failed pages of a crawl with error details
+[**crawl_list_api**](ApiToolApi.md#crawl_list_api) | **GET** /crawl | List crawls
+[**crawl_start_api**](ApiToolApi.md#crawl_start_api) | **POST** /crawl | Start an asynchronous crawl
+[**crawl_status_api**](ApiToolApi.md#crawl_status_api) | **GET** /crawl/{id} | Get crawl status, progress, timing and pages
+[**crawl_sync_api**](ApiToolApi.md#crawl_sync_api) | **POST** /crawl/sync | Crawl a small site and return page content in the same response
+[**crawl_trace_api**](ApiToolApi.md#crawl_trace_api) | **GET** /crawl/{id}/trace | Show how a URL was reached from the seed
+[**crawl_webhooks_api**](ApiToolApi.md#crawl_webhooks_api) | **GET** /crawl/{id}/webhooks | List webhook deliveries for a crawl
 [**dns_record**](ApiToolApi.md#dns_record) | **POST** /dnsrecord | Retrieve DNS records for a given domain
 [**dns_sec**](ApiToolApi.md#dns_sec) | **POST** /dnssec | Check if DNSSEC is enabled for a domain
 [**lighthouse**](ApiToolApi.md#lighthouse) | **POST** /lighthouse | Run Lighthouse audit on a website
 [**load_time**](ApiToolApi.md#load_time) | **POST** /loadtime | Measure the page load time for a given URL
+[**map_api**](ApiToolApi.md#map_api) | **POST** /map | Map the URLs of a website
+[**map_async_api**](ApiToolApi.md#map_async_api) | **POST** /map/async | Start a map as a background job
+[**map_async_status_api**](ApiToolApi.md#map_async_status_api) | **GET** /map/async/{id} | Get map job status/result
 [**meta_scrape**](ApiToolApi.md#meta_scrape) | **POST** /metascraping | Scrape a webpage meta with custom options
 [**mixed_content**](ApiToolApi.md#mixed_content) | **POST** /mixedcontent | Check for mixed content on a site
 [**mtr**](ApiToolApi.md#mtr) | **POST** /mtr | Perform MTR (My Traceroute) network diagnostic test
@@ -184,6 +196,726 @@ Name | Type | Description  | Notes
 **200** | Successfully checked for broken links |  -  |
 **400** | Invalid URL. |  -  |
 **422** | Unable to connect to the target website. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_cancel_api**
+> CrawlJobResponseDto crawl_cancel_api(id)
+
+Cancel a running crawl
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_job_response_dto import CrawlJobResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+
+    try:
+        # Cancel a running crawl
+        api_response = api_instance.crawl_cancel_api(id)
+        print("The response of ApiToolApi->crawl_cancel_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_cancel_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+
+### Return type
+
+[**CrawlJobResponseDto**](CrawlJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_download_api**
+> CrawlArchiveResponseDto crawl_download_api(id, retry=retry)
+
+Get a ZIP of the crawled pages
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_archive_response_dto import CrawlArchiveResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+    retry = None # object | Set to true to rebuild after a failed build (optional)
+
+    try:
+        # Get a ZIP of the crawled pages
+        api_response = api_instance.crawl_download_api(id, retry=retry)
+        print("The response of ApiToolApi->crawl_download_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_download_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **retry** | [**object**](.md)| Set to true to rebuild after a failed build | [optional] 
+
+### Return type
+
+[**CrawlArchiveResponseDto**](CrawlArchiveResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**202** | Archive is being built. Call again shortly. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_errors_api**
+> CrawlErrorsResponseDto crawl_errors_api(id, offset=offset, limit=limit, error_type=error_type)
+
+List failed pages of a crawl with error details
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_errors_response_dto import CrawlErrorsResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+    offset = None # object |  (optional)
+    limit = None # object |  (optional)
+    error_type = None # object |  (optional)
+
+    try:
+        # List failed pages of a crawl with error details
+        api_response = api_instance.crawl_errors_api(id, offset=offset, limit=limit, error_type=error_type)
+        print("The response of ApiToolApi->crawl_errors_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_errors_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **offset** | [**object**](.md)|  | [optional] 
+ **limit** | [**object**](.md)|  | [optional] 
+ **error_type** | [**object**](.md)|  | [optional] 
+
+### Return type
+
+[**CrawlErrorsResponseDto**](CrawlErrorsResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_list_api**
+> CrawlListResponseDto crawl_list_api(offset=offset, limit=limit, status=status)
+
+List crawls
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_list_response_dto import CrawlListResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    offset = None # object |  (optional)
+    limit = None # object |  (optional)
+    status = None # object |  (optional)
+
+    try:
+        # List crawls
+        api_response = api_instance.crawl_list_api(offset=offset, limit=limit, status=status)
+        print("The response of ApiToolApi->crawl_list_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_list_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **offset** | [**object**](.md)|  | [optional] 
+ **limit** | [**object**](.md)|  | [optional] 
+ **status** | [**object**](.md)|  | [optional] 
+
+### Return type
+
+[**CrawlListResponseDto**](CrawlListResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_start_api**
+> CrawlJobResponseDto crawl_start_api(crawl_start_request_dto)
+
+Start an asynchronous crawl
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_job_response_dto import CrawlJobResponseDto
+from geekflare_api.models.crawl_start_request_dto import CrawlStartRequestDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    crawl_start_request_dto = geekflare_api.CrawlStartRequestDto() # CrawlStartRequestDto | 
+
+    try:
+        # Start an asynchronous crawl
+        api_response = api_instance.crawl_start_api(crawl_start_request_dto)
+        print("The response of ApiToolApi->crawl_start_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_start_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **crawl_start_request_dto** | [**CrawlStartRequestDto**](CrawlStartRequestDto.md)|  | 
+
+### Return type
+
+[**CrawlJobResponseDto**](CrawlJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** |  |  -  |
+**400** | Invalid URL. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_status_api**
+> CrawlJobResponseDto crawl_status_api(id, offset=offset, limit=limit)
+
+Get crawl status, progress, timing and pages
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_job_response_dto import CrawlJobResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+    offset = None # object |  (optional)
+    limit = None # object |  (optional)
+
+    try:
+        # Get crawl status, progress, timing and pages
+        api_response = api_instance.crawl_status_api(id, offset=offset, limit=limit)
+        print("The response of ApiToolApi->crawl_status_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_status_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **offset** | [**object**](.md)|  | [optional] 
+ **limit** | [**object**](.md)|  | [optional] 
+
+### Return type
+
+[**CrawlJobResponseDto**](CrawlJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_sync_api**
+> CrawlSyncResponseDto crawl_sync_api(crawl_start_request_dto)
+
+Crawl a small site and return page content in the same response
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_start_request_dto import CrawlStartRequestDto
+from geekflare_api.models.crawl_sync_response_dto import CrawlSyncResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    crawl_start_request_dto = geekflare_api.CrawlStartRequestDto() # CrawlStartRequestDto | 
+
+    try:
+        # Crawl a small site and return page content in the same response
+        api_response = api_instance.crawl_sync_api(crawl_start_request_dto)
+        print("The response of ApiToolApi->crawl_sync_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_sync_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **crawl_start_request_dto** | [**CrawlStartRequestDto**](CrawlStartRequestDto.md)|  | 
+
+### Return type
+
+[**CrawlSyncResponseDto**](CrawlSyncResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+**400** | Invalid URL. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_trace_api**
+> CrawlTraceResponseDto crawl_trace_api(id, url)
+
+Show how a URL was reached from the seed
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.crawl_trace_response_dto import CrawlTraceResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+    url = None # object | 
+
+    try:
+        # Show how a URL was reached from the seed
+        api_response = api_instance.crawl_trace_api(id, url)
+        print("The response of ApiToolApi->crawl_trace_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_trace_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **url** | [**object**](.md)|  | 
+
+### Return type
+
+[**CrawlTraceResponseDto**](CrawlTraceResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **crawl_webhooks_api**
+> WebhookDeliveriesResponseDto crawl_webhooks_api(id, offset=offset, limit=limit)
+
+List webhook deliveries for a crawl
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.webhook_deliveries_response_dto import WebhookDeliveriesResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+    offset = None # object |  (optional)
+    limit = None # object |  (optional)
+
+    try:
+        # List webhook deliveries for a crawl
+        api_response = api_instance.crawl_webhooks_api(id, offset=offset, limit=limit)
+        print("The response of ApiToolApi->crawl_webhooks_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->crawl_webhooks_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+ **offset** | [**object**](.md)|  | [optional] 
+ **limit** | [**object**](.md)|  | [optional] 
+
+### Return type
+
+[**WebhookDeliveriesResponseDto**](WebhookDeliveriesResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** |  |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -516,6 +1248,241 @@ Name | Type | Description  | Notes
 **400** | Invalid URL. |  -  |
 **422** | Unable to connect to the target website. |  -  |
 **500** | Failed to measure page load time. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **map_api**
+> DiscoveryResponseDto map_api(discovery_request_dto)
+
+Map the URLs of a website
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.discovery_request_dto import DiscoveryRequestDto
+from geekflare_api.models.discovery_response_dto import DiscoveryResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    discovery_request_dto = geekflare_api.DiscoveryRequestDto() # DiscoveryRequestDto | 
+
+    try:
+        # Map the URLs of a website
+        api_response = api_instance.map_api(discovery_request_dto)
+        print("The response of ApiToolApi->map_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->map_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **discovery_request_dto** | [**DiscoveryRequestDto**](DiscoveryRequestDto.md)|  | 
+
+### Return type
+
+[**DiscoveryResponseDto**](DiscoveryResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Map completed successfully |  -  |
+**400** | Invalid URL. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **map_async_api**
+> DiscoveryJobResponseDto map_async_api(discovery_request_dto)
+
+Start a map as a background job
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.discovery_job_response_dto import DiscoveryJobResponseDto
+from geekflare_api.models.discovery_request_dto import DiscoveryRequestDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    discovery_request_dto = geekflare_api.DiscoveryRequestDto() # DiscoveryRequestDto | 
+
+    try:
+        # Start a map as a background job
+        api_response = api_instance.map_async_api(discovery_request_dto)
+        print("The response of ApiToolApi->map_async_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->map_async_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **discovery_request_dto** | [**DiscoveryRequestDto**](DiscoveryRequestDto.md)|  | 
+
+### Return type
+
+[**DiscoveryJobResponseDto**](DiscoveryJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**202** | Map job queued |  -  |
+**400** | Invalid URL. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **map_async_status_api**
+> DiscoveryJobResponseDto map_async_status_api(id)
+
+Get map job status/result
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.discovery_job_response_dto import DiscoveryJobResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | 
+
+    try:
+        # Get map job status/result
+        api_response = api_instance.map_async_status_api(id)
+        print("The response of ApiToolApi->map_async_status_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->map_async_status_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**|  | 
+
+### Return type
+
+[**DiscoveryJobResponseDto**](DiscoveryJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Job status/result |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

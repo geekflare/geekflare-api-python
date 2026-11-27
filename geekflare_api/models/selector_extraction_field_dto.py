@@ -21,22 +21,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class SelectorExtractionFieldDto(BaseModel):
     """
     SelectorExtractionFieldDto
     """ # noqa: E501
-    name: StrictStr = Field(description="Field name in the extracted JSON", json_schema_extra={"examples": ["title"]})
-    selector: StrictStr = Field(description="Selector or XPath to extract value", json_schema_extra={"examples": ["h1.product-title"]})
-    type: StrictStr = Field(description="Type of data to extract", json_schema_extra={"examples": ["text"]})
-    attribute: Optional[StrictStr] = Field(default=None, description="If type=attr, specify attribute name", json_schema_extra={"examples": ["href"]})
+    name: StrictStr = Field(description="Field name in the extracted JSON")
+    selector: StrictStr = Field(description="Selector or XPath to extract value")
+    type: StrictStr = Field(description="Type of data to extract")
+    attribute: Optional[StrictStr] = Field(default=None, description="If type=attr, specify attribute name")
     fields: Optional[List[SelectorExtractionFieldDto]] = Field(default=None, description="Nested fields")
     __properties: ClassVar[List[str]] = ["name", "selector", "type", "attribute", "fields"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,7 +46,8 @@ class SelectorExtractionFieldDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

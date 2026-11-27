@@ -23,28 +23,27 @@ from geekflare_api.models.extraction_schema_dto import ExtractionSchemaDto
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class WebScrapeMetaDto(BaseModel):
     """
     WebScrapeMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The target URL that was scraped", json_schema_extra={"examples": ["https://example.com"]})
-    device: StrictStr = Field(description="Device type used", json_schema_extra={"examples": ["desktop"]})
-    format: List[StrictStr] = Field(description="Output format(s) of the result", json_schema_extra={"examples": [["html-llm"]]})
-    file_output: StrictBool = Field(description="Whether to get response in file format", alias="fileOutput", json_schema_extra={"examples": [False]})
-    block_ads: StrictBool = Field(description="Whether ads were blocked", alias="blockAds", json_schema_extra={"examples": [True]})
-    render_js: StrictBool = Field(description="Whether JavaScript was rendered for this request (resolved automatically unless explicitly set)", alias="renderJS", json_schema_extra={"examples": [True]})
-    stealth: StrictBool = Field(description="Whether stealth mode was enabled", json_schema_extra={"examples": [False]})
-    proxy_mode: StrictStr = Field(description="Proxy mode requested for this request, echoed as a string (\"false\", \"auto\", or \"true\")", alias="proxyMode", json_schema_extra={"examples": ["false"]})
-    proxy_used: StrictBool = Field(description="Whether a proxy was actually used for this request. When proxyMode is `auto`, this depends on whether the site blocked the initial request.", alias="proxyUsed", json_schema_extra={"examples": [False]})
-    wait_time: Union[StrictFloat, StrictInt] = Field(description="Seconds to wait after page load before capturing content. Helps bypass lazy-loaded content and bot checks.", alias="waitTime", json_schema_extra={"examples": [2.5]})
+    url: StrictStr = Field(description="The target URL that was scraped")
+    device: StrictStr = Field(description="Device type used")
+    format: List[StrictStr] = Field(description="Output format(s) of the result")
+    file_output: StrictBool = Field(description="Whether to get response in file format", alias="fileOutput")
+    block_ads: StrictBool = Field(description="Whether ads were blocked", alias="blockAds")
+    render_js: StrictBool = Field(description="Whether JavaScript was rendered for this request (resolved automatically unless explicitly set)", alias="renderJS")
+    stealth: StrictBool = Field(description="Whether stealth mode was enabled")
+    proxy_mode: StrictStr = Field(description="Proxy mode requested for this request, echoed as a string (\"auto\", \"true\", or \"false\")", alias="proxyMode")
+    proxy_used: StrictBool = Field(description="Whether a proxy was actually used for this request. When proxyMode is `auto`, this depends on whether the site blocked the initial request.", alias="proxyUsed")
+    wait_time: Union[StrictFloat, StrictInt] = Field(description="Seconds to wait after page load before capturing content. Helps bypass lazy-loaded content and bot checks.", alias="waitTime")
     proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country used, if any", alias="proxyCountry")
-    extraction_mode: StrictStr = Field(description="Extraction mode used for this request. When an extraction mode is requested, the result is returned as JSON.", alias="extractionMode", json_schema_extra={"examples": ["default"]})
-    template: Optional[StrictStr] = Field(default=None, description="Extraction template used, if extractionMode was `template`", json_schema_extra={"examples": ["product"]})
+    extraction_mode: StrictStr = Field(description="Extraction mode used for this request. When an extraction mode is requested, the result is returned as JSON.", alias="extractionMode")
+    template: Optional[StrictStr] = Field(default=None, description="Extraction template used, if extractionMode was `template`")
     extraction_schema: ExtractionSchemaDto = Field(description="Extraction schema (optional in default mode, required in css/xpath)", alias="extractionSchema")
     test: TestMetaDto = Field(description="Test details object")
-    ai_prompt_type: Optional[StrictStr] = Field(default=None, description="The aiPrompt.type used for this request, if any", alias="aiPromptType", json_schema_extra={"examples": ["prompt"]})
+    ai_prompt_type: Optional[StrictStr] = Field(default=None, description="The aiPrompt.type used for this request, if any", alias="aiPromptType")
     __properties: ClassVar[List[str]] = ["url", "device", "format", "fileOutput", "blockAds", "renderJS", "stealth", "proxyMode", "proxyUsed", "waitTime", "proxyCountry", "extractionMode", "template", "extractionSchema", "test", "aiPromptType"]
 
     @field_validator('device')
@@ -73,8 +72,7 @@ class WebScrapeMetaDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -86,7 +84,8 @@ class WebScrapeMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

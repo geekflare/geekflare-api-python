@@ -24,16 +24,15 @@ from geekflare_api.models.load_time_multi_location_meta_dto import LoadTimeMulti
 from geekflare_api.models.load_time_multi_location_response_dto_summary import LoadTimeMultiLocationResponseDtoSummary
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LoadTimeMultiLocationResponseDto(BaseModel):
     """
     Returned instead of LoadTimeResponseDto when `targetCountries` is set on the request
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1787223157468]})
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
-    message: StrictStr = Field(description="Overall summary of reachability across all tested locations", json_schema_extra={"examples": ["Reachable from all 3 tested locations."]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
+    message: StrictStr = Field(description="Overall summary of reachability across all tested locations")
     meta: LoadTimeMultiLocationMetaDto = Field(description="Metadata about the multi-location test")
     summary: LoadTimeMultiLocationResponseDtoSummary
     locations: List[LoadTimeLocationResultDto] = Field(description="Per-location test results, including the default US server test")
@@ -47,8 +46,7 @@ class LoadTimeMultiLocationResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,7 +58,8 @@ class LoadTimeMultiLocationResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

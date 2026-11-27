@@ -21,18 +21,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class TestMetaDto(BaseModel):
     """
     TestMetaDto
     """ # noqa: E501
-    id: StrictStr = Field(description="Unique test identifier", json_schema_extra={"examples": ["mxqx9v9y0742lap6altwdteqd28t23nq"]})
+    id: StrictStr = Field(description="Unique test identifier")
     __properties: ClassVar[List[str]] = ["id"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,7 +42,8 @@ class TestMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

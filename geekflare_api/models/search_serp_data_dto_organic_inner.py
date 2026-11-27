@@ -22,27 +22,25 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.search_serp_data_dto_organic_inner_extensions_inner import SearchSerpDataDtoOrganicInnerExtensionsInner
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class SearchSerpDataDtoOrganicInner(BaseModel):
     """
     SearchSerpDataDtoOrganicInner
     """ # noqa: E501
-    link: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["https://recruiterflow.com/"]})
-    source: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["Recruiterflow"]})
-    display_link: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["https://recruiterflow.com"]})
-    title: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["Recruiterflow - Best AI-Native ATS & CRM for Executive ..."]})
-    description: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["Recruiterflow is the best AI-Native ATS & CRM software for executive search firms..."]})
+    link: Optional[StrictStr] = None
+    source: Optional[StrictStr] = None
+    display_link: Optional[StrictStr] = None
+    title: Optional[StrictStr] = None
+    description: Optional[StrictStr] = None
     snippet_highlighted_words: Optional[List[StrictStr]] = Field(default=None, description="Portions of the snippet Google highlights")
     extensions: Optional[List[SearchSerpDataDtoOrganicInnerExtensionsInner]] = Field(default=None, description="Extra info shown with the result, such as a date")
     icon: Optional[StrictStr] = Field(default=None, description="Site icon as a data URI")
-    rank: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Position within this section", json_schema_extra={"examples": [1]})
-    global_rank: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Position across the whole results page", json_schema_extra={"examples": [1]})
+    rank: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Position within this section")
+    global_rank: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Position across the whole results page")
     __properties: ClassVar[List[str]] = ["link", "source", "display_link", "title", "description", "snippet_highlighted_words", "extensions", "icon", "rank", "global_rank"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,7 +52,8 @@ class SearchSerpDataDtoOrganicInner(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

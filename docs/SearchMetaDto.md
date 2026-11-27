@@ -18,6 +18,8 @@ Name | Type | Description | Notes
 **format** | **str** | Output format requested | [optional] 
 **scrape** | **bool** | Whether URL scraping was enabled | 
 **scrape_limit** | **float** | Number of URLs scraped | 
+**scraped_count** | **float** | Number of result pages whose content was successfully scraped and billed | [optional] 
+**device** | **str** | Device the search was run as | 
 **test** | [**TestMetaDto**](TestMetaDto.md) | Test metadata | 
 
 ## Example

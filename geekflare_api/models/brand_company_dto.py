@@ -22,19 +22,18 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.brand_location_dto import BrandLocationDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class BrandCompanyDto(BaseModel):
     """
     LLM-synthesized company intelligence. Only present when mode is `enriched`. Coverage depends on public information available for the domain — not every field is populated for every site.
     """ # noqa: E501
-    founded_year: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Year the company was founded", alias="foundedYear", json_schema_extra={"examples": [2012]})
-    employees_range: Optional[StrictStr] = Field(default=None, description="Approximate employee headcount range", alias="employeesRange", json_schema_extra={"examples": ["1-10"]})
-    revenue_range: Optional[StrictStr] = Field(default=None, description="Approximate annual revenue range", alias="revenueRange", json_schema_extra={"examples": ["<$1M"]})
+    founded_year: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Year the company was founded", alias="foundedYear")
+    employees_range: Optional[StrictStr] = Field(default=None, description="Approximate employee headcount range", alias="employeesRange")
+    revenue_range: Optional[StrictStr] = Field(default=None, description="Approximate annual revenue range", alias="revenueRange")
     kind: Optional[StrictStr] = None
-    industry: Optional[StrictStr] = Field(default=None, description="Primary industry or category the company operates in", json_schema_extra={"examples": ["Business/Productivity Software"]})
+    industry: Optional[StrictStr] = Field(default=None, description="Primary industry or category the company operates in")
     location: Optional[BrandLocationDto] = None
-    stock_ticker: Optional[StrictStr] = Field(default=None, description="Stock ticker symbol, present when kind is PUBLICLY_TRADED", alias="stockTicker", json_schema_extra={"examples": ["NASDAQ:DBX"]})
+    stock_ticker: Optional[StrictStr] = Field(default=None, description="Stock ticker symbol, present when kind is PUBLICLY_TRADED", alias="stockTicker")
     summary: Optional[StrictStr] = None
     target_audience: Optional[StrictStr] = Field(default=None, alias="targetAudience")
     target_audience_segments: Optional[List[StrictStr]] = Field(default=None, alias="targetAudienceSegments")
@@ -64,8 +63,7 @@ class BrandCompanyDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -77,7 +75,8 @@ class BrandCompanyDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -21,20 +21,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class RedirectHopDto(BaseModel):
     """
     RedirectHopDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The URL at this hop", json_schema_extra={"examples": ["http://example.com/"]})
-    status: Union[StrictFloat, StrictInt] = Field(description="HTTP status code at this hop", json_schema_extra={"examples": [301]})
-    headers: List[StrictStr] = Field(description="Response headers", json_schema_extra={"examples": [[{"name": "location", "value": "https://example.com/"}, {"name": "date", "value": "Mon, 29 Aug 2022 07:17:31 GMT"}]]})
+    url: StrictStr = Field(description="The URL at this hop")
+    status: Union[StrictFloat, StrictInt] = Field(description="HTTP status code at this hop")
+    headers: List[StrictStr] = Field(description="Response headers")
     __properties: ClassVar[List[str]] = ["url", "status", "headers"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,7 +44,8 @@ class RedirectHopDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

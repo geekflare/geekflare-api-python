@@ -1,6 +1,6 @@
 # WebScrapeDtoProxyMode
 
-Controls when a proxy is used. `false` doesn't use a proxy (default), `auto` tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.
+Controls when a proxy is used. `auto` (default) tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy, `false` never uses one. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.
 
 ## Properties
 

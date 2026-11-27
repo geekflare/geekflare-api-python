@@ -22,22 +22,20 @@ from typing import Any, ClassVar, Dict, List, Optional
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LoadTimeMetaDto(BaseModel):
     """
     LoadTimeMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The tested URL", json_schema_extra={"examples": ["https://example.com"]})
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country used for the test", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
-    follow_redirect: Optional[StrictBool] = Field(default=None, description="Indicates if redirects were followed during the test", alias="followRedirect", json_schema_extra={"examples": [True]})
-    redirected_url: StrictStr = Field(description="Final URL after redirection (if any)", alias="redirectedURL", json_schema_extra={"examples": ["https://example.com/"]})
+    url: StrictStr = Field(description="The tested URL")
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country used for the test", alias="proxyCountry")
+    follow_redirect: Optional[StrictBool] = Field(default=None, description="Indicates if redirects were followed during the test", alias="followRedirect")
+    redirected_url: StrictStr = Field(description="Final URL after redirection (if any)", alias="redirectedURL")
     test: TestMetaDto = Field(description="Metadata about the test execution")
     __properties: ClassVar[List[str]] = ["url", "proxyCountry", "followRedirect", "redirectedURL", "test"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,7 +47,8 @@ class LoadTimeMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

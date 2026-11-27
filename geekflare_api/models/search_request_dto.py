@@ -22,27 +22,26 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class SearchRequestDto(BaseModel):
     """
     SearchRequestDto
     """ # noqa: E501
-    query: Annotated[str, Field(strict=True, max_length=2048)] = Field(description="Search query", json_schema_extra={"examples": ["best running shoes"]})
-    limit: Optional[Union[Annotated[float, Field(le=100, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = Field(default=10, description="Number of results", json_schema_extra={"examples": [10]})
-    time: Optional[StrictStr] = Field(default='any', description="Time filter (h, d, w, m, y or h2, d7, etc.)", json_schema_extra={"examples": ["d"]})
-    location: Optional[StrictStr] = Field(default='us', description="Country code (ISO alpha-2). Can be combined with `city` for city-level targeting; when `city` is set, it takes priority.", json_schema_extra={"examples": ["us"]})
-    device: Optional[StrictStr] = Field(default='desktop', description="Device to emulate when searching. Defaults to desktop.", json_schema_extra={"examples": ["desktop"]})
-    source: Optional[StrictStr] = Field(default='web', description="Search source. SERP mode accepts one source per request.", json_schema_extra={"examples": ["web"]})
-    category: Optional[StrictStr] = Field(default='general', description="Category filter. Ignored in SERP mode.", json_schema_extra={"examples": ["code"]})
-    include_domains: Optional[List[StrictStr]] = Field(default=None, description="Include only these domains", alias="includeDomains", json_schema_extra={"examples": [["reddit.com", "stackoverflow.com"]]})
-    exclude_domains: Optional[List[StrictStr]] = Field(default=None, description="Exclude these domains", alias="excludeDomains", json_schema_extra={"examples": [["pinterest.com"]]})
+    query: Annotated[str, Field(strict=True, max_length=2048)] = Field(description="Search query")
+    limit: Optional[Union[Annotated[float, Field(le=100, strict=True, ge=1)], Annotated[int, Field(le=100, strict=True, ge=1)]]] = Field(default=10, description="Number of results")
+    time: Optional[StrictStr] = Field(default='any', description="Time filter (h, d, w, m, y or h2, d7, etc.)")
+    location: Optional[StrictStr] = Field(default='us', description="Country code (ISO alpha-2). Can be combined with `city` for city-level targeting; when `city` is set, it takes priority.")
+    device: Optional[StrictStr] = Field(default='desktop', description="Device to emulate when searching. Defaults to desktop.")
+    source: Optional[StrictStr] = Field(default='web', description="Search source. SERP mode accepts one source per request.")
+    category: Optional[StrictStr] = Field(default='general', description="Category filter. Ignored in SERP mode.")
+    include_domains: Optional[List[StrictStr]] = Field(default=None, description="Include only these domains", alias="includeDomains")
+    exclude_domains: Optional[List[StrictStr]] = Field(default=None, description="Exclude these domains", alias="excludeDomains")
     format: Optional[StrictStr] = Field(default='json', description="Output format. Ignored in SERP mode.")
-    scrape: Optional[StrictBool] = Field(default=False, description="scrape and extract content from SERP result URLs. Ignored in SERP mode.", json_schema_extra={"examples": [False]})
-    scrape_limit: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=1)], Annotated[int, Field(le=10, strict=True, ge=1)]]] = Field(default=3, description="Number of URLs to scrape (requires scrape: true). Ignored in SERP mode.", alias="scrapeLimit", json_schema_extra={"examples": [3]})
-    grounded_answer: Optional[StrictBool] = Field(default=False, description="Use AI to synthesize a grounded answer from search results. Ignored in SERP mode.", alias="groundedAnswer", json_schema_extra={"examples": [False]})
-    serp: Optional[StrictBool] = Field(default=False, description="Return the full Google search results page (SERP) including organic results, AI Overviews, related searches, People Also Ask, pagination, and more. Supported in this mode: `query`, `location`, `city`, `device`, `limit`, `source` (one value), `time`, `includeDomains`, and `excludeDomains`. It returns the first page of results.", json_schema_extra={"examples": [False]})
-    city: Optional[StrictStr] = Field(default=None, description="City to target for localized results, using the name exactly as listed in the supported cities file, e.g. `London,England,United Kingdom`. Works with standard search and with `serp: true`. When set, it takes priority over `location`. Supported cities: https://cdn.geekflare.com/api-assets/geotargets-2026-08-12.json", json_schema_extra={"examples": ["London,England,United Kingdom"]})
+    scrape: Optional[StrictBool] = Field(default=False, description="scrape and extract content from SERP result URLs. Ignored in SERP mode.")
+    scrape_limit: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=1)], Annotated[int, Field(le=10, strict=True, ge=1)]]] = Field(default=3, description="Number of URLs to scrape (requires scrape: true). Ignored in SERP mode.", alias="scrapeLimit")
+    grounded_answer: Optional[StrictBool] = Field(default=False, description="Use AI to synthesize a grounded answer from search results. Ignored in SERP mode.", alias="groundedAnswer")
+    serp: Optional[StrictBool] = Field(default=False, description="Return the full Google search results page (SERP) including organic results, AI Overviews, related searches, People Also Ask, pagination, and more. Supported in this mode: `query`, `location`, `city`, `device`, `limit`, `source` (one value), `time`, `includeDomains`, and `excludeDomains`. It returns the first page of results.")
+    city: Optional[StrictStr] = Field(default=None, description="City to target for localized results, using the name exactly as listed in the supported cities file, e.g. `London,England,United Kingdom`. Works with standard search and with `serp: true`. When set, it takes priority over `location`. Supported cities: https://cdn.geekflare.com/api-assets/geotargets-2026-08-12.json")
     __properties: ClassVar[List[str]] = ["query", "limit", "time", "location", "device", "source", "category", "includeDomains", "excludeDomains", "format", "scrape", "scrapeLimit", "groundedAnswer", "serp", "city"]
 
     @field_validator('device')
@@ -86,8 +85,7 @@ class SearchRequestDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -99,7 +97,8 @@ class SearchRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

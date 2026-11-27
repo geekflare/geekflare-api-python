@@ -24,16 +24,15 @@ from geekflare_api.models.tls_certificate_issuer_dto import TlsCertificateIssuer
 from geekflare_api.models.tls_forward_secrecy_dto import TlsForwardSecrecyDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class TlsCertificateDto(BaseModel):
     """
     TlsCertificateDto
     """ # noqa: E501
-    common_name: StrictStr = Field(description="Common name (CN) on the certificate", alias="commonName", json_schema_extra={"examples": ["sni.cloudflaressl.com"]})
-    subject_alt_name: StrictStr = Field(description="Subject Alternative Names (SAN)", alias="subjectAltName", json_schema_extra={"examples": ["DNS:*.example.com, DNS:sni.cloudflaressl.com, DNS:example.com"]})
+    common_name: StrictStr = Field(description="Common name (CN) on the certificate", alias="commonName")
+    subject_alt_name: StrictStr = Field(description="Subject Alternative Names (SAN)", alias="subjectAltName")
     issuer: TlsCertificateIssuerDto = Field(description="Issuer details")
-    expiry: StrictStr = Field(description="Certificate expiry date", json_schema_extra={"examples": ["Jun  6 23:59:59 2023 GMT"]})
+    expiry: StrictStr = Field(description="Certificate expiry date")
     valid_from: StrictStr = Field(description="Certificate valid-from date", alias="validFrom")
     is_expired: StrictBool = Field(description="Whether the certificate has expired", alias="isExpired")
     is_not_yet_valid: StrictBool = Field(description="Whether the certificate is not yet valid", alias="isNotYetValid")
@@ -49,8 +48,7 @@ class TlsCertificateDto(BaseModel):
     __properties: ClassVar[List[str]] = ["commonName", "subjectAltName", "issuer", "expiry", "validFrom", "isExpired", "isNotYetValid", "hostnameMatches", "selfSigned", "keyBits", "weakKey", "weakSignatureAlgorithm", "chain", "forwardSecrecy", "trusted", "authorizationError"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,7 +60,8 @@ class TlsCertificateDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,16 +23,15 @@ from geekflare_api.models.load_time_data_dto import LoadTimeDataDto
 from geekflare_api.models.load_time_meta_dto import LoadTimeMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LoadTimeResponseDto(BaseModel):
     """
     LoadTimeResponseDto
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1787223157468]})
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
-    message: Optional[StrictStr] = Field(default=None, description="Overall message about site reachability", json_schema_extra={"examples": ["Site is reachable."]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
+    message: Optional[StrictStr] = Field(default=None, description="Overall message about site reachability")
     meta: LoadTimeMetaDto = Field(description="Metadata about the load time test")
     data: LoadTimeDataDto = Field(description="Comprehensive site load time metrics")
     __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "message", "meta", "data"]
@@ -45,8 +44,7 @@ class LoadTimeResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,7 +56,8 @@ class LoadTimeResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

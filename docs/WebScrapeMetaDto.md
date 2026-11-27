@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **block_ads** | **bool** | Whether ads were blocked | 
 **render_js** | **bool** | Whether JavaScript was rendered for this request (resolved automatically unless explicitly set) | 
 **stealth** | **bool** | Whether stealth mode was enabled | 
-**proxy_mode** | **str** | Proxy mode requested for this request, echoed as a string (\&quot;false\&quot;, \&quot;auto\&quot;, or \&quot;true\&quot;) | 
+**proxy_mode** | **str** | Proxy mode requested for this request, echoed as a string (\&quot;auto\&quot;, \&quot;true\&quot;, or \&quot;false\&quot;) | 
 **proxy_used** | **bool** | Whether a proxy was actually used for this request. When proxyMode is &#x60;auto&#x60;, this depends on whether the site blocked the initial request. | 
 **wait_time** | **float** | Seconds to wait after page load before capturing content. Helps bypass lazy-loaded content and bot checks. | [default to 0]
 **proxy_country** | **str** | Proxy country used, if any | [optional] 

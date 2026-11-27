@@ -21,20 +21,18 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class DnsSecDataDto(BaseModel):
     """
     DnsSecDataDto
     """ # noqa: E501
-    is_enabled: StrictBool = Field(description="Indicates if DNSSEC is enabled for the domain", alias="isEnabled", json_schema_extra={"examples": [True]})
-    dnskey: Optional[List[StrictStr]] = Field(default=None, description="List of DNSKEY records if DNSSEC is enabled", json_schema_extra={"examples": [["DNSKEY 256 3 13 oJMRESz5E4gYzS/q6XDrvU1qMPYIjCWzJaOau8XNEZeqCYKD5ar0IRd8 KqXXFJkqmVfRvMGPmM1x8fGAa2XhSA=="]]})
-    rrsig: Optional[List[StrictStr]] = Field(default=None, description="List of RRSIG records if DNSSEC is enabled", json_schema_extra={"examples": [["RRSIG DNSKEY 13 2 3600 20251124121323 20250924121323 2371 geekflare.com. LUeqKWfw4GcaqSaCbFT7ik6mTgFdWsRdVzn1hHGSwMGZ4HuwlVFB3e1K 9Os+4DnxyYNkfWkBHJcBfFN7e4snHg=="]]})
+    is_enabled: StrictBool = Field(description="Indicates if DNSSEC is enabled for the domain", alias="isEnabled")
+    dnskey: Optional[List[StrictStr]] = Field(default=None, description="List of DNSKEY records if DNSSEC is enabled")
+    rrsig: Optional[List[StrictStr]] = Field(default=None, description="List of RRSIG records if DNSSEC is enabled")
     __properties: ClassVar[List[str]] = ["isEnabled", "dnskey", "rrsig"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,7 +44,8 @@ class DnsSecDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

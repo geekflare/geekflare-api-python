@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.3.2"
+__version__ = "0.4.0"
 
 # Define package exports
 __all__ = [
@@ -50,8 +50,32 @@ __all__ = [
     "BrokenLinkMetaDto",
     "BrokenLinkResponseDto",
     "BrokenLinkSummaryDto",
+    "CrawlArchiveResponseDto",
+    "CrawlCreditsDto",
+    "CrawlErrorDto",
+    "CrawlErrorSummaryDto",
+    "CrawlErrorsResponseDto",
+    "CrawlJobResponseDto",
+    "CrawlListResponseDto",
+    "CrawlPageDto",
+    "CrawlPaginationDto",
+    "CrawlStartRequestDto",
+    "CrawlSyncDataDto",
+    "CrawlSyncMetaDto",
+    "CrawlSyncPageDto",
+    "CrawlSyncResponseDto",
+    "CrawlTimingDto",
+    "CrawlTraceResponseDto",
+    "CrawlTraceStepDto",
+    "CrawlWebhookInfoDto",
     "DefaultExtractionFieldDto",
     "DetectedServiceDto",
+    "DiscoveredUrlDto",
+    "DiscoveryDataDto",
+    "DiscoveryJobResponseDto",
+    "DiscoveryMetaDto",
+    "DiscoveryRequestDto",
+    "DiscoveryResponseDto",
     "DnsMetaDto",
     "DnsRecordDto",
     "DnsRecordResponseDto",
@@ -166,6 +190,9 @@ __all__ = [
     "WebScrapeMetaDto",
     "WebScrapeResponseDto",
     "WebScrapeResponseDtoData",
+    "WebhookDeliveriesResponseDto",
+    "WebhookDeliveryDto",
+    "WebhookPaginationDto",
 ]
 
 # import apis into sdk package
@@ -205,8 +232,32 @@ from geekflare_api.models.broken_link_dto import BrokenLinkDto as BrokenLinkDto
 from geekflare_api.models.broken_link_meta_dto import BrokenLinkMetaDto as BrokenLinkMetaDto
 from geekflare_api.models.broken_link_response_dto import BrokenLinkResponseDto as BrokenLinkResponseDto
 from geekflare_api.models.broken_link_summary_dto import BrokenLinkSummaryDto as BrokenLinkSummaryDto
+from geekflare_api.models.crawl_archive_response_dto import CrawlArchiveResponseDto as CrawlArchiveResponseDto
+from geekflare_api.models.crawl_credits_dto import CrawlCreditsDto as CrawlCreditsDto
+from geekflare_api.models.crawl_error_dto import CrawlErrorDto as CrawlErrorDto
+from geekflare_api.models.crawl_error_summary_dto import CrawlErrorSummaryDto as CrawlErrorSummaryDto
+from geekflare_api.models.crawl_errors_response_dto import CrawlErrorsResponseDto as CrawlErrorsResponseDto
+from geekflare_api.models.crawl_job_response_dto import CrawlJobResponseDto as CrawlJobResponseDto
+from geekflare_api.models.crawl_list_response_dto import CrawlListResponseDto as CrawlListResponseDto
+from geekflare_api.models.crawl_page_dto import CrawlPageDto as CrawlPageDto
+from geekflare_api.models.crawl_pagination_dto import CrawlPaginationDto as CrawlPaginationDto
+from geekflare_api.models.crawl_start_request_dto import CrawlStartRequestDto as CrawlStartRequestDto
+from geekflare_api.models.crawl_sync_data_dto import CrawlSyncDataDto as CrawlSyncDataDto
+from geekflare_api.models.crawl_sync_meta_dto import CrawlSyncMetaDto as CrawlSyncMetaDto
+from geekflare_api.models.crawl_sync_page_dto import CrawlSyncPageDto as CrawlSyncPageDto
+from geekflare_api.models.crawl_sync_response_dto import CrawlSyncResponseDto as CrawlSyncResponseDto
+from geekflare_api.models.crawl_timing_dto import CrawlTimingDto as CrawlTimingDto
+from geekflare_api.models.crawl_trace_response_dto import CrawlTraceResponseDto as CrawlTraceResponseDto
+from geekflare_api.models.crawl_trace_step_dto import CrawlTraceStepDto as CrawlTraceStepDto
+from geekflare_api.models.crawl_webhook_info_dto import CrawlWebhookInfoDto as CrawlWebhookInfoDto
 from geekflare_api.models.default_extraction_field_dto import DefaultExtractionFieldDto as DefaultExtractionFieldDto
 from geekflare_api.models.detected_service_dto import DetectedServiceDto as DetectedServiceDto
+from geekflare_api.models.discovered_url_dto import DiscoveredUrlDto as DiscoveredUrlDto
+from geekflare_api.models.discovery_data_dto import DiscoveryDataDto as DiscoveryDataDto
+from geekflare_api.models.discovery_job_response_dto import DiscoveryJobResponseDto as DiscoveryJobResponseDto
+from geekflare_api.models.discovery_meta_dto import DiscoveryMetaDto as DiscoveryMetaDto
+from geekflare_api.models.discovery_request_dto import DiscoveryRequestDto as DiscoveryRequestDto
+from geekflare_api.models.discovery_response_dto import DiscoveryResponseDto as DiscoveryResponseDto
 from geekflare_api.models.dns_meta_dto import DnsMetaDto as DnsMetaDto
 from geekflare_api.models.dns_record_dto import DnsRecordDto as DnsRecordDto
 from geekflare_api.models.dns_record_response_dto import DnsRecordResponseDto as DnsRecordResponseDto
@@ -321,4 +372,7 @@ from geekflare_api.models.web_scrape_dto_proxy_mode import WebScrapeDtoProxyMode
 from geekflare_api.models.web_scrape_meta_dto import WebScrapeMetaDto as WebScrapeMetaDto
 from geekflare_api.models.web_scrape_response_dto import WebScrapeResponseDto as WebScrapeResponseDto
 from geekflare_api.models.web_scrape_response_dto_data import WebScrapeResponseDtoData as WebScrapeResponseDtoData
+from geekflare_api.models.webhook_deliveries_response_dto import WebhookDeliveriesResponseDto as WebhookDeliveriesResponseDto
+from geekflare_api.models.webhook_delivery_dto import WebhookDeliveryDto as WebhookDeliveryDto
+from geekflare_api.models.webhook_pagination_dto import WebhookPaginationDto as WebhookPaginationDto
 

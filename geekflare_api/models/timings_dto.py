@@ -21,26 +21,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class TimingsDto(BaseModel):
     """
     TimingsDto
     """ # noqa: E501
-    dns: Union[StrictFloat, StrictInt] = Field(description="Time spent in DNS lookup (ms)", json_schema_extra={"examples": [21]})
-    connect: Union[StrictFloat, StrictInt] = Field(description="Time to establish TCP connection (ms)", json_schema_extra={"examples": [15]})
-    tls: Union[StrictFloat, StrictInt] = Field(description="Time to complete TLS handshake (ms)", json_schema_extra={"examples": [40]})
-    send: Union[StrictFloat, StrictInt] = Field(description="Time to send request (ms)", json_schema_extra={"examples": [1]})
-    wait: Union[StrictFloat, StrictInt] = Field(description="Server processing time (ms)", json_schema_extra={"examples": [457]})
-    ttfb: Union[StrictFloat, StrictInt] = Field(description="Time to First Byte - calculated as dns+connect+tls+send+wait (ms)", json_schema_extra={"examples": [534]})
-    download: Union[StrictFloat, StrictInt] = Field(description="Time to download response body (ms)", json_schema_extra={"examples": [4]})
-    total: Union[StrictFloat, StrictInt] = Field(description="Total load time (ms)", json_schema_extra={"examples": [538]})
-    redirect_duration: Union[StrictFloat, StrictInt] = Field(description="Time spent in redirects before reaching final URL (ms)", alias="redirectDuration", json_schema_extra={"examples": [0]})
+    dns: Union[StrictFloat, StrictInt] = Field(description="Time spent in DNS lookup (ms)")
+    connect: Union[StrictFloat, StrictInt] = Field(description="Time to establish TCP connection (ms)")
+    tls: Union[StrictFloat, StrictInt] = Field(description="Time to complete TLS handshake (ms)")
+    send: Union[StrictFloat, StrictInt] = Field(description="Time to send request (ms)")
+    wait: Union[StrictFloat, StrictInt] = Field(description="Server processing time (ms)")
+    ttfb: Union[StrictFloat, StrictInt] = Field(description="Time to First Byte - calculated as dns+connect+tls+send+wait (ms)")
+    download: Union[StrictFloat, StrictInt] = Field(description="Time to download response body (ms)")
+    total: Union[StrictFloat, StrictInt] = Field(description="Total load time (ms)")
+    redirect_duration: Union[StrictFloat, StrictInt] = Field(description="Time spent in redirects before reaching final URL (ms)", alias="redirectDuration")
     __properties: ClassVar[List[str]] = ["dns", "connect", "tls", "send", "wait", "ttfb", "download", "total", "redirectDuration"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,7 +50,8 @@ class TimingsDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

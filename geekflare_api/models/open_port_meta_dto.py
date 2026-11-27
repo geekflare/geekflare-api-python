@@ -22,16 +22,15 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class OpenPortMetaDto(BaseModel):
     """
     OpenPortMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The scanned URL", json_schema_extra={"examples": ["https://example.com"]})
-    top_ports: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Top ports scanned (if any)", alias="topPorts", json_schema_extra={"examples": [100]})
-    port_ranges: Optional[StrictStr] = Field(default=None, description="Custom port ranges scanned (if any)", alias="portRanges", json_schema_extra={"examples": ["80,443,1000-1010"]})
-    detect_services: Optional[StrictBool] = Field(default=None, description="Whether service/version detection was requested for this scan", alias="detectServices", json_schema_extra={"examples": [False]})
+    url: StrictStr = Field(description="The scanned URL")
+    top_ports: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Top ports scanned (if any)", alias="topPorts")
+    port_ranges: Optional[StrictStr] = Field(default=None, description="Custom port ranges scanned (if any)", alias="portRanges")
+    detect_services: Optional[StrictBool] = Field(default=None, description="Whether service/version detection was requested for this scan", alias="detectServices")
     test: TestMetaDto = Field(description="Test details object")
     __properties: ClassVar[List[str]] = ["url", "topPorts", "portRanges", "detectServices", "test"]
 
@@ -46,8 +45,7 @@ class OpenPortMetaDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,7 +57,8 @@ class OpenPortMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

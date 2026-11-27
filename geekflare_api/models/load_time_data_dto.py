@@ -24,29 +24,27 @@ from geekflare_api.models.protocol_support_dto import ProtocolSupportDto
 from geekflare_api.models.timings_dto import TimingsDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LoadTimeDataDto(BaseModel):
     """
     LoadTimeDataDto
     """ # noqa: E501
-    dns: Union[StrictFloat, StrictInt] = Field(description="Time spent in DNS lookup (ms)", json_schema_extra={"examples": [10]})
-    connect: Union[StrictFloat, StrictInt] = Field(description="Time to establish TCP connection (ms)", json_schema_extra={"examples": [12]})
-    tls: Union[StrictFloat, StrictInt] = Field(description="Time to complete TLS handshake (ms)", json_schema_extra={"examples": [9]})
-    send: Union[StrictFloat, StrictInt] = Field(description="Time to send request (ms)", json_schema_extra={"examples": [19]})
-    wait: Union[StrictFloat, StrictInt] = Field(description="Time waiting for response (ms)", json_schema_extra={"examples": [86]})
-    total: Union[StrictFloat, StrictInt] = Field(description="Total load time (ms)", json_schema_extra={"examples": [88]})
-    status_code: Union[StrictFloat, StrictInt] = Field(description="HTTP status code of the response", alias="statusCode", json_schema_extra={"examples": [404]})
-    reason_phrase: StrictStr = Field(description="HTTP reason phrase", alias="reasonPhrase", json_schema_extra={"examples": ["Not Found"]})
+    dns: Union[StrictFloat, StrictInt] = Field(description="Time spent in DNS lookup (ms)")
+    connect: Union[StrictFloat, StrictInt] = Field(description="Time to establish TCP connection (ms)")
+    tls: Union[StrictFloat, StrictInt] = Field(description="Time to complete TLS handshake (ms)")
+    send: Union[StrictFloat, StrictInt] = Field(description="Time to send request (ms)")
+    wait: Union[StrictFloat, StrictInt] = Field(description="Time waiting for response (ms)")
+    total: Union[StrictFloat, StrictInt] = Field(description="Total load time (ms)")
+    status_code: Union[StrictFloat, StrictInt] = Field(description="HTTP status code of the response", alias="statusCode")
+    reason_phrase: StrictStr = Field(description="HTTP reason phrase", alias="reasonPhrase")
     timings: TimingsDto = Field(description="Detailed timing breakdown")
     network: NetworkDto = Field(description="Network information")
-    headers: Dict[str, Any] = Field(description="Response headers as key-value pairs", json_schema_extra={"examples": [{"server": "cloudflare", "content-type": "text/html; charset=utf-8", "cache-control": "no-cache"}]})
+    headers: Dict[str, Any] = Field(description="Response headers as key-value pairs")
     protocol_support: ProtocolSupportDto = Field(description="HTTP protocol support information", alias="protocolSupport")
     __properties: ClassVar[List[str]] = ["dns", "connect", "tls", "send", "wait", "total", "statusCode", "reasonPhrase", "timings", "network", "headers", "protocolSupport"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,7 +56,8 @@ class LoadTimeDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

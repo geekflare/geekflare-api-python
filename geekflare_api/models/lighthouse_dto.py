@@ -21,17 +21,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LighthouseDto(BaseModel):
     """
     LighthouseDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
-    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.", json_schema_extra={"examples": ["desktop"]})
-    follow_redirect: Optional[StrictBool] = Field(default=False, description="Whether to follow redirects when checking site status", alias="followRedirect", json_schema_extra={"examples": [False]})
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
-    parameters: Optional[List[StrictStr]] = Field(default=None, description="Extra Lighthouse CLI parameters", json_schema_extra={"examples": [["--only-categories=seo"]]})
+    url: StrictStr = Field(description="Target URL")
+    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.")
+    follow_redirect: Optional[StrictBool] = Field(default=False, description="Whether to follow redirects when checking site status", alias="followRedirect")
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry")
+    parameters: Optional[List[StrictStr]] = Field(default=None, description="Extra Lighthouse CLI parameters")
     __properties: ClassVar[List[str]] = ["url", "device", "followRedirect", "proxyCountry", "parameters"]
 
     @field_validator('device')
@@ -45,8 +44,7 @@ class LighthouseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,7 +56,8 @@ class LighthouseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

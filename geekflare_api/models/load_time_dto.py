@@ -22,21 +22,19 @@ from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class LoadTimeDto(BaseModel):
     """
     LoadTimeDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
-    follow_redirect: Optional[StrictBool] = Field(default=False, description="Whether to follow redirects when checking site status", alias="followRedirect", json_schema_extra={"examples": [False]})
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
-    target_countries: Optional[Annotated[List[StrictStr], Field(max_length=3)]] = Field(default=None, description="Test the URL from up to 3 additional locations via proxy, alongside the default US server test. Each entry is an ISO alpha-2 country code. When set, the response includes a per-location reachability breakdown instead of a single result.", alias="targetCountries", json_schema_extra={"examples": [["gb", "ca"]]})
+    url: StrictStr = Field(description="Target URL")
+    follow_redirect: Optional[StrictBool] = Field(default=False, description="Whether to follow redirects when checking site status", alias="followRedirect")
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry")
+    target_countries: Optional[Annotated[List[StrictStr], Field(max_length=3)]] = Field(default=None, description="Test the URL from up to 3 additional locations via proxy, alongside the default US server test. Each entry is an ISO alpha-2 country code. When set, the response includes a per-location reachability breakdown instead of a single result.", alias="targetCountries")
     __properties: ClassVar[List[str]] = ["url", "followRedirect", "proxyCountry", "targetCountries"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,7 +46,8 @@ class LoadTimeDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

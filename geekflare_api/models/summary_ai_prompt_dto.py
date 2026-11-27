@@ -21,16 +21,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class SummaryAiPromptDto(BaseModel):
     """
     SummaryAiPromptDto
     """ # noqa: E501
-    type: StrictStr = Field(description="AI extraction mode", json_schema_extra={"examples": ["prompt"]})
+    type: StrictStr = Field(description="AI extraction mode")
     style: Optional[StrictStr] = Field(default='paragraph', description="Summary style")
-    focus: Optional[StrictStr] = Field(default=None, description="Only summarize the parts of the content relevant to this focus area", json_schema_extra={"examples": ["pricing"]})
-    max_length: Optional[Union[StrictFloat, StrictInt]] = Field(default=5, description="Sentence count (paragraph/tldr) or bullet count (bullets)", alias="maxLength", json_schema_extra={"examples": [5]})
+    focus: Optional[StrictStr] = Field(default=None, description="Only summarize the parts of the content relevant to this focus area")
+    max_length: Optional[Union[StrictFloat, StrictInt]] = Field(default=5, description="Sentence count (paragraph/tldr) or bullet count (bullets)", alias="maxLength")
     __properties: ClassVar[List[str]] = ["type", "style", "focus", "maxLength"]
 
     @field_validator('type')
@@ -51,8 +50,7 @@ class SummaryAiPromptDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -64,7 +62,8 @@ class SummaryAiPromptDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

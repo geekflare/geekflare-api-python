@@ -25,12 +25,12 @@ WEBSCRAPEDTOPROXYMODE_ONE_OF_SCHEMAS = ["bool", "str"]
 
 class WebScrapeDtoProxyMode(BaseModel):
     """
-    Controls when a proxy is used. `false` doesn't use a proxy (default), `auto` tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.
+    Controls when a proxy is used. `auto` (default) tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy, `false` never uses one. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.
     """
     # data type: bool
-    oneof_schema_1_validator: Optional[StrictBool] = Field(default=None, json_schema_extra={"examples": [True]})
+    oneof_schema_1_validator: Optional[StrictBool] = None
     # data type: str
-    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["auto"]})
+    oneof_schema_2_validator: Optional[StrictStr] = None
     actual_instance: Optional[Union[bool, str]] = None
     one_of_schemas: Set[str] = { "bool", "str" }
 

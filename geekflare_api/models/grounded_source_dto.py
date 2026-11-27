@@ -17,24 +17,22 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class GroundedSourceDto(BaseModel):
     """
     GroundedSourceDto
     """ # noqa: E501
-    title: StrictStr = Field(json_schema_extra={"examples": ["web"]})
-    url: StrictStr = Field(json_schema_extra={"examples": ["https://example.com"]})
-    position: Union[StrictFloat, StrictInt] = Field(json_schema_extra={"examples": [1]})
+    title: StrictStr
+    url: StrictStr
+    position: Union[StrictFloat, StrictInt]
     __properties: ClassVar[List[str]] = ["title", "url", "position"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,7 +44,8 @@ class GroundedSourceDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -21,22 +21,20 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class DetectedServiceDto(BaseModel):
     """
     DetectedServiceDto
     """ # noqa: E501
-    name: Optional[Dict[str, Any]] = Field(default=None, description="Service name (e.g. \"ssh\", \"http\")", json_schema_extra={"examples": ["ssh"]})
-    product: Optional[Dict[str, Any]] = Field(default=None, description="Product name (e.g. \"OpenSSH\")", json_schema_extra={"examples": ["OpenSSH"]})
-    version: Optional[Dict[str, Any]] = Field(default=None, description="Product version string", json_schema_extra={"examples": ["8.9p1"]})
-    extra_info: Optional[Dict[str, Any]] = Field(default=None, description="Additional context nmap reports alongside the match", alias="extraInfo", json_schema_extra={"examples": ["Ubuntu Linux; protocol 2.0"]})
-    os_type: Optional[Dict[str, Any]] = Field(default=None, description="Inferred OS family, if determinable", alias="osType", json_schema_extra={"examples": ["Linux"]})
+    name: Optional[Dict[str, Any]] = Field(default=None, description="Service name (e.g. \"ssh\", \"http\")")
+    product: Optional[Dict[str, Any]] = Field(default=None, description="Product name (e.g. \"OpenSSH\")")
+    version: Optional[Dict[str, Any]] = Field(default=None, description="Product version string")
+    extra_info: Optional[Dict[str, Any]] = Field(default=None, description="Additional context nmap reports alongside the match", alias="extraInfo")
+    os_type: Optional[Dict[str, Any]] = Field(default=None, description="Inferred OS family, if determinable", alias="osType")
     __properties: ClassVar[List[str]] = ["name", "product", "version", "extraInfo", "osType"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,7 +46,8 @@ class DetectedServiceDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -29,7 +29,7 @@ class MixedContentResponseDtoData(BaseModel):
     Contains either an array of all resources (when no mixed content) or an object with insecure/secure arrays (when mixed content found)
     """
     # data type: List[str]
-    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="Simple array of all resources when no mixed content found", json_schema_extra={"examples": [["https://example.com/", "https://example.com/style.css", "https://example.com/script.js"]]})
+    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="Simple array of all resources when no mixed content found")
     # data type: MixedContentDataDto
     oneof_schema_2_validator: Optional[MixedContentDataDto] = None
     actual_instance: Optional[Union[List[str], MixedContentDataDto]] = None

@@ -22,41 +22,39 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class ScreenshotMetaDto(BaseModel):
     """
     ScreenshotMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The target URL that was captured", json_schema_extra={"examples": ["https://example.com"]})
-    type: StrictStr = Field(description="File type of screenshot", json_schema_extra={"examples": ["png"]})
-    device: StrictStr = Field(description="Device type used", json_schema_extra={"examples": ["desktop"]})
-    full_page: StrictBool = Field(description="Whether full-page screenshot was taken", alias="fullPage", json_schema_extra={"examples": [False]})
-    block_ads: StrictBool = Field(description="Whether ads were blocked", alias="blockAds", json_schema_extra={"examples": [False]})
-    hide_cookie: StrictBool = Field(description="Whether cookie popups were hidden", alias="hideCookie", json_schema_extra={"examples": [False]})
-    skip_captcha: StrictBool = Field(description="Whether captcha was bypassed", alias="skipCaptcha", json_schema_extra={"examples": [False]})
-    add_timestamp: StrictBool = Field(description="Whether timestamp watermark was added", alias="addTimestamp", json_schema_extra={"examples": [False]})
+    url: StrictStr = Field(description="The target URL that was captured")
+    type: StrictStr = Field(description="File type of screenshot")
+    device: StrictStr = Field(description="Device type used")
+    full_page: StrictBool = Field(description="Whether full-page screenshot was taken", alias="fullPage")
+    block_ads: StrictBool = Field(description="Whether ads were blocked", alias="blockAds")
+    hide_cookie: StrictBool = Field(description="Whether cookie popups were hidden", alias="hideCookie")
+    skip_captcha: StrictBool = Field(description="Whether captcha was bypassed", alias="skipCaptcha")
+    add_timestamp: StrictBool = Field(description="Whether timestamp watermark was added", alias="addTimestamp")
     proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country used, if any", alias="proxyCountry")
-    page_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Height of the page", alias="pageHeight", json_schema_extra={"examples": [2000]})
-    viewport_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Width of the viewport", alias="viewportWidth", json_schema_extra={"examples": [1280]})
-    viewport_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Height of the viewport", alias="viewportHeight", json_schema_extra={"examples": [800]})
-    theme: Optional[StrictStr] = Field(default=None, description="Theme used", json_schema_extra={"examples": ["auto"]})
-    remove_background: Optional[StrictBool] = Field(default=None, description="Whether background was removed", alias="removeBackground", json_schema_extra={"examples": [False]})
-    highlight_links: Optional[StrictBool] = Field(default=None, description="Whether links were highlighted", alias="highlightLinks", json_schema_extra={"examples": [False]})
-    delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Delay before screenshot", json_schema_extra={"examples": [2]})
-    disable_animations: Optional[StrictBool] = Field(default=None, description="Whether animations were disabled", alias="disableAnimations", json_schema_extra={"examples": [False]})
-    quality: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Image quality (JPEG/WEBP)", json_schema_extra={"examples": [90]})
-    scale_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Device scale factor", alias="scaleFactor", json_schema_extra={"examples": [1]})
-    capture_beyond_viewport: Optional[StrictBool] = Field(default=None, description="Capture beyond viewport", alias="captureBeyondViewport", json_schema_extra={"examples": [True]})
-    selector: Optional[StrictStr] = Field(default=None, description="CSS selector that was targeted, if provided", json_schema_extra={"examples": [".hero-section"]})
-    fallback_to_full_page: Optional[StrictBool] = Field(default=None, description="Whether fallback to full-page was enabled", alias="fallbackToFullPage", json_schema_extra={"examples": [False]})
-    inline: Optional[StrictBool] = Field(default=None, description="Whether inline base64 output was requested", json_schema_extra={"examples": [False]})
+    page_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Height of the page", alias="pageHeight")
+    viewport_width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Width of the viewport", alias="viewportWidth")
+    viewport_height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Height of the viewport", alias="viewportHeight")
+    theme: Optional[StrictStr] = Field(default=None, description="Theme used")
+    remove_background: Optional[StrictBool] = Field(default=None, description="Whether background was removed", alias="removeBackground")
+    highlight_links: Optional[StrictBool] = Field(default=None, description="Whether links were highlighted", alias="highlightLinks")
+    delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Delay before screenshot")
+    disable_animations: Optional[StrictBool] = Field(default=None, description="Whether animations were disabled", alias="disableAnimations")
+    quality: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Image quality (JPEG/WEBP)")
+    scale_factor: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Device scale factor", alias="scaleFactor")
+    capture_beyond_viewport: Optional[StrictBool] = Field(default=None, description="Capture beyond viewport", alias="captureBeyondViewport")
+    selector: Optional[StrictStr] = Field(default=None, description="CSS selector that was targeted, if provided")
+    fallback_to_full_page: Optional[StrictBool] = Field(default=None, description="Whether fallback to full-page was enabled", alias="fallbackToFullPage")
+    inline: Optional[StrictBool] = Field(default=None, description="Whether inline base64 output was requested")
     test: TestMetaDto = Field(description="Test details")
     __properties: ClassVar[List[str]] = ["url", "type", "device", "fullPage", "blockAds", "hideCookie", "skipCaptcha", "addTimestamp", "proxyCountry", "pageHeight", "viewportWidth", "viewportHeight", "theme", "removeBackground", "highlightLinks", "delay", "disableAnimations", "quality", "scaleFactor", "captureBeyondViewport", "selector", "fallbackToFullPage", "inline", "test"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -68,7 +66,8 @@ class ScreenshotMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

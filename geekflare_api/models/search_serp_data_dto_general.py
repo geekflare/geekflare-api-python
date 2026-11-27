@@ -21,31 +21,29 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class SearchSerpDataDtoGeneral(BaseModel):
     """
     Details about the search that was run
     """ # noqa: E501
-    search_engine: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["google"]})
-    query: Optional[StrictStr] = Field(default=None, description="Query as searched", json_schema_extra={"examples": ["ats for agencies"]})
-    detected_query: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["ats for agencies"]})
-    results_cnt: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Approximate total results reported by Google", json_schema_extra={"examples": [128]})
-    search_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Search time in seconds", json_schema_extra={"examples": [0.24]})
-    language: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["en"]})
-    country_code: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["US"]})
-    location: Optional[StrictStr] = Field(default=None, description="Location the search was targeted to", json_schema_extra={"examples": ["United States"]})
-    gl: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["US"]})
-    mobile: Optional[StrictBool] = Field(default=None, json_schema_extra={"examples": [False]})
-    basic_view: Optional[StrictBool] = Field(default=None, json_schema_extra={"examples": [False]})
-    search_type: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["text"]})
-    page_title: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["ats for agencies - Google Search"]})
-    timestamp: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["2026-09-29T16:22:20.881Z"]})
+    search_engine: Optional[StrictStr] = None
+    query: Optional[StrictStr] = Field(default=None, description="Query as searched")
+    detected_query: Optional[StrictStr] = None
+    results_cnt: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Approximate total results reported by Google")
+    search_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Search time in seconds")
+    language: Optional[StrictStr] = None
+    country_code: Optional[StrictStr] = None
+    location: Optional[StrictStr] = Field(default=None, description="Location the search was targeted to")
+    gl: Optional[StrictStr] = None
+    mobile: Optional[StrictBool] = None
+    basic_view: Optional[StrictBool] = None
+    search_type: Optional[StrictStr] = None
+    page_title: Optional[StrictStr] = None
+    timestamp: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["search_engine", "query", "detected_query", "results_cnt", "search_time", "language", "country_code", "location", "gl", "mobile", "basic_view", "search_type", "page_title", "timestamp"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,7 +55,8 @@ class SearchSerpDataDtoGeneral(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

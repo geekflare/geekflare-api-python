@@ -23,17 +23,16 @@ from geekflare_api.models.mtr_data_dto import MtrDataDto
 from geekflare_api.models.mtr_meta_dto import MtrMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class MtrResponseDto(BaseModel):
     """
     MtrResponseDto
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1788851167291]})
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
     meta: MtrMetaDto = Field(description="Metadata about the MTR test execution")
-    data: List[MtrDataDto] = Field(description="Array of hop details observed in the MTR trace route", json_schema_extra={"examples": [[{"hop": 1, "host": "240.192.18.19", "asn": "AS???", "loss": 0, "sent": 2, "last": 0.28, "avg": 0.29, "best": 0.28, "worst": 0.3, "stdDev": 0.01}, {"hop": 2, "host": "240.0.60.49", "asn": "AS???", "loss": 0, "sent": 2, "last": 0.28, "avg": 0.29, "best": 0.28, "worst": 0.29, "stdDev": 0.01}]]})
+    data: List[MtrDataDto] = Field(description="Array of hop details observed in the MTR trace route")
     __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "meta", "data"]
 
     @field_validator('api_status')
@@ -44,8 +43,7 @@ class MtrResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -57,7 +55,8 @@ class MtrResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

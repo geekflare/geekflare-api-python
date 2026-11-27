@@ -22,20 +22,18 @@ from typing import Any, ClassVar, Dict, List, Optional
 from geekflare_api.models.extraction_schema_dto_fields_inner import ExtractionSchemaDtoFieldsInner
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class ExtractionSchemaDto(BaseModel):
     """
     ExtractionSchemaDto
     """ # noqa: E501
-    name: StrictStr = Field(description="Name/Label for this extraction schema", json_schema_extra={"examples": ["Product Schema"]})
-    base_selector: Optional[StrictStr] = Field(default=None, description="Base selector for scoping extraction (css/xpath only)", alias="baseSelector", json_schema_extra={"examples": [".product"]})
+    name: StrictStr = Field(description="Name/Label for this extraction schema")
+    base_selector: Optional[StrictStr] = Field(default=None, description="Base selector for scoping extraction (css/xpath only)", alias="baseSelector")
     fields: List[ExtractionSchemaDtoFieldsInner] = Field(description="List of fields to extract")
     __properties: ClassVar[List[str]] = ["name", "baseSelector", "fields"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,7 +45,8 @@ class ExtractionSchemaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

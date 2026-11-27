@@ -24,23 +24,22 @@ from geekflare_api.models.web_scrape_dto_ai_prompt import WebScrapeDtoAiPrompt
 from geekflare_api.models.web_scrape_dto_proxy_mode import WebScrapeDtoProxyMode
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class WebScrapeDto(BaseModel):
     """
     WebScrapeDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
-    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.", json_schema_extra={"examples": ["desktop"]})
-    block_ads: Optional[StrictBool] = Field(default=True, description="Whether to block ads", alias="blockAds", json_schema_extra={"examples": [True]})
+    url: StrictStr = Field(description="Target URL")
+    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.")
+    block_ads: Optional[StrictBool] = Field(default=True, description="Whether to block ads", alias="blockAds")
     render_js: Optional[StrictBool] = Field(default=None, description="Whether to render JavaScript. If omitted, rendering is automatic: the page is fetched without a browser first, and JavaScript is only rendered if the page needs it. Set explicitly to true or false to force rendering on or off.", alias="renderJS")
     proxy_mode: Optional[WebScrapeDtoProxyMode] = Field(default=None, alias="proxyMode")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Country code (ISO alpha-2) to route the request through a proxy in. Can be used on its own — `proxyMode` is not required. Combine it with `proxyMode` if you want control over when the proxy is used.", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
-    format: Optional[List[StrictStr]] = Field(default=None, description="Format(s) of the scraped result. Comma-separated or array. Defaults to html-llm. markdown is recommended for most use cases.", json_schema_extra={"examples": ["markdown,json"]})
-    file_output: Optional[StrictBool] = Field(default=False, description="Whether to get response in file format", alias="fileOutput", json_schema_extra={"examples": [False]})
-    stealth: Optional[StrictBool] = Field(default=False, description="Enable stealth mode to bypass basic bot detection (removes webdriver signals, patches navigator properties)", json_schema_extra={"examples": [False]})
-    wait_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Seconds to wait after page load before capturing content. Helps bypass lazy-loaded content and bot checks.", alias="waitTime", json_schema_extra={"examples": [2.5]})
-    extraction_mode: Optional[StrictStr] = Field(default='default', description="Extraction mode. JSON output is used automatically when an extraction mode is requested — you don't need to set `format` to `json`. Set to `template` to use a ready-made extraction template instead of a custom schema — see the `template` field.", alias="extractionMode", json_schema_extra={"examples": ["default"]})
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Country code (ISO alpha-2) to route the request through a proxy in. Can be used on its own — `proxyMode` is not required. Combine it with `proxyMode` if you want control over when the proxy is used.", alias="proxyCountry")
+    format: Optional[List[StrictStr]] = Field(default=None, description="Format(s) of the scraped result. Comma-separated or array. Defaults to html-llm. markdown is recommended for most use cases.")
+    file_output: Optional[StrictBool] = Field(default=False, description="Whether to get response in file format", alias="fileOutput")
+    stealth: Optional[StrictBool] = Field(default=False, description="Enable stealth mode to bypass basic bot detection (removes webdriver signals, patches navigator properties)")
+    wait_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Seconds to wait after page load before capturing content. Helps bypass lazy-loaded content and bot checks.", alias="waitTime")
+    extraction_mode: Optional[StrictStr] = Field(default='default', description="Extraction mode. JSON output is used automatically when an extraction mode is requested — you don't need to set `format` to `json`. Set to `template` to use a ready-made extraction template instead of a custom schema — see the `template` field.", alias="extractionMode")
     template: Optional[StrictStr] = Field(default=None, description="Extraction template to use when extractionMode is `template` (ignored otherwise, and has no effect unless extractionMode is set to `template`). Accepts `product` (extracts product info: title, brand, pricing, availability, images, ratings) or `contact` (extracts contact info: company, locations, emails, phones, social profiles).")
     extraction_schema: Optional[ExtractionSchemaDto] = Field(default=None, description="Extraction schema (optional in default mode, required in css/xpath)", alias="extractionSchema")
     ai_prompt: Optional[WebScrapeDtoAiPrompt] = Field(default=None, alias="aiPrompt")
@@ -78,8 +77,7 @@ class WebScrapeDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -91,7 +89,8 @@ class WebScrapeDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

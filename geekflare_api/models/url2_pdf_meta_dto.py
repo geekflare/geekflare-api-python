@@ -23,25 +23,23 @@ from geekflare_api.models.margin_dto import MarginDto
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
-from pydantic_core import to_jsonable_python
 
 class Url2PdfMetaDto(BaseModel):
     """
     Url2PdfMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The target URL", json_schema_extra={"examples": ["https://example.com"]})
-    device: StrictStr = Field(description="Device type used", json_schema_extra={"examples": ["desktop"]})
+    url: StrictStr = Field(description="The target URL")
+    device: StrictStr = Field(description="Device type used")
     proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country used, if any", alias="proxyCountry")
-    format: StrictStr = Field(description="Paper format", json_schema_extra={"examples": ["letter"]})
-    orientation: StrictStr = Field(description="Orientation", json_schema_extra={"examples": ["landscape"]})
+    format: StrictStr = Field(description="Paper format")
+    orientation: StrictStr = Field(description="Orientation")
     margin: Optional[MarginDto] = Field(default=None, description="Margins in mm")
-    scale: Union[StrictFloat, StrictInt] = Field(description="Rendering scale", json_schema_extra={"examples": [1.5]})
+    scale: Union[StrictFloat, StrictInt] = Field(description="Rendering scale")
     test: TestMetaDto = Field(description="Test details")
     __properties: ClassVar[List[str]] = ["url", "device", "proxyCountry", "format", "orientation", "margin", "scale", "test"]
 
     model_config = ConfigDict(
-        validate_by_name=True,
-        validate_by_alias=True,
+        populate_by_name=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,7 +51,8 @@ class Url2PdfMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        return json.dumps(to_jsonable_python(self.to_dict()))
+        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
+        return json.dumps(self.to_dict())
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
