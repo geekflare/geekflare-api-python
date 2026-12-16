@@ -39,11 +39,12 @@ class WebScrapeDto(BaseModel):
     file_output: Optional[StrictBool] = Field(default=False, description="Whether to get response in file format", alias="fileOutput")
     stealth: Optional[StrictBool] = Field(default=False, description="Enable stealth mode to bypass basic bot detection (removes webdriver signals, patches navigator properties)")
     wait_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=0, description="Seconds to wait after page load before capturing content. Helps bypass lazy-loaded content and bot checks.", alias="waitTime")
+    include_response_info: Optional[StrictBool] = Field(default=False, description="Include the target site's status code, the response headers of the final URL, the redirect chain and the final URL in a `responseInfo` field of the response. The page is always fetched with a browser navigation so the real status code and headers can be captured. This is separate from `renderJS`, which only controls whether JavaScript is executed, so `meta.renderJS` can still be `false`. When the unblocker fallback is used, headers come from the unblocker and no redirect chain is available.", alias="includeResponseInfo")
     extraction_mode: Optional[StrictStr] = Field(default='default', description="Extraction mode. JSON output is used automatically when an extraction mode is requested — you don't need to set `format` to `json`. Set to `template` to use a ready-made extraction template instead of a custom schema — see the `template` field.", alias="extractionMode")
     template: Optional[StrictStr] = Field(default=None, description="Extraction template to use when extractionMode is `template` (ignored otherwise, and has no effect unless extractionMode is set to `template`). Accepts `product` (extracts product info: title, brand, pricing, availability, images, ratings) or `contact` (extracts contact info: company, locations, emails, phones, social profiles).")
     extraction_schema: Optional[ExtractionSchemaDto] = Field(default=None, description="Extraction schema (optional in default mode, required in css/xpath)", alias="extractionSchema")
     ai_prompt: Optional[WebScrapeDtoAiPrompt] = Field(default=None, alias="aiPrompt")
-    __properties: ClassVar[List[str]] = ["url", "device", "blockAds", "renderJS", "proxyMode", "proxyCountry", "format", "fileOutput", "stealth", "waitTime", "extractionMode", "template", "extractionSchema", "aiPrompt"]
+    __properties: ClassVar[List[str]] = ["url", "device", "blockAds", "renderJS", "proxyMode", "proxyCountry", "format", "fileOutput", "stealth", "waitTime", "includeResponseInfo", "extractionMode", "template", "extractionSchema", "aiPrompt"]
 
     @field_validator('device')
     def device_validate_enum(cls, value):
@@ -146,6 +147,7 @@ class WebScrapeDto(BaseModel):
             "fileOutput": obj.get("fileOutput") if obj.get("fileOutput") is not None else False,
             "stealth": obj.get("stealth") if obj.get("stealth") is not None else False,
             "waitTime": obj.get("waitTime") if obj.get("waitTime") is not None else 0,
+            "includeResponseInfo": obj.get("includeResponseInfo") if obj.get("includeResponseInfo") is not None else False,
             "extractionMode": obj.get("extractionMode") if obj.get("extractionMode") is not None else 'default',
             "template": obj.get("template"),
             "extractionSchema": ExtractionSchemaDto.from_dict(obj["extractionSchema"]) if obj.get("extractionSchema") is not None else None,

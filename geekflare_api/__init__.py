@@ -14,7 +14,7 @@
 """  # noqa: E501
 
 
-__version__ = "0.4.0"
+__version__ = "0.5.0"
 
 # Define package exports
 __all__ = [
@@ -134,6 +134,7 @@ __all__ = [
     "RedirectCheckMetaDto",
     "RedirectCheckResponseDto",
     "RedirectHopDto",
+    "ResponseInfoDto",
     "SchemaAiPromptDto",
     "ScreenshotDto",
     "ScreenshotInlineDto",
@@ -184,10 +185,17 @@ __all__ = [
     "Url2PdfDto",
     "Url2PdfMetaDto",
     "Url2PdfResponseDto",
+    "WebScrapeAsyncArchiveResponseDto",
+    "WebScrapeAsyncCreditsDto",
+    "WebScrapeAsyncInvalidUrlDto",
+    "WebScrapeAsyncJobResponseDto",
+    "WebScrapeAsyncRequestDto",
+    "WebScrapeAsyncResultDto",
     "WebScrapeDto",
     "WebScrapeDtoAiPrompt",
     "WebScrapeDtoProxyMode",
     "WebScrapeMetaDto",
+    "WebScrapeRedirectHopDto",
     "WebScrapeResponseDto",
     "WebScrapeResponseDtoData",
     "WebhookDeliveriesResponseDto",
@@ -316,6 +324,7 @@ from geekflare_api.models.redirect_check_dto import RedirectCheckDto as Redirect
 from geekflare_api.models.redirect_check_meta_dto import RedirectCheckMetaDto as RedirectCheckMetaDto
 from geekflare_api.models.redirect_check_response_dto import RedirectCheckResponseDto as RedirectCheckResponseDto
 from geekflare_api.models.redirect_hop_dto import RedirectHopDto as RedirectHopDto
+from geekflare_api.models.response_info_dto import ResponseInfoDto as ResponseInfoDto
 from geekflare_api.models.schema_ai_prompt_dto import SchemaAiPromptDto as SchemaAiPromptDto
 from geekflare_api.models.screenshot_dto import ScreenshotDto as ScreenshotDto
 from geekflare_api.models.screenshot_inline_dto import ScreenshotInlineDto as ScreenshotInlineDto
@@ -366,10 +375,17 @@ from geekflare_api.models.tls_vulnerabilities_dto import TlsVulnerabilitiesDto a
 from geekflare_api.models.url2_pdf_dto import Url2PdfDto as Url2PdfDto
 from geekflare_api.models.url2_pdf_meta_dto import Url2PdfMetaDto as Url2PdfMetaDto
 from geekflare_api.models.url2_pdf_response_dto import Url2PdfResponseDto as Url2PdfResponseDto
+from geekflare_api.models.web_scrape_async_archive_response_dto import WebScrapeAsyncArchiveResponseDto as WebScrapeAsyncArchiveResponseDto
+from geekflare_api.models.web_scrape_async_credits_dto import WebScrapeAsyncCreditsDto as WebScrapeAsyncCreditsDto
+from geekflare_api.models.web_scrape_async_invalid_url_dto import WebScrapeAsyncInvalidUrlDto as WebScrapeAsyncInvalidUrlDto
+from geekflare_api.models.web_scrape_async_job_response_dto import WebScrapeAsyncJobResponseDto as WebScrapeAsyncJobResponseDto
+from geekflare_api.models.web_scrape_async_request_dto import WebScrapeAsyncRequestDto as WebScrapeAsyncRequestDto
+from geekflare_api.models.web_scrape_async_result_dto import WebScrapeAsyncResultDto as WebScrapeAsyncResultDto
 from geekflare_api.models.web_scrape_dto import WebScrapeDto as WebScrapeDto
 from geekflare_api.models.web_scrape_dto_ai_prompt import WebScrapeDtoAiPrompt as WebScrapeDtoAiPrompt
 from geekflare_api.models.web_scrape_dto_proxy_mode import WebScrapeDtoProxyMode as WebScrapeDtoProxyMode
 from geekflare_api.models.web_scrape_meta_dto import WebScrapeMetaDto as WebScrapeMetaDto
+from geekflare_api.models.web_scrape_redirect_hop_dto import WebScrapeRedirectHopDto as WebScrapeRedirectHopDto
 from geekflare_api.models.web_scrape_response_dto import WebScrapeResponseDto as WebScrapeResponseDto
 from geekflare_api.models.web_scrape_response_dto_data import WebScrapeResponseDtoData as WebScrapeResponseDtoData
 from geekflare_api.models.webhook_deliveries_response_dto import WebhookDeliveriesResponseDto as WebhookDeliveriesResponseDto

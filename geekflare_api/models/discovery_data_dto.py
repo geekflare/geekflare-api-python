@@ -29,13 +29,13 @@ class DiscoveryDataDto(BaseModel):
     """ # noqa: E501
     urls: List[DiscoveredUrlDto]
     count: Union[StrictFloat, StrictInt]
-    failed_count: Union[StrictFloat, StrictInt] = Field(alias="failedCount")
+    failed_count: Union[StrictFloat, StrictInt] = Field(description="URLs that could not be reached or returned a server error (`5xx`). A `4xx` such as `404` is not counted, so check each URL's `status` to find broken pages.", alias="failedCount")
     elapsed_seconds: Union[StrictFloat, StrictInt] = Field(alias="elapsedSeconds")
     partial: StrictBool
     discovery_complete: Optional[StrictBool] = Field(default=True, description="Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count", alias="discoveryComplete")
     confidence: Optional[StrictStr] = Field(default='high', description="\"high\" once discoveryComplete is true; \"low\" while the count may still be a moving target")
     estimated_credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Estimated minimum credits a crawl of these URLs would cost. Counts only pages a crawl would scrape (status below 400) at the base per-page rate. Proxy surcharges are added at scrape time and are not included.", alias="estimatedCredits")
-    error: Optional[Dict[str, Any]] = None
+    error: Optional[Any] = None
     __properties: ClassVar[List[str]] = ["urls", "count", "failedCount", "elapsedSeconds", "partial", "discoveryComplete", "confidence", "estimatedCredits", "error"]
 
     @field_validator('confidence')
@@ -94,6 +94,11 @@ class DiscoveryDataDto(BaseModel):
                 if _item_urls:
                     _items.append(_item_urls.to_dict())
             _dict['urls'] = _items
+        # set to None if error (nullable) is None
+        # and model_fields_set contains the field
+        if self.error is None and "error" in self.model_fields_set:
+            _dict['error'] = None
+
         return _dict
 
     @classmethod

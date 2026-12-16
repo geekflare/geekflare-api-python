@@ -8,8 +8,8 @@ Name | Type | Description | Notes
 **url** | **str** |  | 
 **status** | **str** |  | 
 **depth** | **float** |  | 
-**http_status_code** | **object** | The target site&#39;s HTTP status. A 404 here is still a successful scrape. | [optional] 
-**content_url** | **object** | Temporary signed link to the page content. Call GET /crawl/{id} again for a fresh link. Null once the content has expired. | [optional] 
+**http_status_code** | **object** |  | [optional] 
+**content_url** | **object** |  | [optional] 
 **duration_ms** | **object** |  | [optional] 
 **error** | **object** |  | [optional] 
 **proxy_used** | **bool** | Whether a proxy was needed to scrape this page | [optional] 

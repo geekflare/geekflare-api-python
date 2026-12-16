@@ -26,12 +26,12 @@ class CrawlTimingDto(BaseModel):
     """
     CrawlTimingDto
     """ # noqa: E501
-    started_at: Optional[Dict[str, Any]] = Field(default=None, alias="startedAt")
+    started_at: Optional[Any] = Field(default=None, alias="startedAt")
     elapsed_ms: Union[StrictFloat, StrictInt] = Field(alias="elapsedMs")
-    avg_ms_per_page: Optional[Dict[str, Any]] = Field(default=None, description="Rolling average over the last 50 completed pages", alias="avgMsPerPage")
-    throughput_pages_per_sec: Optional[Dict[str, Any]] = Field(default=None, description="Finished pages divided by the elapsed time of the job", alias="throughputPagesPerSec")
-    estimated_remaining_ms: Optional[Dict[str, Any]] = Field(default=None, alias="estimatedRemainingMs")
-    estimated_completion_at: Optional[Dict[str, Any]] = Field(default=None, alias="estimatedCompletionAt")
+    avg_ms_per_page: Optional[Any] = Field(default=None, alias="avgMsPerPage")
+    throughput_pages_per_sec: Optional[Any] = Field(default=None, alias="throughputPagesPerSec")
+    estimated_remaining_ms: Optional[Any] = Field(default=None, alias="estimatedRemainingMs")
+    estimated_completion_at: Optional[Any] = Field(default=None, alias="estimatedCompletionAt")
     confidence: StrictStr
     __properties: ClassVar[List[str]] = ["startedAt", "elapsedMs", "avgMsPerPage", "throughputPagesPerSec", "estimatedRemainingMs", "estimatedCompletionAt", "confidence"]
 
@@ -81,6 +81,31 @@ class CrawlTimingDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if started_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.started_at is None and "started_at" in self.model_fields_set:
+            _dict['startedAt'] = None
+
+        # set to None if avg_ms_per_page (nullable) is None
+        # and model_fields_set contains the field
+        if self.avg_ms_per_page is None and "avg_ms_per_page" in self.model_fields_set:
+            _dict['avgMsPerPage'] = None
+
+        # set to None if throughput_pages_per_sec (nullable) is None
+        # and model_fields_set contains the field
+        if self.throughput_pages_per_sec is None and "throughput_pages_per_sec" in self.model_fields_set:
+            _dict['throughputPagesPerSec'] = None
+
+        # set to None if estimated_remaining_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.estimated_remaining_ms is None and "estimated_remaining_ms" in self.model_fields_set:
+            _dict['estimatedRemainingMs'] = None
+
+        # set to None if estimated_completion_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.estimated_completion_at is None and "estimated_completion_at" in self.model_fields_set:
+            _dict['estimatedCompletionAt'] = None
+
         return _dict
 
     @classmethod

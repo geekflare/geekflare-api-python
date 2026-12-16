@@ -8,6 +8,7 @@ Name | Type | Description | Notes
 **url** | **str** |  | 
 **status** | **object** |  | 
 **depth** | **float** |  | 
+**source** | **str** | How the URL was found: listed in a sitemap, found by following links, or both. \&quot;sitemap\&quot; alone marks a page nothing links to (an orphan page). The start URL counts as \&quot;link\&quot;. | [optional] 
 
 ## Example
 

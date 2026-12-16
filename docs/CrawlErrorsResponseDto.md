@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **status** | **str** |  | 
-**crawl_error** | **object** | Crawl-level error, for example credits exhausted or no pages discovered | [optional] 
+**crawl_error** | **object** |  | [optional] 
 **total_failed** | **float** |  | 
 **summary** | [**List[CrawlErrorSummaryDto]**](CrawlErrorSummaryDto.md) |  | 
 **errors** | [**List[CrawlErrorDto]**](CrawlErrorDto.md) |  | 

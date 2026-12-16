@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from geekflare_api.models.tls_certificate_chain_dto import TlsCertificateChainDto
 from geekflare_api.models.tls_certificate_issuer_dto import TlsCertificateIssuerDto
 from geekflare_api.models.tls_forward_secrecy_dto import TlsForwardSecrecyDto
@@ -38,13 +38,13 @@ class TlsCertificateDto(BaseModel):
     is_not_yet_valid: StrictBool = Field(description="Whether the certificate is not yet valid", alias="isNotYetValid")
     hostname_matches: StrictBool = Field(description="Whether the requested hostname matches the certificate (CN/SAN)", alias="hostnameMatches")
     self_signed: StrictBool = Field(description="Whether the leaf certificate is self-signed", alias="selfSigned")
-    key_bits: Dict[str, Any] = Field(description="Public key size in bits, null if not an RSA key", alias="keyBits")
-    weak_key: Dict[str, Any] = Field(description="Whether the key size is considered weak (RSA < 2048 bits), null if not applicable", alias="weakKey")
-    weak_signature_algorithm: Dict[str, Any] = Field(description="Whether the certificate uses a weak signature algorithm (SHA-1/MD5); heuristic OID scan, null if undeterminable", alias="weakSignatureAlgorithm")
+    key_bits: Optional[Any] = Field(alias="keyBits")
+    weak_key: Optional[Any] = Field(alias="weakKey")
+    weak_signature_algorithm: Optional[Any] = Field(alias="weakSignatureAlgorithm")
     chain: TlsCertificateChainDto = Field(description="Certificate chain analysis")
     forward_secrecy: TlsForwardSecrecyDto = Field(description="Forward secrecy signal from the negotiated handshake", alias="forwardSecrecy")
     trusted: StrictBool = Field(description="Whether the chain validates against Node/OpenSSL's built-in trust store")
-    authorization_error: Dict[str, Any] = Field(description="Node TLS authorization error code/message if not trusted, null otherwise", alias="authorizationError")
+    authorization_error: Optional[Any] = Field(alias="authorizationError")
     __properties: ClassVar[List[str]] = ["commonName", "subjectAltName", "issuer", "expiry", "validFrom", "isExpired", "isNotYetValid", "hostnameMatches", "selfSigned", "keyBits", "weakKey", "weakSignatureAlgorithm", "chain", "forwardSecrecy", "trusted", "authorizationError"]
 
     model_config = ConfigDict(
@@ -95,6 +95,26 @@ class TlsCertificateDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of forward_secrecy
         if self.forward_secrecy:
             _dict['forwardSecrecy'] = self.forward_secrecy.to_dict()
+        # set to None if key_bits (nullable) is None
+        # and model_fields_set contains the field
+        if self.key_bits is None and "key_bits" in self.model_fields_set:
+            _dict['keyBits'] = None
+
+        # set to None if weak_key (nullable) is None
+        # and model_fields_set contains the field
+        if self.weak_key is None and "weak_key" in self.model_fields_set:
+            _dict['weakKey'] = None
+
+        # set to None if weak_signature_algorithm (nullable) is None
+        # and model_fields_set contains the field
+        if self.weak_signature_algorithm is None and "weak_signature_algorithm" in self.model_fields_set:
+            _dict['weakSignatureAlgorithm'] = None
+
+        # set to None if authorization_error (nullable) is None
+        # and model_fields_set contains the field
+        if self.authorization_error is None and "authorization_error" in self.model_fields_set:
+            _dict['authorizationError'] = None
+
         return _dict
 
     @classmethod

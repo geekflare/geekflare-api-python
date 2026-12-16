@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,9 +26,9 @@ class TlsForwardSecrecyDto(BaseModel):
     """
     TlsForwardSecrecyDto
     """ # noqa: E501
-    negotiated_cipher: Dict[str, Any] = Field(description="Cipher suite negotiated on the primary handshake", alias="negotiatedCipher")
-    ephemeral_key_type: Dict[str, Any] = Field(description="Ephemeral key exchange type (e.g. ECDH, DH), null if the cipher does not provide forward secrecy", alias="ephemeralKeyType")
-    ephemeral_key_size: Dict[str, Any] = Field(description="Ephemeral key size in bits", alias="ephemeralKeySize")
+    negotiated_cipher: Optional[Any] = Field(alias="negotiatedCipher")
+    ephemeral_key_type: Optional[Any] = Field(alias="ephemeralKeyType")
+    ephemeral_key_size: Optional[Any] = Field(alias="ephemeralKeySize")
     __properties: ClassVar[List[str]] = ["negotiatedCipher", "ephemeralKeyType", "ephemeralKeySize"]
 
     model_config = ConfigDict(
@@ -70,6 +70,21 @@ class TlsForwardSecrecyDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if negotiated_cipher (nullable) is None
+        # and model_fields_set contains the field
+        if self.negotiated_cipher is None and "negotiated_cipher" in self.model_fields_set:
+            _dict['negotiatedCipher'] = None
+
+        # set to None if ephemeral_key_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.ephemeral_key_type is None and "ephemeral_key_type" in self.model_fields_set:
+            _dict['ephemeralKeyType'] = None
+
+        # set to None if ephemeral_key_size (nullable) is None
+        # and model_fields_set contains the field
+        if self.ephemeral_key_size is None and "ephemeral_key_size" in self.model_fields_set:
+            _dict['ephemeralKeySize'] = None
+
         return _dict
 
     @classmethod

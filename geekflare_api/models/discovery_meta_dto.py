@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,7 +32,18 @@ class DiscoveryMetaDto(BaseModel):
     max_pages: Union[StrictFloat, StrictInt] = Field(alias="maxPages")
     include_external: StrictBool = Field(alias="includeExternal")
     test: TestMetaDto = Field(description="Test details object")
-    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "test"]
+    sitemap: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "test", "sitemap"]
+
+    @field_validator('sitemap')
+    def sitemap_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['include', 'skip', 'only']):
+            raise ValueError("must be one of enum values ('include', 'skip', 'only')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +103,8 @@ class DiscoveryMetaDto(BaseModel):
             "maxDepth": obj.get("maxDepth"),
             "maxPages": obj.get("maxPages"),
             "includeExternal": obj.get("includeExternal"),
-            "test": TestMetaDto.from_dict(obj["test"]) if obj.get("test") is not None else None
+            "test": TestMetaDto.from_dict(obj["test"]) if obj.get("test") is not None else None,
+            "sitemap": obj.get("sitemap")
         })
         return _obj
 

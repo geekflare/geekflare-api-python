@@ -41,10 +41,12 @@ class WebScrapeMetaDto(BaseModel):
     proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country used, if any", alias="proxyCountry")
     extraction_mode: StrictStr = Field(description="Extraction mode used for this request. When an extraction mode is requested, the result is returned as JSON.", alias="extractionMode")
     template: Optional[StrictStr] = Field(default=None, description="Extraction template used, if extractionMode was `template`")
-    extraction_schema: ExtractionSchemaDto = Field(description="Extraction schema (optional in default mode, required in css/xpath)", alias="extractionSchema")
+    extraction_schema: Optional[ExtractionSchemaDto] = Field(default=None, alias="extractionSchema")
     test: TestMetaDto = Field(description="Test details object")
     ai_prompt_type: Optional[StrictStr] = Field(default=None, description="The aiPrompt.type used for this request, if any", alias="aiPromptType")
-    __properties: ClassVar[List[str]] = ["url", "device", "format", "fileOutput", "blockAds", "renderJS", "stealth", "proxyMode", "proxyUsed", "waitTime", "proxyCountry", "extractionMode", "template", "extractionSchema", "test", "aiPromptType"]
+    template_source: Optional[StrictStr] = Field(default=None, description="Which source the template data was detected from (json-ld, microdata, rdfa, run-params, data-layer, opengraph). Null if nothing was detected.", alias="templateSource")
+    warning: Optional[StrictStr] = Field(default=None, description="Non-fatal warning about this request")
+    __properties: ClassVar[List[str]] = ["url", "device", "format", "fileOutput", "blockAds", "renderJS", "stealth", "proxyMode", "proxyUsed", "waitTime", "proxyCountry", "extractionMode", "template", "extractionSchema", "test", "aiPromptType", "templateSource", "warning"]
 
     @field_validator('device')
     def device_validate_enum(cls, value):
@@ -143,7 +145,9 @@ class WebScrapeMetaDto(BaseModel):
             "template": obj.get("template"),
             "extractionSchema": ExtractionSchemaDto.from_dict(obj["extractionSchema"]) if obj.get("extractionSchema") is not None else None,
             "test": TestMetaDto.from_dict(obj["test"]) if obj.get("test") is not None else None,
-            "aiPromptType": obj.get("aiPromptType")
+            "aiPromptType": obj.get("aiPromptType"),
+            "templateSource": obj.get("templateSource"),
+            "warning": obj.get("warning")
         })
         return _obj
 

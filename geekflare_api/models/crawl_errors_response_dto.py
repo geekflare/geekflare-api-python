@@ -31,7 +31,7 @@ class CrawlErrorsResponseDto(BaseModel):
     """ # noqa: E501
     id: StrictStr
     status: StrictStr
-    crawl_error: Optional[Dict[str, Any]] = Field(default=None, description="Crawl-level error, for example credits exhausted or no pages discovered", alias="crawlError")
+    crawl_error: Optional[Any] = Field(default=None, alias="crawlError")
     total_failed: Union[StrictFloat, StrictInt] = Field(alias="totalFailed")
     summary: List[CrawlErrorSummaryDto]
     errors: List[CrawlErrorDto]
@@ -101,6 +101,11 @@ class CrawlErrorsResponseDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of pagination
         if self.pagination:
             _dict['pagination'] = self.pagination.to_dict()
+        # set to None if crawl_error (nullable) is None
+        # and model_fields_set contains the field
+        if self.crawl_error is None and "crawl_error" in self.model_fields_set:
+            _dict['crawlError'] = None
+
         return _dict
 
     @classmethod

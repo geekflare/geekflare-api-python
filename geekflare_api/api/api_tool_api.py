@@ -16,8 +16,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from pydantic import Field, StrictStr
-from typing import Any, Optional
+from pydantic import Field, StrictBool, StrictStr, field_validator
+from typing import Optional
 from typing_extensions import Annotated
 from geekflare_api.models.brand_dto import BrandDto
 from geekflare_api.models.brand_response_dto import BrandResponseDto
@@ -63,6 +63,9 @@ from geekflare_api.models.tls_scan_dto import TlsScanDto
 from geekflare_api.models.tls_scan_response_dto import TlsScanResponseDto
 from geekflare_api.models.url2_pdf_dto import Url2PdfDto
 from geekflare_api.models.url2_pdf_response_dto import Url2PdfResponseDto
+from geekflare_api.models.web_scrape_async_archive_response_dto import WebScrapeAsyncArchiveResponseDto
+from geekflare_api.models.web_scrape_async_job_response_dto import WebScrapeAsyncJobResponseDto
+from geekflare_api.models.web_scrape_async_request_dto import WebScrapeAsyncRequestDto
 from geekflare_api.models.web_scrape_dto import WebScrapeDto
 from geekflare_api.models.web_scrape_response_dto import WebScrapeResponseDto
 from geekflare_api.models.webhook_deliveries_response_dto import WebhookDeliveriesResponseDto
@@ -645,7 +648,7 @@ class ApiToolApi:
     @validate_call
     def crawl_cancel_api(
         self,
-        id: StrictStr,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -661,8 +664,9 @@ class ApiToolApi:
     ) -> CrawlJobResponseDto:
         """Cancel a running crawl
 
+        Cancel a crawl that has not finished. Pages scraped so far stay available. Returns the crawl with the status `cancelled`.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -695,7 +699,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CrawlJobResponseDto",
+            '201': "CrawlJobResponseDto",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -711,7 +715,7 @@ class ApiToolApi:
     @validate_call
     def crawl_cancel_api_with_http_info(
         self,
-        id: StrictStr,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -727,8 +731,9 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlJobResponseDto]:
         """Cancel a running crawl
 
+        Cancel a crawl that has not finished. Pages scraped so far stay available. Returns the crawl with the status `cancelled`.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -761,7 +766,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CrawlJobResponseDto",
+            '201': "CrawlJobResponseDto",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -777,7 +782,7 @@ class ApiToolApi:
     @validate_call
     def crawl_cancel_api_without_preload_content(
         self,
-        id: StrictStr,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -793,8 +798,9 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Cancel a running crawl
 
+        Cancel a crawl that has not finished. Pages scraped so far stay available. Returns the crawl with the status `cancelled`.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -827,7 +833,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CrawlJobResponseDto",
+            '201': "CrawlJobResponseDto",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -903,8 +909,8 @@ class ApiToolApi:
     @validate_call
     def crawl_download_api(
         self,
-        id: StrictStr,
-        retry: Annotated[Optional[Any], Field(description="Set to true to rebuild after a failed build")] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        retry: Annotated[Optional[StrictBool], Field(description="Set to `true` to rebuild the ZIP after a failed build.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -920,11 +926,12 @@ class ApiToolApi:
     ) -> CrawlArchiveResponseDto:
         """Get a ZIP of the crawled pages
 
+        Get a temporary link to a ZIP of the crawled pages. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the crawl's retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param retry: Set to true to rebuild after a failed build
-        :type retry: object
+        :param retry: Set to `true` to rebuild the ZIP after a failed build.
+        :type retry: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -974,8 +981,8 @@ class ApiToolApi:
     @validate_call
     def crawl_download_api_with_http_info(
         self,
-        id: StrictStr,
-        retry: Annotated[Optional[Any], Field(description="Set to true to rebuild after a failed build")] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        retry: Annotated[Optional[StrictBool], Field(description="Set to `true` to rebuild the ZIP after a failed build.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -991,11 +998,12 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlArchiveResponseDto]:
         """Get a ZIP of the crawled pages
 
+        Get a temporary link to a ZIP of the crawled pages. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the crawl's retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param retry: Set to true to rebuild after a failed build
-        :type retry: object
+        :param retry: Set to `true` to rebuild the ZIP after a failed build.
+        :type retry: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1045,8 +1053,8 @@ class ApiToolApi:
     @validate_call
     def crawl_download_api_without_preload_content(
         self,
-        id: StrictStr,
-        retry: Annotated[Optional[Any], Field(description="Set to true to rebuild after a failed build")] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        retry: Annotated[Optional[StrictBool], Field(description="Set to `true` to rebuild the ZIP after a failed build.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1062,11 +1070,12 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Get a ZIP of the crawled pages
 
+        Get a temporary link to a ZIP of the crawled pages. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the crawl's retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param retry: Set to true to rebuild after a failed build
-        :type retry: object
+        :param retry: Set to `true` to rebuild the ZIP after a failed build.
+        :type retry: bool
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1181,10 +1190,10 @@ class ApiToolApi:
     @validate_call
     def crawl_errors_api(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
-        error_type: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
+        error_type: Annotated[Optional[StrictStr], Field(description="Only list errors of this type. Use a value from `summary[].errorType`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1200,15 +1209,16 @@ class ApiToolApi:
     ) -> CrawlErrorsResponseDto:
         """List failed pages of a crawl with error details
 
+        List the pages of a crawl that failed, with the error type, message, HTTP status and how many retries were used. `summary` counts failures by `errorType`. `crawlError` is set when the whole crawl failed, for example when credits ran out or no pages were found.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
-        :param error_type:
-        :type error_type: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
+        :param error_type: Only list errors of this type. Use a value from `summary[].errorType`.
+        :type error_type: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1259,10 +1269,10 @@ class ApiToolApi:
     @validate_call
     def crawl_errors_api_with_http_info(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
-        error_type: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
+        error_type: Annotated[Optional[StrictStr], Field(description="Only list errors of this type. Use a value from `summary[].errorType`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1278,15 +1288,16 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlErrorsResponseDto]:
         """List failed pages of a crawl with error details
 
+        List the pages of a crawl that failed, with the error type, message, HTTP status and how many retries were used. `summary` counts failures by `errorType`. `crawlError` is set when the whole crawl failed, for example when credits ran out or no pages were found.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
-        :param error_type:
-        :type error_type: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
+        :param error_type: Only list errors of this type. Use a value from `summary[].errorType`.
+        :type error_type: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1337,10 +1348,10 @@ class ApiToolApi:
     @validate_call
     def crawl_errors_api_without_preload_content(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
-        error_type: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
+        error_type: Annotated[Optional[StrictStr], Field(description="Only list errors of this type. Use a value from `summary[].errorType`.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1356,15 +1367,16 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """List failed pages of a crawl with error details
 
+        List the pages of a crawl that failed, with the error type, message, HTTP status and how many retries were used. `summary` counts failures by `errorType`. `crawlError` is set when the whole crawl failed, for example when credits ran out or no pages were found.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
-        :param error_type:
-        :type error_type: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
+        :param error_type: Only list errors of this type. Use a value from `summary[].errorType`.
+        :type error_type: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1490,9 +1502,9 @@ class ApiToolApi:
     @validate_call
     def crawl_list_api(
         self,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
-        status: Optional[Any] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50. Maximum 100.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only list crawls with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1508,13 +1520,14 @@ class ApiToolApi:
     ) -> CrawlListResponseDto:
         """List crawls
 
+        List the crawls started with your account. Filter by `status` and page through the results with `offset` and `limit`.
 
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
-        :param status:
-        :type status: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50. Maximum 100.
+        :type limit: int
+        :param status: Only list crawls with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1564,9 +1577,9 @@ class ApiToolApi:
     @validate_call
     def crawl_list_api_with_http_info(
         self,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
-        status: Optional[Any] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50. Maximum 100.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only list crawls with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1582,13 +1595,14 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlListResponseDto]:
         """List crawls
 
+        List the crawls started with your account. Filter by `status` and page through the results with `offset` and `limit`.
 
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
-        :param status:
-        :type status: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50. Maximum 100.
+        :type limit: int
+        :param status: Only list crawls with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1638,9 +1652,9 @@ class ApiToolApi:
     @validate_call
     def crawl_list_api_without_preload_content(
         self,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
-        status: Optional[Any] = None,
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50. Maximum 100.")] = None,
+        status: Annotated[Optional[StrictStr], Field(description="Only list crawls with this status.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1656,13 +1670,14 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """List crawls
 
+        List the crawls started with your account. Filter by `status` and page through the results with `offset` and `limit`.
 
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
-        :param status:
-        :type status: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50. Maximum 100.
+        :type limit: int
+        :param status: Only list crawls with this status.
+        :type status: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1800,6 +1815,7 @@ class ApiToolApi:
     ) -> CrawlJobResponseDto:
         """Start an asynchronous crawl
 
+        Start a crawl as a background job and get a job `id` right away. Use it for large sites, up to 10,000 pages. Track the job with `GET /crawl/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. When the crawl finishes, read the pages from `GET /crawl/{id}` or download them as a ZIP with `GET /crawl/{id}/download`. The pages and the ZIP are deleted at `expiresAt`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed.
 
         :param crawl_start_request_dto: (required)
         :type crawl_start_request_dto: CrawlStartRequestDto
@@ -1834,7 +1850,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "CrawlJobResponseDto",
+            '201': "CrawlJobResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -1867,6 +1883,7 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlJobResponseDto]:
         """Start an asynchronous crawl
 
+        Start a crawl as a background job and get a job `id` right away. Use it for large sites, up to 10,000 pages. Track the job with `GET /crawl/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. When the crawl finishes, read the pages from `GET /crawl/{id}` or download them as a ZIP with `GET /crawl/{id}/download`. The pages and the ZIP are deleted at `expiresAt`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed.
 
         :param crawl_start_request_dto: (required)
         :type crawl_start_request_dto: CrawlStartRequestDto
@@ -1901,7 +1918,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "CrawlJobResponseDto",
+            '201': "CrawlJobResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -1934,6 +1951,7 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Start an asynchronous crawl
 
+        Start a crawl as a background job and get a job `id` right away. Use it for large sites, up to 10,000 pages. Track the job with `GET /crawl/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. When the crawl finishes, read the pages from `GET /crawl/{id}` or download them as a ZIP with `GET /crawl/{id}/download`. The pages and the ZIP are deleted at `expiresAt`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed.
 
         :param crawl_start_request_dto: (required)
         :type crawl_start_request_dto: CrawlStartRequestDto
@@ -1968,7 +1986,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "CrawlJobResponseDto",
+            '201': "CrawlJobResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -2058,9 +2076,9 @@ class ApiToolApi:
     @validate_call
     def crawl_status_api(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2076,13 +2094,14 @@ class ApiToolApi:
     ) -> CrawlJobResponseDto:
         """Get crawl status, progress, timing and pages
 
+        Get the status of a crawl: progress, timing, credits and its pages. While the crawl is `queued` or `running`, `totalPages` can still grow until `discoveryComplete` is `true`. Each page has a `contentUrl`, a temporary signed link to its content. The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The pages are paged with `offset` and `limit`. `failedPages` counts pages that could not be scraped. Use `GET /crawl/{id}/errors` to see why.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2132,9 +2151,9 @@ class ApiToolApi:
     @validate_call
     def crawl_status_api_with_http_info(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2150,13 +2169,14 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlJobResponseDto]:
         """Get crawl status, progress, timing and pages
 
+        Get the status of a crawl: progress, timing, credits and its pages. While the crawl is `queued` or `running`, `totalPages` can still grow until `discoveryComplete` is `true`. Each page has a `contentUrl`, a temporary signed link to its content. The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The pages are paged with `offset` and `limit`. `failedPages` counts pages that could not be scraped. Use `GET /crawl/{id}/errors` to see why.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2206,9 +2226,9 @@ class ApiToolApi:
     @validate_call
     def crawl_status_api_without_preload_content(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2224,13 +2244,14 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Get crawl status, progress, timing and pages
 
+        Get the status of a crawl: progress, timing, credits and its pages. While the crawl is `queued` or `running`, `totalPages` can still grow until `discoveryComplete` is `true`. Each page has a `contentUrl`, a temporary signed link to its content. The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The pages are paged with `offset` and `limit`. `failedPages` counts pages that could not be scraped. Use `GET /crawl/{id}/errors` to see why.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2366,6 +2387,7 @@ class ApiToolApi:
     ) -> CrawlSyncResponseDto:
         """Crawl a small site and return page content in the same response
 
+        Crawl a website from a start URL and return every page as Markdown or HTML in the same response. Geekflare follows links and sitemaps from the start URL, fetches each page once, and handles JavaScript rendering, retries and proxies. It waits for the crawl to finish and returns up to 500 pages. If it runs out of time, you get the pages finished so far and `partial` is `true`. For larger sites use `POST /crawl`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed. Use [Map](/endpoint/map) first to see what a crawl would visit.
 
         :param crawl_start_request_dto: (required)
         :type crawl_start_request_dto: CrawlStartRequestDto
@@ -2400,7 +2422,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CrawlSyncResponseDto",
+            '201': "CrawlSyncResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -2433,6 +2455,7 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlSyncResponseDto]:
         """Crawl a small site and return page content in the same response
 
+        Crawl a website from a start URL and return every page as Markdown or HTML in the same response. Geekflare follows links and sitemaps from the start URL, fetches each page once, and handles JavaScript rendering, retries and proxies. It waits for the crawl to finish and returns up to 500 pages. If it runs out of time, you get the pages finished so far and `partial` is `true`. For larger sites use `POST /crawl`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed. Use [Map](/endpoint/map) first to see what a crawl would visit.
 
         :param crawl_start_request_dto: (required)
         :type crawl_start_request_dto: CrawlStartRequestDto
@@ -2467,7 +2490,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CrawlSyncResponseDto",
+            '201': "CrawlSyncResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -2500,6 +2523,7 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Crawl a small site and return page content in the same response
 
+        Crawl a website from a start URL and return every page as Markdown or HTML in the same response. Geekflare follows links and sitemaps from the start URL, fetches each page once, and handles JavaScript rendering, retries and proxies. It waits for the crawl to finish and returns up to 500 pages. If it runs out of time, you get the pages finished so far and `partial` is `true`. For larger sites use `POST /crawl`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed. Use [Map](/endpoint/map) first to see what a crawl would visit.
 
         :param crawl_start_request_dto: (required)
         :type crawl_start_request_dto: CrawlStartRequestDto
@@ -2534,7 +2558,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "CrawlSyncResponseDto",
+            '201': "CrawlSyncResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -2624,8 +2648,8 @@ class ApiToolApi:
     @validate_call
     def crawl_trace_api(
         self,
-        id: StrictStr,
-        url: Any,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        url: Annotated[StrictStr, Field(description="The page URL to trace, URL-encoded. It must be one of the URLs in the crawl.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2641,11 +2665,12 @@ class ApiToolApi:
     ) -> CrawlTraceResponseDto:
         """Show how a URL was reached from the seed
 
+        Show how a URL was reached from the start URL: the chain of pages, seed first and the requested URL last. It shows the first link that led to each page, not every link. `found` is `false` if the URL is not part of the crawl.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param url: (required)
-        :type url: object
+        :param url: The page URL to trace, URL-encoded. It must be one of the URLs in the crawl. (required)
+        :type url: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2694,8 +2719,8 @@ class ApiToolApi:
     @validate_call
     def crawl_trace_api_with_http_info(
         self,
-        id: StrictStr,
-        url: Any,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        url: Annotated[StrictStr, Field(description="The page URL to trace, URL-encoded. It must be one of the URLs in the crawl.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2711,11 +2736,12 @@ class ApiToolApi:
     ) -> ApiResponse[CrawlTraceResponseDto]:
         """Show how a URL was reached from the seed
 
+        Show how a URL was reached from the start URL: the chain of pages, seed first and the requested URL last. It shows the first link that led to each page, not every link. `found` is `false` if the URL is not part of the crawl.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param url: (required)
-        :type url: object
+        :param url: The page URL to trace, URL-encoded. It must be one of the URLs in the crawl. (required)
+        :type url: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2764,8 +2790,8 @@ class ApiToolApi:
     @validate_call
     def crawl_trace_api_without_preload_content(
         self,
-        id: StrictStr,
-        url: Any,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        url: Annotated[StrictStr, Field(description="The page URL to trace, URL-encoded. It must be one of the URLs in the crawl.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2781,11 +2807,12 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Show how a URL was reached from the seed
 
+        Show how a URL was reached from the start URL: the chain of pages, seed first and the requested URL last. It shows the first link that led to each page, not every link. `found` is `false` if the URL is not part of the crawl.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param url: (required)
-        :type url: object
+        :param url: The page URL to trace, URL-encoded. It must be one of the URLs in the crawl. (required)
+        :type url: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2899,9 +2926,9 @@ class ApiToolApi:
     @validate_call
     def crawl_webhooks_api(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2917,13 +2944,14 @@ class ApiToolApi:
     ) -> WebhookDeliveriesResponseDto:
         """List webhook deliveries for a crawl
 
+        List every webhook delivery for a crawl: the event, whether it was delivered, how many attempts were made and the last error. Use it to debug a webhook endpoint. See the [Webhooks guide](/guides/webhooks) for the event types.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2973,9 +3001,9 @@ class ApiToolApi:
     @validate_call
     def crawl_webhooks_api_with_http_info(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2991,13 +3019,14 @@ class ApiToolApi:
     ) -> ApiResponse[WebhookDeliveriesResponseDto]:
         """List webhook deliveries for a crawl
 
+        List every webhook delivery for a crawl: the event, whether it was delivered, how many attempts were made and the last error. Use it to debug a webhook endpoint. See the [Webhooks guide](/guides/webhooks) for the event types.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3047,9 +3076,9 @@ class ApiToolApi:
     @validate_call
     def crawl_webhooks_api_without_preload_content(
         self,
-        id: StrictStr,
-        offset: Optional[Any] = None,
-        limit: Optional[Any] = None,
+        id: Annotated[StrictStr, Field(description="The crawl `id` returned by `POST /crawl`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of items to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3065,13 +3094,14 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """List webhook deliveries for a crawl
 
+        List every webhook delivery for a crawl: the event, whether it was delivered, how many attempts were made and the last error. Use it to debug a webhook endpoint. See the [Webhooks guide](/guides/webhooks) for the event types.
 
-        :param id: (required)
+        :param id: The crawl `id` returned by `POST /crawl`. (required)
         :type id: str
-        :param offset:
-        :type offset: object
-        :param limit:
-        :type limit: object
+        :param offset: Number of items to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4339,6 +4369,7 @@ class ApiToolApi:
     ) -> DiscoveryResponseDto:
         """Map the URLs of a website
 
+        List every URL on a website, with its HTTP status code and link depth, without fetching page content. URLs are found from links and sitemaps. The response includes `estimatedCredits`, the minimum cost of crawling the pages that load. Use it to see a site before you crawl it, find broken pages, or build a URL inventory. Waits for the map to finish and returns it in the same response. For large sites use `POST /map/async`. Costs 1 credit per 1,000 URLs.
 
         :param discovery_request_dto: (required)
         :type discovery_request_dto: DiscoveryRequestDto
@@ -4373,7 +4404,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DiscoveryResponseDto",
+            '201': "DiscoveryResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4406,6 +4437,7 @@ class ApiToolApi:
     ) -> ApiResponse[DiscoveryResponseDto]:
         """Map the URLs of a website
 
+        List every URL on a website, with its HTTP status code and link depth, without fetching page content. URLs are found from links and sitemaps. The response includes `estimatedCredits`, the minimum cost of crawling the pages that load. Use it to see a site before you crawl it, find broken pages, or build a URL inventory. Waits for the map to finish and returns it in the same response. For large sites use `POST /map/async`. Costs 1 credit per 1,000 URLs.
 
         :param discovery_request_dto: (required)
         :type discovery_request_dto: DiscoveryRequestDto
@@ -4440,7 +4472,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DiscoveryResponseDto",
+            '201': "DiscoveryResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4473,6 +4505,7 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Map the URLs of a website
 
+        List every URL on a website, with its HTTP status code and link depth, without fetching page content. URLs are found from links and sitemaps. The response includes `estimatedCredits`, the minimum cost of crawling the pages that load. Use it to see a site before you crawl it, find broken pages, or build a URL inventory. Waits for the map to finish and returns it in the same response. For large sites use `POST /map/async`. Costs 1 credit per 1,000 URLs.
 
         :param discovery_request_dto: (required)
         :type discovery_request_dto: DiscoveryRequestDto
@@ -4507,7 +4540,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "DiscoveryResponseDto",
+            '201': "DiscoveryResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4613,6 +4646,7 @@ class ApiToolApi:
     ) -> DiscoveryJobResponseDto:
         """Start a map as a background job
 
+        Start a map as a background job and get a job `id` right away. Poll `GET /map/async/{id}` for the status and URLs, or pass `webhookUrl` to be notified when it finishes (see the Webhooks guide). The response includes a `webhookSecret`, shown once, when you pass a `webhookUrl`. Takes the same request body as `POST /map`.
 
         :param discovery_request_dto: (required)
         :type discovery_request_dto: DiscoveryRequestDto
@@ -4647,7 +4681,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "DiscoveryJobResponseDto",
+            '201': "DiscoveryJobResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4680,6 +4714,7 @@ class ApiToolApi:
     ) -> ApiResponse[DiscoveryJobResponseDto]:
         """Start a map as a background job
 
+        Start a map as a background job and get a job `id` right away. Poll `GET /map/async/{id}` for the status and URLs, or pass `webhookUrl` to be notified when it finishes (see the Webhooks guide). The response includes a `webhookSecret`, shown once, when you pass a `webhookUrl`. Takes the same request body as `POST /map`.
 
         :param discovery_request_dto: (required)
         :type discovery_request_dto: DiscoveryRequestDto
@@ -4714,7 +4749,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "DiscoveryJobResponseDto",
+            '201': "DiscoveryJobResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4747,6 +4782,7 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Start a map as a background job
 
+        Start a map as a background job and get a job `id` right away. Poll `GET /map/async/{id}` for the status and URLs, or pass `webhookUrl` to be notified when it finishes (see the Webhooks guide). The response includes a `webhookSecret`, shown once, when you pass a `webhookUrl`. Takes the same request body as `POST /map`.
 
         :param discovery_request_dto: (required)
         :type discovery_request_dto: DiscoveryRequestDto
@@ -4781,7 +4817,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '202': "DiscoveryJobResponseDto",
+            '201': "DiscoveryJobResponseDto",
             '400': "BaseErrorResponseDto",
         }
         response_data = self.api_client.call_api(
@@ -4871,7 +4907,7 @@ class ApiToolApi:
     @validate_call
     def map_async_status_api(
         self,
-        id: StrictStr,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /map/async`.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4887,8 +4923,9 @@ class ApiToolApi:
     ) -> DiscoveryJobResponseDto:
         """Get map job status/result
 
+        Get the status of a map job started with `POST /map/async`. While the job is `queued` or `running` the response has no URLs. Once it is `completed`, it lists the discovered URLs, `estimatedCredits`, and the `credits` charged.
 
-        :param id: (required)
+        :param id: The job `id` returned by `POST /map/async`. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -4937,7 +4974,7 @@ class ApiToolApi:
     @validate_call
     def map_async_status_api_with_http_info(
         self,
-        id: StrictStr,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /map/async`.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4953,8 +4990,9 @@ class ApiToolApi:
     ) -> ApiResponse[DiscoveryJobResponseDto]:
         """Get map job status/result
 
+        Get the status of a map job started with `POST /map/async`. While the job is `queued` or `running` the response has no URLs. Once it is `completed`, it lists the discovered URLs, `estimatedCredits`, and the `credits` charged.
 
-        :param id: (required)
+        :param id: The job `id` returned by `POST /map/async`. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -5003,7 +5041,7 @@ class ApiToolApi:
     @validate_call
     def map_async_status_api_without_preload_content(
         self,
-        id: StrictStr,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /map/async`.")],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5019,8 +5057,9 @@ class ApiToolApi:
     ) -> RESTResponseType:
         """Get map job status/result
 
+        Get the status of a map job started with `POST /map/async`. While the job is `queued` or `running` the response has no URLs. Once it is `completed`, it lists the discovered URLs, `estimatedCredits`, and the `credits` charged.
 
-        :param id: (required)
+        :param id: The job `id` returned by `POST /map/async`. (required)
         :type id: str
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -8287,7 +8326,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WebScrapeResponseDto",
+            '201': "WebScrapeResponseDto",
             '400': "BaseErrorResponseDto",
             '422': "BaseErrorResponseDto",
             '500': "BaseErrorResponseDto",
@@ -8357,7 +8396,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WebScrapeResponseDto",
+            '201': "WebScrapeResponseDto",
             '400': "BaseErrorResponseDto",
             '422': "BaseErrorResponseDto",
             '500': "BaseErrorResponseDto",
@@ -8427,7 +8466,7 @@ class ApiToolApi:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WebScrapeResponseDto",
+            '201': "WebScrapeResponseDto",
             '400': "BaseErrorResponseDto",
             '422': "BaseErrorResponseDto",
             '500': "BaseErrorResponseDto",
@@ -8501,6 +8540,1135 @@ class ApiToolApi:
         return self.api_client.param_serialize(
             method='POST',
             resource_path='/webscraping',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def web_scrape_async_cancel_api(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WebScrapeAsyncJobResponseDto:
+        """Cancel an async scrape job
+
+        Cancel a job that has not finished. URLs that already finished stay available. Returns the job with the status `cancelled`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_cancel_api_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "WebScrapeAsyncJobResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def web_scrape_async_cancel_api_with_http_info(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WebScrapeAsyncJobResponseDto]:
+        """Cancel an async scrape job
+
+        Cancel a job that has not finished. URLs that already finished stay available. Returns the job with the status `cancelled`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_cancel_api_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "WebScrapeAsyncJobResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def web_scrape_async_cancel_api_without_preload_content(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Cancel an async scrape job
+
+        Cancel a job that has not finished. URLs that already finished stay available. Returns the job with the status `cancelled`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_cancel_api_serialize(
+            id=id,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "WebScrapeAsyncJobResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _web_scrape_async_cancel_api_serialize(
+        self,
+        id,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'x-api-key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/webscraping/async/{id}/cancel',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def web_scrape_async_download_api(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        retry: Annotated[Optional[StrictBool], Field(description="Set to `true` to rebuild the ZIP after a failed build.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WebScrapeAsyncArchiveResponseDto:
+        """Get a ZIP of the scraped results
+
+        Get a temporary link to a ZIP of the scraped results. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param retry: Set to `true` to rebuild the ZIP after a failed build.
+        :type retry: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_download_api_serialize(
+            id=id,
+            retry=retry,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WebScrapeAsyncArchiveResponseDto",
+            '202': "WebScrapeAsyncArchiveResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def web_scrape_async_download_api_with_http_info(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        retry: Annotated[Optional[StrictBool], Field(description="Set to `true` to rebuild the ZIP after a failed build.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WebScrapeAsyncArchiveResponseDto]:
+        """Get a ZIP of the scraped results
+
+        Get a temporary link to a ZIP of the scraped results. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param retry: Set to `true` to rebuild the ZIP after a failed build.
+        :type retry: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_download_api_serialize(
+            id=id,
+            retry=retry,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WebScrapeAsyncArchiveResponseDto",
+            '202': "WebScrapeAsyncArchiveResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def web_scrape_async_download_api_without_preload_content(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        retry: Annotated[Optional[StrictBool], Field(description="Set to `true` to rebuild the ZIP after a failed build.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get a ZIP of the scraped results
+
+        Get a temporary link to a ZIP of the scraped results. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param retry: Set to `true` to rebuild the ZIP after a failed build.
+        :type retry: bool
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_download_api_serialize(
+            id=id,
+            retry=retry,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WebScrapeAsyncArchiveResponseDto",
+            '202': "WebScrapeAsyncArchiveResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _web_scrape_async_download_api_serialize(
+        self,
+        id,
+        retry,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        if retry is not None:
+            
+            _query_params.append(('retry', retry))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'x-api-key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/webscraping/async/{id}/download',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def web_scrape_async_start_api(
+        self,
+        web_scrape_async_request_dto: WebScrapeAsyncRequestDto,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="A retried submit with the same key returns the first job instead of starting and charging a second one.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WebScrapeAsyncJobResponseDto:
+        """Scrape a list of URLs in the background
+
+        Scrape a list of URLs in the background. It starts a job for up to 10,000 URLs and returns its `id` right away, so you don't wait for the pages. The scrape options (such as `format`, `renderJS`, the proxy settings, `extractionMode` and `aiPrompt`) apply to every URL. Duplicates are removed and not charged. Invalid URLs are skipped and listed in `invalidUrls`; the job is rejected only if no URL is valid. Each successful URL costs the same as one `POST /webscraping` call; failed URLs are free. Track the job with `GET /webscraping/async/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. Send an `Idempotency-Key` header so that retrying a request does not start, and charge, a second job.
+
+        :param web_scrape_async_request_dto: (required)
+        :type web_scrape_async_request_dto: WebScrapeAsyncRequestDto
+        :param idempotency_key: A retried submit with the same key returns the first job instead of starting and charging a second one.
+        :type idempotency_key: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_start_api_serialize(
+            web_scrape_async_request_dto=web_scrape_async_request_dto,
+            idempotency_key=idempotency_key,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "WebScrapeAsyncJobResponseDto",
+            '400': "BaseErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def web_scrape_async_start_api_with_http_info(
+        self,
+        web_scrape_async_request_dto: WebScrapeAsyncRequestDto,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="A retried submit with the same key returns the first job instead of starting and charging a second one.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WebScrapeAsyncJobResponseDto]:
+        """Scrape a list of URLs in the background
+
+        Scrape a list of URLs in the background. It starts a job for up to 10,000 URLs and returns its `id` right away, so you don't wait for the pages. The scrape options (such as `format`, `renderJS`, the proxy settings, `extractionMode` and `aiPrompt`) apply to every URL. Duplicates are removed and not charged. Invalid URLs are skipped and listed in `invalidUrls`; the job is rejected only if no URL is valid. Each successful URL costs the same as one `POST /webscraping` call; failed URLs are free. Track the job with `GET /webscraping/async/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. Send an `Idempotency-Key` header so that retrying a request does not start, and charge, a second job.
+
+        :param web_scrape_async_request_dto: (required)
+        :type web_scrape_async_request_dto: WebScrapeAsyncRequestDto
+        :param idempotency_key: A retried submit with the same key returns the first job instead of starting and charging a second one.
+        :type idempotency_key: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_start_api_serialize(
+            web_scrape_async_request_dto=web_scrape_async_request_dto,
+            idempotency_key=idempotency_key,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "WebScrapeAsyncJobResponseDto",
+            '400': "BaseErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def web_scrape_async_start_api_without_preload_content(
+        self,
+        web_scrape_async_request_dto: WebScrapeAsyncRequestDto,
+        idempotency_key: Annotated[Optional[StrictStr], Field(description="A retried submit with the same key returns the first job instead of starting and charging a second one.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Scrape a list of URLs in the background
+
+        Scrape a list of URLs in the background. It starts a job for up to 10,000 URLs and returns its `id` right away, so you don't wait for the pages. The scrape options (such as `format`, `renderJS`, the proxy settings, `extractionMode` and `aiPrompt`) apply to every URL. Duplicates are removed and not charged. Invalid URLs are skipped and listed in `invalidUrls`; the job is rejected only if no URL is valid. Each successful URL costs the same as one `POST /webscraping` call; failed URLs are free. Track the job with `GET /webscraping/async/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. Send an `Idempotency-Key` header so that retrying a request does not start, and charge, a second job.
+
+        :param web_scrape_async_request_dto: (required)
+        :type web_scrape_async_request_dto: WebScrapeAsyncRequestDto
+        :param idempotency_key: A retried submit with the same key returns the first job instead of starting and charging a second one.
+        :type idempotency_key: str
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_start_api_serialize(
+            web_scrape_async_request_dto=web_scrape_async_request_dto,
+            idempotency_key=idempotency_key,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '201': "WebScrapeAsyncJobResponseDto",
+            '400': "BaseErrorResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _web_scrape_async_start_api_serialize(
+        self,
+        web_scrape_async_request_dto,
+        idempotency_key,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        if idempotency_key is not None:
+            _header_params['Idempotency-Key'] = idempotency_key
+        # process the form parameters
+        # process the body parameter
+        if web_scrape_async_request_dto is not None:
+            _body_params = web_scrape_async_request_dto
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'x-api-key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/webscraping/async',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
+    def web_scrape_async_status_api(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of results to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> WebScrapeAsyncJobResponseDto:
+        """Get the status and per-URL results of an async scrape job
+
+        Get the status of an async scrape job: the counts, the credits, `expiresAt`, and a page of per-URL results. Each result has a `contentUrl`, a temporary signed link to the JSON result of that URL (`url`, `meta`, `data`, `aiResult` and `responseInfo`). The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The results are paged with `offset` and `limit`. `failedUrls` counts URLs that could not be scraped, and each of those has an `error`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param offset: Number of results to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_status_api_serialize(
+            id=id,
+            offset=offset,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WebScrapeAsyncJobResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def web_scrape_async_status_api_with_http_info(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of results to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[WebScrapeAsyncJobResponseDto]:
+        """Get the status and per-URL results of an async scrape job
+
+        Get the status of an async scrape job: the counts, the credits, `expiresAt`, and a page of per-URL results. Each result has a `contentUrl`, a temporary signed link to the JSON result of that URL (`url`, `meta`, `data`, `aiResult` and `responseInfo`). The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The results are paged with `offset` and `limit`. `failedUrls` counts URLs that could not be scraped, and each of those has an `error`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param offset: Number of results to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_status_api_serialize(
+            id=id,
+            offset=offset,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WebScrapeAsyncJobResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def web_scrape_async_status_api_without_preload_content(
+        self,
+        id: Annotated[StrictStr, Field(description="The job `id` returned by `POST /webscraping/async`.")],
+        offset: Annotated[Optional[Annotated[int, Field(strict=True, ge=0)]], Field(description="Number of results to skip. Use it with `limit` to page through the results.")] = None,
+        limit: Annotated[Optional[Annotated[int, Field(strict=True, ge=1)]], Field(description="Number of items to return. Defaults to 50.")] = None,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Get the status and per-URL results of an async scrape job
+
+        Get the status of an async scrape job: the counts, the credits, `expiresAt`, and a page of per-URL results. Each result has a `contentUrl`, a temporary signed link to the JSON result of that URL (`url`, `meta`, `data`, `aiResult` and `responseInfo`). The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The results are paged with `offset` and `limit`. `failedUrls` counts URLs that could not be scraped, and each of those has an `error`.
+
+        :param id: The job `id` returned by `POST /webscraping/async`. (required)
+        :type id: str
+        :param offset: Number of results to skip. Use it with `limit` to page through the results.
+        :type offset: int
+        :param limit: Number of items to return. Defaults to 50.
+        :type limit: int
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._web_scrape_async_status_api_serialize(
+            id=id,
+            offset=offset,
+            limit=limit,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "WebScrapeAsyncJobResponseDto",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _web_scrape_async_status_api_serialize(
+        self,
+        id,
+        offset,
+        limit,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        if id is not None:
+            _path_params['id'] = id
+        # process the query parameters
+        if offset is not None:
+            
+            _query_params.append(('offset', offset))
+            
+        if limit is not None:
+            
+            _query_params.append(('limit', limit))
+            
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+
+        # authentication setting
+        _auth_settings: List[str] = [
+            'x-api-key'
+        ]
+
+        return self.api_client.param_serialize(
+            method='GET',
+            resource_path='/webscraping/async/{id}',
             path_params=_path_params,
             query_params=_query_params,
             header_params=_header_params,
