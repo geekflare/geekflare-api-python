@@ -10,6 +10,7 @@ Name | Type | Description | Notes
 **max_pages** | **float** |  | 
 **include_external** | **bool** |  | 
 **test** | [**TestMetaDto**](TestMetaDto.md) | Test details object | 
+**sitemap** | **str** |  | [optional] 
 
 ## Example
 

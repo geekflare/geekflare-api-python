@@ -18,10 +18,10 @@ Name | Type | Description | Notes
 **pages** | [**List[CrawlPageDto]**](CrawlPageDto.md) |  | [optional] 
 **pagination** | [**CrawlPaginationDto**](CrawlPaginationDto.md) |  | [optional] 
 **hold_reason** | **str** | Why the crawl is on hold. Null otherwise. | [optional] 
-**hold_expires_at** | **object** | While on hold: when the crawl fails if credits have not been added. Null otherwise. | [optional] 
-**expires_at** | **object** | When the pages and the ZIP of the crawl are deleted. Set once the crawl has finished. The job record is kept. | [optional] 
+**hold_expires_at** | **object** |  | [optional] 
+**expires_at** | **object** |  | [optional] 
 **content_status** | **str** | expired once the pages and the ZIP have been deleted: contentUrl is then null and the ZIP can no longer be built. | 
-**link_expires_at** | **object** | When the contentUrl links in this response stop working. Never later than expiresAt. | [optional] 
+**link_expires_at** | **object** |  | [optional] 
 **webhook** | [**CrawlWebhookInfoDto**](CrawlWebhookInfoDto.md) | Present when the crawl has a webhookUrl. | [optional] 
 **error** | **object** |  | [optional] 
 **created_at** | **datetime** |  | [optional] 

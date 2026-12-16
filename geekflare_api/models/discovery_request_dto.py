@@ -17,8 +17,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,14 +28,25 @@ class DiscoveryRequestDto(BaseModel):
     DiscoveryRequestDto
     """ # noqa: E501
     url: StrictStr = Field(description="Target URL")
-    max_depth: Optional[Union[StrictFloat, StrictInt]] = Field(default=3, description="Max hops from the seed URL", alias="maxDepth")
-    max_pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=500, alias="maxPages")
-    include_external: Optional[StrictBool] = Field(default=False, alias="includeExternal")
-    allow_patterns: Optional[List[StrictStr]] = Field(default=None, alias="allowPatterns")
-    deny_patterns: Optional[List[StrictStr]] = Field(default=None, alias="denyPatterns")
-    timeout: Optional[Union[StrictFloat, StrictInt]] = 99
-    webhook_url: Optional[StrictStr] = Field(default=None, description="HTTPS URL that receives job events. Only used by async jobs.", alias="webhookUrl")
-    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "allowPatterns", "denyPatterns", "timeout", "webhookUrl"]
+    max_depth: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=0)], Annotated[int, Field(le=10, strict=True, ge=0)]]] = Field(default=3, description="Max hops from the seed URL, up to 10. The start URL is depth 0.", alias="maxDepth")
+    max_pages: Optional[Union[Annotated[float, Field(le=10000, strict=True, ge=1)], Annotated[int, Field(le=10000, strict=True, ge=1)]]] = Field(default=500, description="The most URLs to return, up to 10,000. Discovery stops once this many are found and the result is marked `partial`.", alias="maxPages")
+    include_external: Optional[StrictBool] = Field(default=False, description="Follow links to other domains.", alias="includeExternal")
+    allow_patterns: Optional[List[StrictStr]] = Field(default=None, description="Only list URLs that match one of these patterns, for example `/blog/*`.", alias="allowPatterns")
+    deny_patterns: Optional[List[StrictStr]] = Field(default=None, description="Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.", alias="denyPatterns")
+    timeout: Optional[Union[StrictFloat, StrictInt]] = Field(default=99, description="Seconds to keep looking before returning what has been found so far. The result is then marked `partial`.")
+    webhook_url: Optional[StrictStr] = Field(default=None, description="HTTPS URL that receives job events. Only used by async jobs. See the [Webhooks guide](/guides/webhooks).", alias="webhookUrl")
+    sitemap: Optional[StrictStr] = Field(default='include', description="How sitemaps are used. \"include\" reads the sitemap (from robots.txt, else /sitemap.xml) and follows links, merging both. \"skip\" only follows links. \"only\" uses the sitemap and does not follow links. Needs maxDepth of 1 or more.")
+    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "allowPatterns", "denyPatterns", "timeout", "webhookUrl", "sitemap"]
+
+    @field_validator('sitemap')
+    def sitemap_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['include', 'skip', 'only']):
+            raise ValueError("must be one of enum values ('include', 'skip', 'only')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -94,7 +106,8 @@ class DiscoveryRequestDto(BaseModel):
             "allowPatterns": obj.get("allowPatterns"),
             "denyPatterns": obj.get("denyPatterns"),
             "timeout": obj.get("timeout") if obj.get("timeout") is not None else 99,
-            "webhookUrl": obj.get("webhookUrl")
+            "webhookUrl": obj.get("webhookUrl"),
+            "sitemap": obj.get("sitemap") if obj.get("sitemap") is not None else 'include'
         })
         return _obj
 

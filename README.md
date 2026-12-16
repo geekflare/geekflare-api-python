@@ -3,7 +3,7 @@
 Official Python SDK for the [Geekflare](https://geekflare.com/api/).
 
 - API version: 1.0.0
-- Package version: 0.3.2
+- Package version: 0.5.0
 
 ## Requirements.
 
@@ -50,6 +50,84 @@ with GeekflareClient(api_key="your-api-key") as client:
 | `client.ping(body)`           | Ping a host                                               |
 | `client.lighthouse(body)`     | Run Lighthouse audit                                      |
 | `client.search(body)`         | Perform a web search                                      |
+
+### Async Web Scraping
+
+Scrape up to 10,000 URLs in one background job.
+
+| Method                                                     | Description                                            |
+| ---------------------------------------------------------- | ------------------------------------------------------ |
+| `client.web_scrape_async(body, idempotency_key=None)`      | Start a job                                            |
+| `client.web_scrape_async_status(id, offset=0, limit=50)`   | Get progress and results, with a link to each page     |
+| `client.web_scrape_async_cancel(id)`                       | Cancel a running job                                   |
+| `client.web_scrape_async_download(id)`                     | Get a ZIP of all results                               |
+
+```python
+import time
+
+from geekflare_api.client import GeekflareClient
+from geekflare_api.models import WebScrapeAsyncRequestDto
+
+with GeekflareClient(api_key="your-api-key") as client:
+    job = client.web_scrape_async(
+        WebScrapeAsyncRequestDto(
+            urls=[
+                "https://testingurl.dev/scraping/tables/simple",
+                "https://testingurl.dev/scraping/js-rendered",
+            ],
+            format=["markdown"],
+        )
+    )
+
+    while job["status"] in ("queued", "running"):
+        time.sleep(3)
+        job = client.web_scrape_async_status(job["id"])
+
+    for result in job["results"]:
+        print(result["url"], result["status"], result.get("contentUrl"))
+```
+
+A job that runs out of credits changes to `on_hold` and continues when credits are added.
+
+### Map
+
+| Method                         | Description                         |
+| ------------------------------ | ----------------------------------- |
+| `client.map(body)`             | List the URLs of a website          |
+| `client.map_async(body)`       | Start a map as a background job     |
+| `client.map_async_status(id)`  | Get the status or result of the job |
+
+### Crawl
+
+| Method                         | Description                                                 |
+| ------------------------------ | ----------------------------------------------------------- |
+| `client.crawl_sync(body)`      | Crawl a small site and get the content in the same response |
+| `client.crawl_start(body)`     | Start a crawl in the background                             |
+| `client.crawl_status(id)`      | Get status, progress, timing and pages                      |
+| `client.crawl_list()`          | List crawls                                                 |
+| `client.crawl_errors(id)`      | List failed pages                                           |
+| `client.crawl_trace(id, url)`  | Show how the crawl reached a URL                            |
+| `client.crawl_cancel(id)`      | Cancel a running crawl                                      |
+| `client.crawl_webhooks(id)`    | List webhook deliveries                                     |
+| `client.crawl_download(id)`    | Get a ZIP of the crawled pages                              |
+
+```python
+from geekflare_api.client import GeekflareClient
+from geekflare_api.models import CrawlStartRequestDto, DiscoveryRequestDto
+
+with GeekflareClient(api_key="your-api-key") as client:
+    site = client.map(DiscoveryRequestDto(url="https://testingurl.dev", max_pages=20))
+    print([page["url"] for page in site["data"]["urls"]])
+
+    crawl = client.crawl_sync(
+        CrawlStartRequestDto(
+            url="https://testingurl.dev/scraping/tables/simple",
+            max_pages=5,
+            render_js=False,
+        )
+    )
+    print(crawl["data"])
+```
 
 ## Error Handling
 
@@ -129,6 +207,10 @@ All URIs are relative to *https://api.geekflare.com*
 | _ApiToolApi_ | [**tls_scan**](docs/ApiToolApi.md#tls_scan)                         | **POST** /tlsscan            | Perform TLS scan for a given domain                             |
 | _ApiToolApi_ | [**url2_pdf**](docs/ApiToolApi.md#url2_pdf)                         | **POST** /url2pdf            | Capture a full-page Url2Pdf of a website                        |
 | _ApiToolApi_ | [**web_scrape**](docs/ApiToolApi.md#web_scrape)                     | **POST** /webscraping        | Scrape a webpage with custom options                            |
+| _ApiToolApi_ | [**web_scrape_async_cancel_api**](docs/ApiToolApi.md#web_scrape_async_cancel_api) | **POST** /webscraping/async/{id}/cancel | Cancel a running job |
+| _ApiToolApi_ | [**web_scrape_async_download_api**](docs/ApiToolApi.md#web_scrape_async_download_api) | **GET** /webscraping/async/{id}/download | Get a ZIP of the results |
+| _ApiToolApi_ | [**web_scrape_async_start_api**](docs/ApiToolApi.md#web_scrape_async_start_api) | **POST** /webscraping/async | Scrape a list of URLs as one background job |
+| _ApiToolApi_ | [**web_scrape_async_status_api**](docs/ApiToolApi.md#web_scrape_async_status_api) | **GET** /webscraping/async/{id} | Get job status and results |
 
 ## Documentation For Models
 

@@ -18,9 +18,11 @@ Name | Type | Description | Notes
 **proxy_country** | **str** | Proxy country used, if any | [optional] 
 **extraction_mode** | **str** | Extraction mode used for this request. When an extraction mode is requested, the result is returned as JSON. | 
 **template** | **str** | Extraction template used, if extractionMode was &#x60;template&#x60; | [optional] 
-**extraction_schema** | [**ExtractionSchemaDto**](ExtractionSchemaDto.md) | Extraction schema (optional in default mode, required in css/xpath) | 
+**extraction_schema** | [**ExtractionSchemaDto**](ExtractionSchemaDto.md) |  | [optional] 
 **test** | [**TestMetaDto**](TestMetaDto.md) | Test details object | 
 **ai_prompt_type** | **str** | The aiPrompt.type used for this request, if any | [optional] 
+**template_source** | **str** | Which source the template data was detected from (json-ld, microdata, rdfa, run-params, data-layer, opengraph). Null if nothing was detected. | [optional] 
+**warning** | **str** | Non-fatal warning about this request | [optional] 
 
 ## Example
 

@@ -11,6 +11,7 @@ Name | Type | Description | Notes
 **meta** | [**WebScrapeMetaDto**](WebScrapeMetaDto.md) | Metadata about the request | 
 **data** | [**WebScrapeResponseDtoData**](WebScrapeResponseDtoData.md) |  | 
 **ai_result** | **object** | AI extraction/analysis result. Shape depends on aiPrompt.type. Omitted when aiPrompt was not provided. | [optional] 
+**response_info** | [**ResponseInfoDto**](ResponseInfoDto.md) | Target site status code, final response headers, redirect chain and final URL. Only present when includeResponseInfo&#x3D;true. | [optional] 
 
 ## Example
 

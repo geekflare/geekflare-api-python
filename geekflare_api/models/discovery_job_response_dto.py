@@ -31,11 +31,11 @@ class DiscoveryJobResponseDto(BaseModel):
     id: StrictStr
     status: StrictStr
     count: Optional[Union[StrictFloat, StrictInt]] = None
-    failed_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="failedCount")
+    failed_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="URLs that could not be reached or returned a server error (`5xx`). A `4xx` such as `404` is not counted, so check each URL's `status` to find broken pages.", alias="failedCount")
     partial: Optional[StrictBool] = None
     urls: Optional[List[DiscoveredUrlDto]] = None
     estimated_credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Estimated minimum credits a crawl of the discovered URLs would cost. Present once the job is completed. Proxy surcharges are not included.", alias="estimatedCredits")
-    error: Optional[Dict[str, Any]] = None
+    error: Optional[Any] = None
     credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Credits charged for this discovery job")
     started_at: Optional[datetime] = Field(default=None, alias="startedAt")
     completed_at: Optional[datetime] = Field(default=None, alias="completedAt")
@@ -45,8 +45,8 @@ class DiscoveryJobResponseDto(BaseModel):
     @field_validator('status')
     def status_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['queued', 'running', 'completed', 'failed', 'cancelled']):
-            raise ValueError("must be one of enum values ('queued', 'running', 'completed', 'failed', 'cancelled')")
+        if value not in set(['queued', 'running', 'on_hold', 'completed', 'failed', 'cancelled']):
+            raise ValueError("must be one of enum values ('queued', 'running', 'on_hold', 'completed', 'failed', 'cancelled')")
         return value
 
     model_config = ConfigDict(
@@ -95,6 +95,11 @@ class DiscoveryJobResponseDto(BaseModel):
                 if _item_urls:
                     _items.append(_item_urls.to_dict())
             _dict['urls'] = _items
+        # set to None if error (nullable) is None
+        # and model_fields_set contains the field
+        if self.error is None and "error" in self.model_fields_set:
+            _dict['error'] = None
+
         return _dict
 
     @classmethod

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from geekflare_api.models.response_info_dto import ResponseInfoDto
 from geekflare_api.models.web_scrape_meta_dto import WebScrapeMetaDto
 from geekflare_api.models.web_scrape_response_dto_data import WebScrapeResponseDtoData
 from typing import Optional, Set
@@ -34,7 +35,8 @@ class WebScrapeResponseDto(BaseModel):
     meta: WebScrapeMetaDto = Field(description="Metadata about the request")
     data: WebScrapeResponseDtoData
     ai_result: Optional[Dict[str, Any]] = Field(default=None, description="AI extraction/analysis result. Shape depends on aiPrompt.type. Omitted when aiPrompt was not provided.", alias="aiResult")
-    __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "meta", "data", "aiResult"]
+    response_info: Optional[ResponseInfoDto] = Field(default=None, description="Target site status code, final response headers, redirect chain and final URL. Only present when includeResponseInfo=true.", alias="responseInfo")
+    __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "meta", "data", "aiResult", "responseInfo"]
 
     @field_validator('api_status')
     def api_status_validate_enum(cls, value):
@@ -88,6 +90,9 @@ class WebScrapeResponseDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of data
         if self.data:
             _dict['data'] = self.data.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of response_info
+        if self.response_info:
+            _dict['responseInfo'] = self.response_info.to_dict()
         return _dict
 
     @classmethod
@@ -105,7 +110,8 @@ class WebScrapeResponseDto(BaseModel):
             "apiCode": obj.get("apiCode"),
             "meta": WebScrapeMetaDto.from_dict(obj["meta"]) if obj.get("meta") is not None else None,
             "data": WebScrapeResponseDtoData.from_dict(obj["data"]) if obj.get("data") is not None else None,
-            "aiResult": obj.get("aiResult")
+            "aiResult": obj.get("aiResult"),
+            "responseInfo": ResponseInfoDto.from_dict(obj["responseInfo"]) if obj.get("responseInfo") is not None else None
         })
         return _obj
 

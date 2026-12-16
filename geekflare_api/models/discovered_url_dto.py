@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Union
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,9 +27,20 @@ class DiscoveredUrlDto(BaseModel):
     DiscoveredUrlDto
     """ # noqa: E501
     url: StrictStr
-    status: Dict[str, Any]
+    status: Optional[Any]
     depth: Union[StrictFloat, StrictInt]
-    __properties: ClassVar[List[str]] = ["url", "status", "depth"]
+    source: Optional[StrictStr] = Field(default=None, description="How the URL was found: listed in a sitemap, found by following links, or both. \"sitemap\" alone marks a page nothing links to (an orphan page). The start URL counts as \"link\".")
+    __properties: ClassVar[List[str]] = ["url", "status", "depth", "source"]
+
+    @field_validator('source')
+    def source_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['sitemap', 'link', 'both']):
+            raise ValueError("must be one of enum values ('sitemap', 'link', 'both')")
+        return value
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -70,6 +81,11 @@ class DiscoveredUrlDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if status (nullable) is None
+        # and model_fields_set contains the field
+        if self.status is None and "status" in self.model_fields_set:
+            _dict['status'] = None
+
         return _dict
 
     @classmethod
@@ -84,7 +100,8 @@ class DiscoveredUrlDto(BaseModel):
         _obj = cls.model_validate({
             "url": obj.get("url"),
             "status": obj.get("status"),
-            "depth": obj.get("depth")
+            "depth": obj.get("depth"),
+            "source": obj.get("source")
         })
         return _obj
 

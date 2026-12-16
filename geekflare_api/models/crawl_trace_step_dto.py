@@ -30,7 +30,7 @@ class CrawlTraceStepDto(BaseModel):
     depth: Union[StrictFloat, StrictInt]
     discovered_via: Optional[StrictStr] = Field(default=None, description="How this URL was first found: the seed, an HTML link, a sitemap entry or a link in a text/markdown file", alias="discoveredVia")
     status: StrictStr
-    http_status_code: Optional[Dict[str, Any]] = Field(default=None, alias="httpStatusCode")
+    http_status_code: Optional[Any] = Field(default=None, alias="httpStatusCode")
     __properties: ClassVar[List[str]] = ["url", "depth", "discoveredVia", "status", "httpStatusCode"]
 
     @field_validator('discovered_via')
@@ -89,6 +89,11 @@ class CrawlTraceStepDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if http_status_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.http_status_code is None and "http_status_code" in self.model_fields_set:
+            _dict['httpStatusCode'] = None
+
         return _dict
 
     @classmethod

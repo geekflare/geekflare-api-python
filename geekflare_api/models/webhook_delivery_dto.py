@@ -31,18 +31,18 @@ class WebhookDeliveryDto(BaseModel):
     event: StrictStr
     status: StrictStr
     attempts: Union[StrictFloat, StrictInt]
-    last_http_status: Optional[Dict[str, Any]] = Field(default=None, alias="lastHttpStatus")
-    last_error: Optional[Dict[str, Any]] = Field(default=None, alias="lastError")
-    next_attempt_at: Optional[Dict[str, Any]] = Field(default=None, alias="nextAttemptAt")
-    delivered_at: Optional[Dict[str, Any]] = Field(default=None, alias="deliveredAt")
+    last_http_status: Optional[Any] = Field(default=None, alias="lastHttpStatus")
+    last_error: Optional[Any] = Field(default=None, alias="lastError")
+    next_attempt_at: Optional[Any] = Field(default=None, alias="nextAttemptAt")
+    delivered_at: Optional[Any] = Field(default=None, alias="deliveredAt")
     created_at: datetime = Field(alias="createdAt")
     __properties: ClassVar[List[str]] = ["id", "event", "status", "attempts", "lastHttpStatus", "lastError", "nextAttemptAt", "deliveredAt", "createdAt"]
 
     @field_validator('event')
     def event_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['crawl.started', 'crawl.page', 'crawl.on_hold', 'crawl.resumed', 'crawl.completed', 'crawl.failed', 'crawl.cancelled', 'map.completed', 'map.failed']):
-            raise ValueError("must be one of enum values ('crawl.started', 'crawl.page', 'crawl.on_hold', 'crawl.resumed', 'crawl.completed', 'crawl.failed', 'crawl.cancelled', 'map.completed', 'map.failed')")
+        if value not in set(['crawl.started', 'crawl.page', 'crawl.on_hold', 'crawl.resumed', 'crawl.completed', 'crawl.failed', 'crawl.cancelled', 'map.completed', 'map.failed', 'webscraping.started', 'webscraping.page', 'webscraping.on_hold', 'webscraping.resumed', 'webscraping.completed', 'webscraping.failed', 'webscraping.cancelled']):
+            raise ValueError("must be one of enum values ('crawl.started', 'crawl.page', 'crawl.on_hold', 'crawl.resumed', 'crawl.completed', 'crawl.failed', 'crawl.cancelled', 'map.completed', 'map.failed', 'webscraping.started', 'webscraping.page', 'webscraping.on_hold', 'webscraping.resumed', 'webscraping.completed', 'webscraping.failed', 'webscraping.cancelled')")
         return value
 
     @field_validator('status')
@@ -91,6 +91,26 @@ class WebhookDeliveryDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if last_http_status (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_http_status is None and "last_http_status" in self.model_fields_set:
+            _dict['lastHttpStatus'] = None
+
+        # set to None if last_error (nullable) is None
+        # and model_fields_set contains the field
+        if self.last_error is None and "last_error" in self.model_fields_set:
+            _dict['lastError'] = None
+
+        # set to None if next_attempt_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.next_attempt_at is None and "next_attempt_at" in self.model_fields_set:
+            _dict['nextAttemptAt'] = None
+
+        # set to None if delivered_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.delivered_at is None and "delivered_at" in self.model_fields_set:
+            _dict['deliveredAt'] = None
+
         return _dict
 
     @classmethod

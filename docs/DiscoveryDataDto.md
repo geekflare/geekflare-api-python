@@ -7,7 +7,7 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **urls** | [**List[DiscoveredUrlDto]**](DiscoveredUrlDto.md) |  | 
 **count** | **float** |  | 
-**failed_count** | **float** |  | 
+**failed_count** | **float** | URLs that could not be reached or returned a server error (&#x60;5xx&#x60;). A &#x60;4xx&#x60; such as &#x60;404&#x60; is not counted, so check each URL&#39;s &#x60;status&#x60; to find broken pages. | 
 **elapsed_seconds** | **float** |  | 
 **partial** | **bool** |  | [default to False]
 **discovery_complete** | **bool** | Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count | [optional] [default to True]

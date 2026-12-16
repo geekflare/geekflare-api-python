@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -26,23 +27,24 @@ class CrawlStartRequestDto(BaseModel):
     """
     CrawlStartRequestDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL")
-    max_depth: Optional[Union[StrictFloat, StrictInt]] = Field(default=3, description="Max hops from the seed URL", alias="maxDepth")
-    max_pages: Optional[Union[StrictFloat, StrictInt]] = Field(default=500, alias="maxPages")
-    include_external: Optional[StrictBool] = Field(default=False, alias="includeExternal")
-    allow_patterns: Optional[List[StrictStr]] = Field(default=None, alias="allowPatterns")
-    deny_patterns: Optional[List[StrictStr]] = Field(default=None, alias="denyPatterns")
-    timeout: Optional[Union[StrictFloat, StrictInt]] = 99
-    webhook_url: Optional[StrictStr] = Field(default=None, description="HTTPS URL that receives job events. Only used by async jobs.", alias="webhookUrl")
+    url: StrictStr = Field(description="Where the crawl starts. Any public URL, or a sitemap URL to crawl every page in it.")
+    max_depth: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=3, description="How many links away from the start URL to follow. The start URL is depth 0, so `0` crawls only that page.", alias="maxDepth")
+    max_pages: Optional[Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]]] = Field(default=500, description="The most pages to crawl. Up to 500 for `POST /crawl/sync` and up to 10,000 for `POST /crawl`. Discovery stops once this many pages are found and the crawl is marked partial.", alias="maxPages")
+    include_external: Optional[StrictBool] = Field(default=False, description="Follow links to other domains.", alias="includeExternal")
+    allow_patterns: Optional[List[StrictStr]] = Field(default=None, description="Only crawl URLs that match one of these patterns, for example `/docs/*`.", alias="allowPatterns")
+    deny_patterns: Optional[List[StrictStr]] = Field(default=None, description="Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.", alias="denyPatterns")
+    timeout: Optional[Union[StrictFloat, StrictInt]] = Field(default=99, description="Seconds to wait before returning the pages finished so far. The result is then marked `partial`.")
+    webhook_url: Optional[StrictStr] = Field(default=None, description="HTTPS URL that receives job events. Only used by `POST /crawl`. See the [Webhooks guide](/guides/webhooks).", alias="webhookUrl")
     device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.")
     block_ads: Optional[StrictBool] = Field(default=True, description="Whether to block ads", alias="blockAds")
-    render_js: Optional[StrictBool] = Field(default=True, description="Whether to render JavaScript", alias="renderJS")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry")
-    format: Optional[StrictStr] = 'markdown'
+    render_js: Optional[StrictBool] = Field(default=True, description="Render pages in a headless browser. Set to `false` for static sites: it is faster and costs less per page.", alias="renderJS")
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Country code (ISO alpha-2) to crawl through a proxy in, for example `us`. Pages that succeed through a proxy cost extra credits.", alias="proxyCountry")
+    format: Optional[StrictStr] = Field(default='markdown', description="Output format of each page.")
     max_retries: Optional[Union[StrictFloat, StrictInt]] = Field(default=1, description="Retries per page before it is counted as failed", alias="maxRetries")
-    proxy_mode: Optional[StrictStr] = Field(default='false', description="Pages that succeed through a proxy cost extra credits", alias="proxyMode")
-    webhook_events: Optional[List[StrictStr]] = Field(default=None, description="Defaults to started, on_hold, resumed, completed, failed and cancelled. Add crawl.page for one call per page.", alias="webhookEvents")
-    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "allowPatterns", "denyPatterns", "timeout", "webhookUrl", "device", "blockAds", "renderJS", "proxyCountry", "format", "maxRetries", "proxyMode", "webhookEvents"]
+    proxy_mode: Optional[StrictStr] = Field(default='false', description="`auto` uses a proxy only for pages that block the crawler. `true` always uses one. `false` never does. Pages that succeed through a proxy cost extra credits.", alias="proxyMode")
+    webhook_events: Optional[List[StrictStr]] = Field(default=None, description="Which events to send to `webhookUrl`. Defaults to `crawl.started`, `crawl.on_hold`, `crawl.resumed`, `crawl.completed`, `crawl.failed` and `crawl.cancelled`. Add `crawl.page` for one call per page.", alias="webhookEvents")
+    sitemap: Optional[StrictStr] = Field(default='include', description="How sitemaps are used. \"include\" reads the sitemap (from robots.txt, else /sitemap.xml) and follows links, merging both. \"skip\" only follows links. \"only\" uses the sitemap and does not follow links. Needs maxDepth of 1 or more.")
+    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "allowPatterns", "denyPatterns", "timeout", "webhookUrl", "device", "blockAds", "renderJS", "proxyCountry", "format", "maxRetries", "proxyMode", "webhookEvents", "sitemap"]
 
     @field_validator('device')
     def device_validate_enum(cls, value):
@@ -83,6 +85,16 @@ class CrawlStartRequestDto(BaseModel):
         for i in value:
             if i not in set(['crawl.started', 'crawl.page', 'crawl.on_hold', 'crawl.resumed', 'crawl.completed', 'crawl.failed', 'crawl.cancelled']):
                 raise ValueError("each list item must be one of ('crawl.started', 'crawl.page', 'crawl.on_hold', 'crawl.resumed', 'crawl.completed', 'crawl.failed', 'crawl.cancelled')")
+        return value
+
+    @field_validator('sitemap')
+    def sitemap_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        if value not in set(['include', 'skip', 'only']):
+            raise ValueError("must be one of enum values ('include', 'skip', 'only')")
         return value
 
     model_config = ConfigDict(
@@ -151,7 +163,8 @@ class CrawlStartRequestDto(BaseModel):
             "format": obj.get("format") if obj.get("format") is not None else 'markdown',
             "maxRetries": obj.get("maxRetries") if obj.get("maxRetries") is not None else 1,
             "proxyMode": obj.get("proxyMode") if obj.get("proxyMode") is not None else 'false',
-            "webhookEvents": obj.get("webhookEvents")
+            "webhookEvents": obj.get("webhookEvents"),
+            "sitemap": obj.get("sitemap") if obj.get("sitemap") is not None else 'include'
         })
         return _obj
 

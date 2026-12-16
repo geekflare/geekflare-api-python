@@ -1,8 +1,13 @@
 import json
+from typing import Optional
+
 import geekflare_api
 from geekflare_api.api.api_tool_api import ApiToolApi
 from geekflare_api.models import (
+    BrandDto,
     BrokenLinkDto,
+    CrawlStartRequestDto,
+    DiscoveryRequestDto,
     DnsRecordDto,
     DnsSecDto,
     LighthouseDto,
@@ -18,6 +23,7 @@ from geekflare_api.models import (
     SiteStatusDto,
     TlsScanDto,
     Url2PdfDto,
+    WebScrapeAsyncRequestDto,
     WebScrapeDto,
 )
 
@@ -83,6 +89,84 @@ class GeekflareClient:
 
     def search(self, body: SearchRequestDto):
         return self._call(self._api.search_without_preload_content, search_request_dto=body)
+
+    # Brand
+
+    def brand(self, body: BrandDto):
+        return self._call(self._api.brand_without_preload_content, brand_dto=body)
+
+    # Async web scraping
+
+    def web_scrape_async(self, body: WebScrapeAsyncRequestDto, idempotency_key: Optional[str] = None):
+        """Start a job that scrapes up to 10,000 URLs. Returns the job with its id."""
+        return self._call(
+            self._api.web_scrape_async_start_api_without_preload_content,
+            web_scrape_async_request_dto=body,
+            idempotency_key=idempotency_key,
+        )
+
+    def web_scrape_async_status(self, id: str, offset: Optional[int] = None, limit: Optional[int] = None):
+        """Get the progress and results of a job. Each result links to its content in contentUrl."""
+        return self._call(self._api.web_scrape_async_status_api_without_preload_content, id=id, offset=offset, limit=limit)
+
+    def web_scrape_async_cancel(self, id: str):
+        return self._call(self._api.web_scrape_async_cancel_api_without_preload_content, id=id)
+
+    def web_scrape_async_download(self, id: str, retry: Optional[bool] = None):
+        """Get a ZIP of all results. Call again while the status is building."""
+        return self._call(self._api.web_scrape_async_download_api_without_preload_content, id=id, retry=retry)
+
+    # Map
+
+    def map(self, body: DiscoveryRequestDto):
+        return self._call(self._api.map_api_without_preload_content, discovery_request_dto=body)
+
+    def map_async(self, body: DiscoveryRequestDto):
+        return self._call(self._api.map_async_api_without_preload_content, discovery_request_dto=body)
+
+    def map_async_status(self, id: str):
+        return self._call(self._api.map_async_status_api_without_preload_content, id=id)
+
+    # Crawl
+
+    def crawl_sync(self, body: CrawlStartRequestDto):
+        """Crawl a small site and return the page content in the same response."""
+        return self._call(self._api.crawl_sync_api_without_preload_content, crawl_start_request_dto=body)
+
+    def crawl_start(self, body: CrawlStartRequestDto):
+        """Start a crawl in the background. Returns the crawl with its id."""
+        return self._call(self._api.crawl_start_api_without_preload_content, crawl_start_request_dto=body)
+
+    def crawl_list(self, offset: Optional[int] = None, limit: Optional[int] = None, status: Optional[str] = None):
+        return self._call(self._api.crawl_list_api_without_preload_content, offset=offset, limit=limit, status=status)
+
+    def crawl_status(self, id: str, offset: Optional[int] = None, limit: Optional[int] = None):
+        return self._call(self._api.crawl_status_api_without_preload_content, id=id, offset=offset, limit=limit)
+
+    def crawl_errors(
+        self,
+        id: str,
+        offset: Optional[int] = None,
+        limit: Optional[int] = None,
+        error_type: Optional[str] = None,
+    ):
+        return self._call(
+            self._api.crawl_errors_api_without_preload_content, id=id, offset=offset, limit=limit, error_type=error_type
+        )
+
+    def crawl_trace(self, id: str, url: str):
+        """Show how the crawl reached a URL."""
+        return self._call(self._api.crawl_trace_api_without_preload_content, id=id, url=url)
+
+    def crawl_cancel(self, id: str):
+        return self._call(self._api.crawl_cancel_api_without_preload_content, id=id)
+
+    def crawl_webhooks(self, id: str, offset: Optional[int] = None, limit: Optional[int] = None):
+        return self._call(self._api.crawl_webhooks_api_without_preload_content, id=id, offset=offset, limit=limit)
+
+    def crawl_download(self, id: str, retry: Optional[bool] = None):
+        """Get a ZIP of the crawled pages. Call again while the status is building."""
+        return self._call(self._api.crawl_download_api_without_preload_content, id=id, retry=retry)
 
     def __enter__(self):
         return self

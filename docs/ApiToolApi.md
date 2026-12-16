@@ -34,6 +34,10 @@ Method | HTTP request | Description
 [**tls_scan**](ApiToolApi.md#tls_scan) | **POST** /tlsscan | Perform TLS scan for a given domain
 [**url2_pdf**](ApiToolApi.md#url2_pdf) | **POST** /url2pdf | Capture a full-page Url2Pdf of a website
 [**web_scrape**](ApiToolApi.md#web_scrape) | **POST** /webscraping | Scrape a webpage with custom options
+[**web_scrape_async_cancel_api**](ApiToolApi.md#web_scrape_async_cancel_api) | **POST** /webscraping/async/{id}/cancel | Cancel an async scrape job
+[**web_scrape_async_download_api**](ApiToolApi.md#web_scrape_async_download_api) | **GET** /webscraping/async/{id}/download | Get a ZIP of the scraped results
+[**web_scrape_async_start_api**](ApiToolApi.md#web_scrape_async_start_api) | **POST** /webscraping/async | Scrape a list of URLs in the background
+[**web_scrape_async_status_api**](ApiToolApi.md#web_scrape_async_status_api) | **GET** /webscraping/async/{id} | Get the status and per-URL results of an async scrape job
 
 
 # **brand**
@@ -204,6 +208,8 @@ Name | Type | Description  | Notes
 
 Cancel a running crawl
 
+Cancel a crawl that has not finished. Pages scraped so far stay available. Returns the crawl with the status `cancelled`.
+
 ### Example
 
 * Api Key Authentication (x-api-key):
@@ -235,7 +241,7 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
+    id = 'id_example' # str | The crawl `id` returned by `POST /crawl`.
 
     try:
         # Cancel a running crawl
@@ -253,7 +259,7 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
+ **id** | **str**| The crawl &#x60;id&#x60; returned by &#x60;POST /crawl&#x60;. | 
 
 ### Return type
 
@@ -272,7 +278,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**201** | The cancelled crawl. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -280,6 +286,8 @@ Name | Type | Description  | Notes
 > CrawlArchiveResponseDto crawl_download_api(id, retry=retry)
 
 Get a ZIP of the crawled pages
+
+Get a temporary link to a ZIP of the crawled pages. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the crawl's retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
 
 ### Example
 
@@ -312,8 +320,8 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
-    retry = None # object | Set to true to rebuild after a failed build (optional)
+    id = 'id_example' # str | The crawl `id` returned by `POST /crawl`.
+    retry = True # bool | Set to `true` to rebuild the ZIP after a failed build. (optional)
 
     try:
         # Get a ZIP of the crawled pages
@@ -331,8 +339,8 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
- **retry** | [**object**](.md)| Set to true to rebuild after a failed build | [optional] 
+ **id** | **str**| The crawl &#x60;id&#x60; returned by &#x60;POST /crawl&#x60;. | 
+ **retry** | **bool**| Set to &#x60;true&#x60; to rebuild the ZIP after a failed build. | [optional] 
 
 ### Return type
 
@@ -351,8 +359,8 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
-**202** | Archive is being built. Call again shortly. |  -  |
+**200** | The ZIP is ready. |  -  |
+**202** | The ZIP is being built. Call again shortly. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -360,6 +368,8 @@ Name | Type | Description  | Notes
 > CrawlErrorsResponseDto crawl_errors_api(id, offset=offset, limit=limit, error_type=error_type)
 
 List failed pages of a crawl with error details
+
+List the pages of a crawl that failed, with the error type, message, HTTP status and how many retries were used. `summary` counts failures by `errorType`. `crawlError` is set when the whole crawl failed, for example when credits ran out or no pages were found.
 
 ### Example
 
@@ -392,10 +402,10 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
-    offset = None # object |  (optional)
-    limit = None # object |  (optional)
-    error_type = None # object |  (optional)
+    id = 'id_example' # str | The crawl `id` returned by `POST /crawl`.
+    offset = 56 # int | Number of items to skip. Use it with `limit` to page through the results. (optional)
+    limit = 56 # int | Number of items to return. Defaults to 50. (optional)
+    error_type = 'error_type_example' # str | Only list errors of this type. Use a value from `summary[].errorType`. (optional)
 
     try:
         # List failed pages of a crawl with error details
@@ -413,10 +423,10 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
- **offset** | [**object**](.md)|  | [optional] 
- **limit** | [**object**](.md)|  | [optional] 
- **error_type** | [**object**](.md)|  | [optional] 
+ **id** | **str**| The crawl &#x60;id&#x60; returned by &#x60;POST /crawl&#x60;. | 
+ **offset** | **int**| Number of items to skip. Use it with &#x60;limit&#x60; to page through the results. | [optional] 
+ **limit** | **int**| Number of items to return. Defaults to 50. | [optional] 
+ **error_type** | **str**| Only list errors of this type. Use a value from &#x60;summary[].errorType&#x60;. | [optional] 
 
 ### Return type
 
@@ -435,7 +445,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**200** | Failed pages. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -443,6 +453,8 @@ Name | Type | Description  | Notes
 > CrawlListResponseDto crawl_list_api(offset=offset, limit=limit, status=status)
 
 List crawls
+
+List the crawls started with your account. Filter by `status` and page through the results with `offset` and `limit`.
 
 ### Example
 
@@ -475,9 +487,9 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    offset = None # object |  (optional)
-    limit = None # object |  (optional)
-    status = None # object |  (optional)
+    offset = 56 # int | Number of items to skip. Use it with `limit` to page through the results. (optional)
+    limit = 56 # int | Number of items to return. Defaults to 50. Maximum 100. (optional)
+    status = 'status_example' # str | Only list crawls with this status. (optional)
 
     try:
         # List crawls
@@ -495,9 +507,9 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **offset** | [**object**](.md)|  | [optional] 
- **limit** | [**object**](.md)|  | [optional] 
- **status** | [**object**](.md)|  | [optional] 
+ **offset** | **int**| Number of items to skip. Use it with &#x60;limit&#x60; to page through the results. | [optional] 
+ **limit** | **int**| Number of items to return. Defaults to 50. Maximum 100. | [optional] 
+ **status** | **str**| Only list crawls with this status. | [optional] 
 
 ### Return type
 
@@ -516,7 +528,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**200** | A page of crawls. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -524,6 +536,8 @@ Name | Type | Description  | Notes
 > CrawlJobResponseDto crawl_start_api(crawl_start_request_dto)
 
 Start an asynchronous crawl
+
+Start a crawl as a background job and get a job `id` right away. Use it for large sites, up to 10,000 pages. Track the job with `GET /crawl/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. When the crawl finishes, read the pages from `GET /crawl/{id}` or download them as a ZIP with `GET /crawl/{id}/download`. The pages and the ZIP are deleted at `expiresAt`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed.
 
 ### Example
 
@@ -557,7 +571,7 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    crawl_start_request_dto = geekflare_api.CrawlStartRequestDto() # CrawlStartRequestDto | 
+    crawl_start_request_dto = {"url":"https://example.com","maxPages":1000} # CrawlStartRequestDto | 
 
     try:
         # Start an asynchronous crawl
@@ -594,7 +608,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**202** |  |  -  |
+**201** | Crawl queued. Track it with &#x60;GET /crawl/{id}&#x60;. |  -  |
 **400** | Invalid URL. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -603,6 +617,8 @@ Name | Type | Description  | Notes
 > CrawlJobResponseDto crawl_status_api(id, offset=offset, limit=limit)
 
 Get crawl status, progress, timing and pages
+
+Get the status of a crawl: progress, timing, credits and its pages. While the crawl is `queued` or `running`, `totalPages` can still grow until `discoveryComplete` is `true`. Each page has a `contentUrl`, a temporary signed link to its content. The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The pages are paged with `offset` and `limit`. `failedPages` counts pages that could not be scraped. Use `GET /crawl/{id}/errors` to see why.
 
 ### Example
 
@@ -635,9 +651,9 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
-    offset = None # object |  (optional)
-    limit = None # object |  (optional)
+    id = 'id_example' # str | The crawl `id` returned by `POST /crawl`.
+    offset = 56 # int | Number of items to skip. Use it with `limit` to page through the results. (optional)
+    limit = 56 # int | Number of items to return. Defaults to 50. (optional)
 
     try:
         # Get crawl status, progress, timing and pages
@@ -655,9 +671,9 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
- **offset** | [**object**](.md)|  | [optional] 
- **limit** | [**object**](.md)|  | [optional] 
+ **id** | **str**| The crawl &#x60;id&#x60; returned by &#x60;POST /crawl&#x60;. | 
+ **offset** | **int**| Number of items to skip. Use it with &#x60;limit&#x60; to page through the results. | [optional] 
+ **limit** | **int**| Number of items to return. Defaults to 50. | [optional] 
 
 ### Return type
 
@@ -676,7 +692,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**200** | Crawl status and pages. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -684,6 +700,8 @@ Name | Type | Description  | Notes
 > CrawlSyncResponseDto crawl_sync_api(crawl_start_request_dto)
 
 Crawl a small site and return page content in the same response
+
+Crawl a website from a start URL and return every page as Markdown or HTML in the same response. Geekflare follows links and sitemaps from the start URL, fetches each page once, and handles JavaScript rendering, retries and proxies. It waits for the crawl to finish and returns up to 500 pages. If it runs out of time, you get the pages finished so far and `partial` is `true`. For larger sites use `POST /crawl`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed. Use [Map](/endpoint/map) first to see what a crawl would visit.
 
 ### Example
 
@@ -717,7 +735,7 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    crawl_start_request_dto = geekflare_api.CrawlStartRequestDto() # CrawlStartRequestDto | 
+    crawl_start_request_dto = {"url":"https://example.com","maxPages":20} # CrawlStartRequestDto | 
 
     try:
         # Crawl a small site and return page content in the same response
@@ -754,7 +772,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**201** | Crawl result. &#x60;partial&#x60; is &#x60;true&#x60; when a limit cut the crawl short. |  -  |
 **400** | Invalid URL. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -763,6 +781,8 @@ Name | Type | Description  | Notes
 > CrawlTraceResponseDto crawl_trace_api(id, url)
 
 Show how a URL was reached from the seed
+
+Show how a URL was reached from the start URL: the chain of pages, seed first and the requested URL last. It shows the first link that led to each page, not every link. `found` is `false` if the URL is not part of the crawl.
 
 ### Example
 
@@ -795,8 +815,8 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
-    url = None # object | 
+    id = 'id_example' # str | The crawl `id` returned by `POST /crawl`.
+    url = 'url_example' # str | The page URL to trace, URL-encoded. It must be one of the URLs in the crawl.
 
     try:
         # Show how a URL was reached from the seed
@@ -814,8 +834,8 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
- **url** | [**object**](.md)|  | 
+ **id** | **str**| The crawl &#x60;id&#x60; returned by &#x60;POST /crawl&#x60;. | 
+ **url** | **str**| The page URL to trace, URL-encoded. It must be one of the URLs in the crawl. | 
 
 ### Return type
 
@@ -834,7 +854,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**200** | How the URL was reached. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -842,6 +862,8 @@ Name | Type | Description  | Notes
 > WebhookDeliveriesResponseDto crawl_webhooks_api(id, offset=offset, limit=limit)
 
 List webhook deliveries for a crawl
+
+List every webhook delivery for a crawl: the event, whether it was delivered, how many attempts were made and the last error. Use it to debug a webhook endpoint. See the [Webhooks guide](/guides/webhooks) for the event types.
 
 ### Example
 
@@ -874,9 +896,9 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
-    offset = None # object |  (optional)
-    limit = None # object |  (optional)
+    id = 'id_example' # str | The crawl `id` returned by `POST /crawl`.
+    offset = 56 # int | Number of items to skip. Use it with `limit` to page through the results. (optional)
+    limit = 56 # int | Number of items to return. Defaults to 50. (optional)
 
     try:
         # List webhook deliveries for a crawl
@@ -894,9 +916,9 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
- **offset** | [**object**](.md)|  | [optional] 
- **limit** | [**object**](.md)|  | [optional] 
+ **id** | **str**| The crawl &#x60;id&#x60; returned by &#x60;POST /crawl&#x60;. | 
+ **offset** | **int**| Number of items to skip. Use it with &#x60;limit&#x60; to page through the results. | [optional] 
+ **limit** | **int**| Number of items to return. Defaults to 50. | [optional] 
 
 ### Return type
 
@@ -915,7 +937,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** |  |  -  |
+**200** | Webhook deliveries. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 
@@ -1256,6 +1278,8 @@ Name | Type | Description  | Notes
 
 Map the URLs of a website
 
+List every URL on a website, with its HTTP status code and link depth, without fetching page content. URLs are found from links and sitemaps. The response includes `estimatedCredits`, the minimum cost of crawling the pages that load. Use it to see a site before you crawl it, find broken pages, or build a URL inventory. Waits for the map to finish and returns it in the same response. For large sites use `POST /map/async`. Costs 1 credit per 1,000 URLs.
+
 ### Example
 
 * Api Key Authentication (x-api-key):
@@ -1288,7 +1312,7 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    discovery_request_dto = geekflare_api.DiscoveryRequestDto() # DiscoveryRequestDto | 
+    discovery_request_dto = {"url":"https://example.com"} # DiscoveryRequestDto | 
 
     try:
         # Map the URLs of a website
@@ -1325,7 +1349,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Map completed successfully |  -  |
+**201** | Map completed successfully |  -  |
 **400** | Invalid URL. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1334,6 +1358,8 @@ Name | Type | Description  | Notes
 > DiscoveryJobResponseDto map_async_api(discovery_request_dto)
 
 Start a map as a background job
+
+Start a map as a background job and get a job `id` right away. Poll `GET /map/async/{id}` for the status and URLs, or pass `webhookUrl` to be notified when it finishes (see the Webhooks guide). The response includes a `webhookSecret`, shown once, when you pass a `webhookUrl`. Takes the same request body as `POST /map`.
 
 ### Example
 
@@ -1367,7 +1393,7 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    discovery_request_dto = geekflare_api.DiscoveryRequestDto() # DiscoveryRequestDto | 
+    discovery_request_dto = {url=https://example.com} # DiscoveryRequestDto | 
 
     try:
         # Start a map as a background job
@@ -1404,7 +1430,7 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**202** | Map job queued |  -  |
+**201** | Map job queued |  -  |
 **400** | Invalid URL. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
@@ -1413,6 +1439,8 @@ Name | Type | Description  | Notes
 > DiscoveryJobResponseDto map_async_status_api(id)
 
 Get map job status/result
+
+Get the status of a map job started with `POST /map/async`. While the job is `queued` or `running` the response has no URLs. Once it is `completed`, it lists the discovered URLs, `estimatedCredits`, and the `credits` charged.
 
 ### Example
 
@@ -1445,7 +1473,7 @@ configuration.api_key['x-api-key'] = os.environ["API_KEY"]
 with geekflare_api.ApiClient(configuration) as api_client:
     # Create an instance of the API class
     api_instance = geekflare_api.ApiToolApi(api_client)
-    id = 'id_example' # str | 
+    id = 'id_example' # str | The job `id` returned by `POST /map/async`.
 
     try:
         # Get map job status/result
@@ -1463,7 +1491,7 @@ with geekflare_api.ApiClient(configuration) as api_client:
 
 Name | Type | Description  | Notes
 ------------- | ------------- | ------------- | -------------
- **id** | **str**|  | 
+ **id** | **str**| The job &#x60;id&#x60; returned by &#x60;POST /map/async&#x60;. | 
 
 ### Return type
 
@@ -2479,10 +2507,337 @@ Name | Type | Description  | Notes
 
 | Status code | Description | Response headers |
 |-------------|-------------|------------------|
-**200** | Successfully scraped webpage |  -  |
+**201** | Successfully scraped webpage |  -  |
 **400** | Invalid URL. |  -  |
 **422** | Unable to connect to the target website. |  -  |
 **500** | Crawling failed. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **web_scrape_async_cancel_api**
+> WebScrapeAsyncJobResponseDto web_scrape_async_cancel_api(id)
+
+Cancel an async scrape job
+
+Cancel a job that has not finished. URLs that already finished stay available. Returns the job with the status `cancelled`.
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.web_scrape_async_job_response_dto import WebScrapeAsyncJobResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | The job `id` returned by `POST /webscraping/async`.
+
+    try:
+        # Cancel an async scrape job
+        api_response = api_instance.web_scrape_async_cancel_api(id)
+        print("The response of ApiToolApi->web_scrape_async_cancel_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->web_scrape_async_cancel_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| The job &#x60;id&#x60; returned by &#x60;POST /webscraping/async&#x60;. | 
+
+### Return type
+
+[**WebScrapeAsyncJobResponseDto**](WebScrapeAsyncJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | The cancelled job. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **web_scrape_async_download_api**
+> WebScrapeAsyncArchiveResponseDto web_scrape_async_download_api(id, retry=retry)
+
+Get a ZIP of the scraped results
+
+Get a temporary link to a ZIP of the scraped results. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`.
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.web_scrape_async_archive_response_dto import WebScrapeAsyncArchiveResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | The job `id` returned by `POST /webscraping/async`.
+    retry = True # bool | Set to `true` to rebuild the ZIP after a failed build. (optional)
+
+    try:
+        # Get a ZIP of the scraped results
+        api_response = api_instance.web_scrape_async_download_api(id, retry=retry)
+        print("The response of ApiToolApi->web_scrape_async_download_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->web_scrape_async_download_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| The job &#x60;id&#x60; returned by &#x60;POST /webscraping/async&#x60;. | 
+ **retry** | **bool**| Set to &#x60;true&#x60; to rebuild the ZIP after a failed build. | [optional] 
+
+### Return type
+
+[**WebScrapeAsyncArchiveResponseDto**](WebScrapeAsyncArchiveResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | The ZIP is ready. |  -  |
+**202** | Archive is being built. Call again shortly. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **web_scrape_async_start_api**
+> WebScrapeAsyncJobResponseDto web_scrape_async_start_api(web_scrape_async_request_dto, idempotency_key=idempotency_key)
+
+Scrape a list of URLs in the background
+
+Scrape a list of URLs in the background. It starts a job for up to 10,000 URLs and returns its `id` right away, so you don't wait for the pages. The scrape options (such as `format`, `renderJS`, the proxy settings, `extractionMode` and `aiPrompt`) apply to every URL. Duplicates are removed and not charged. Invalid URLs are skipped and listed in `invalidUrls`; the job is rejected only if no URL is valid. Each successful URL costs the same as one `POST /webscraping` call; failed URLs are free. Track the job with `GET /webscraping/async/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. Send an `Idempotency-Key` header so that retrying a request does not start, and charge, a second job.
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.web_scrape_async_job_response_dto import WebScrapeAsyncJobResponseDto
+from geekflare_api.models.web_scrape_async_request_dto import WebScrapeAsyncRequestDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    web_scrape_async_request_dto = {"urls":["https://example.com/products/1","https://example.com/products/2"],"format":["markdown"]} # WebScrapeAsyncRequestDto | 
+    idempotency_key = 'idempotency_key_example' # str | A retried submit with the same key returns the first job instead of starting and charging a second one. (optional)
+
+    try:
+        # Scrape a list of URLs in the background
+        api_response = api_instance.web_scrape_async_start_api(web_scrape_async_request_dto, idempotency_key=idempotency_key)
+        print("The response of ApiToolApi->web_scrape_async_start_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->web_scrape_async_start_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **web_scrape_async_request_dto** | [**WebScrapeAsyncRequestDto**](WebScrapeAsyncRequestDto.md)|  | 
+ **idempotency_key** | **str**| A retried submit with the same key returns the first job instead of starting and charging a second one. | [optional] 
+
+### Return type
+
+[**WebScrapeAsyncJobResponseDto**](WebScrapeAsyncJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: application/json
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**201** | Job queued. Track it with &#x60;GET /webscraping/async/{id}&#x60;. |  -  |
+**400** | Invalid URL. |  -  |
+
+[[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
+
+# **web_scrape_async_status_api**
+> WebScrapeAsyncJobResponseDto web_scrape_async_status_api(id, offset=offset, limit=limit)
+
+Get the status and per-URL results of an async scrape job
+
+Get the status of an async scrape job: the counts, the credits, `expiresAt`, and a page of per-URL results. Each result has a `contentUrl`, a temporary signed link to the JSON result of that URL (`url`, `meta`, `data`, `aiResult` and `responseInfo`). The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The results are paged with `offset` and `limit`. `failedUrls` counts URLs that could not be scraped, and each of those has an `error`.
+
+### Example
+
+* Api Key Authentication (x-api-key):
+
+```python
+import geekflare_api
+from geekflare_api.models.web_scrape_async_job_response_dto import WebScrapeAsyncJobResponseDto
+from geekflare_api.rest import ApiException
+from pprint import pprint
+
+# Defining the host is optional and defaults to https://api.geekflare.com
+# See configuration.py for a list of all supported configuration parameters.
+configuration = geekflare_api.Configuration(
+    host = "https://api.geekflare.com"
+)
+
+# The client must configure the authentication and authorization parameters
+# in accordance with the API server security policy.
+# Examples for each auth method are provided below, use the example that
+# satisfies your auth use case.
+
+# Configure API key authorization: x-api-key
+configuration.api_key['x-api-key'] = os.environ["API_KEY"]
+
+# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
+# configuration.api_key_prefix['x-api-key'] = 'Bearer'
+
+# Enter a context with an instance of the API client
+with geekflare_api.ApiClient(configuration) as api_client:
+    # Create an instance of the API class
+    api_instance = geekflare_api.ApiToolApi(api_client)
+    id = 'id_example' # str | The job `id` returned by `POST /webscraping/async`.
+    offset = 56 # int | Number of results to skip. Use it with `limit` to page through the results. (optional)
+    limit = 56 # int | Number of items to return. Defaults to 50. (optional)
+
+    try:
+        # Get the status and per-URL results of an async scrape job
+        api_response = api_instance.web_scrape_async_status_api(id, offset=offset, limit=limit)
+        print("The response of ApiToolApi->web_scrape_async_status_api:\n")
+        pprint(api_response)
+    except Exception as e:
+        print("Exception when calling ApiToolApi->web_scrape_async_status_api: %s\n" % e)
+```
+
+
+
+### Parameters
+
+
+Name | Type | Description  | Notes
+------------- | ------------- | ------------- | -------------
+ **id** | **str**| The job &#x60;id&#x60; returned by &#x60;POST /webscraping/async&#x60;. | 
+ **offset** | **int**| Number of results to skip. Use it with &#x60;limit&#x60; to page through the results. | [optional] 
+ **limit** | **int**| Number of items to return. Defaults to 50. | [optional] 
+
+### Return type
+
+[**WebScrapeAsyncJobResponseDto**](WebScrapeAsyncJobResponseDto.md)
+
+### Authorization
+
+[x-api-key](../README.md#x-api-key)
+
+### HTTP request headers
+
+ - **Content-Type**: Not defined
+ - **Accept**: application/json
+
+### HTTP response details
+
+| Status code | Description | Response headers |
+|-------------|-------------|------------------|
+**200** | Job status and results. |  -  |
 
 [[Back to top]](#) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to Model list]](../README.md#documentation-for-models) [[Back to README]](../README.md)
 

@@ -28,13 +28,13 @@ class CrawlErrorDto(BaseModel):
     """ # noqa: E501
     url: StrictStr
     depth: Union[StrictFloat, StrictInt]
-    error_type: Dict[str, Any] = Field(alias="errorType")
-    error_message: Dict[str, Any] = Field(alias="errorMessage")
-    http_status_code: Optional[Dict[str, Any]] = Field(default=None, alias="httpStatusCode")
+    error_type: Optional[Any] = Field(alias="errorType")
+    error_message: Optional[Any] = Field(alias="errorMessage")
+    http_status_code: Optional[Any] = Field(default=None, alias="httpStatusCode")
     retry_count: Union[StrictFloat, StrictInt] = Field(alias="retryCount")
     proxy_used: StrictBool = Field(alias="proxyUsed")
-    duration_ms: Optional[Dict[str, Any]] = Field(default=None, alias="durationMs")
-    failed_at: Optional[Dict[str, Any]] = Field(default=None, alias="failedAt")
+    duration_ms: Optional[Any] = Field(default=None, alias="durationMs")
+    failed_at: Optional[Any] = Field(default=None, alias="failedAt")
     __properties: ClassVar[List[str]] = ["url", "depth", "errorType", "errorMessage", "httpStatusCode", "retryCount", "proxyUsed", "durationMs", "failedAt"]
 
     model_config = ConfigDict(
@@ -76,6 +76,31 @@ class CrawlErrorDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if error_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.error_type is None and "error_type" in self.model_fields_set:
+            _dict['errorType'] = None
+
+        # set to None if error_message (nullable) is None
+        # and model_fields_set contains the field
+        if self.error_message is None and "error_message" in self.model_fields_set:
+            _dict['errorMessage'] = None
+
+        # set to None if http_status_code (nullable) is None
+        # and model_fields_set contains the field
+        if self.http_status_code is None and "http_status_code" in self.model_fields_set:
+            _dict['httpStatusCode'] = None
+
+        # set to None if duration_ms (nullable) is None
+        # and model_fields_set contains the field
+        if self.duration_ms is None and "duration_ms" in self.model_fields_set:
+            _dict['durationMs'] = None
+
+        # set to None if failed_at (nullable) is None
+        # and model_fields_set contains the field
+        if self.failed_at is None and "failed_at" in self.model_fields_set:
+            _dict['failedAt'] = None
+
         return _dict
 
     @classmethod

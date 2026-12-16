@@ -26,11 +26,11 @@ class DetectedServiceDto(BaseModel):
     """
     DetectedServiceDto
     """ # noqa: E501
-    name: Optional[Dict[str, Any]] = Field(default=None, description="Service name (e.g. \"ssh\", \"http\")")
-    product: Optional[Dict[str, Any]] = Field(default=None, description="Product name (e.g. \"OpenSSH\")")
-    version: Optional[Dict[str, Any]] = Field(default=None, description="Product version string")
-    extra_info: Optional[Dict[str, Any]] = Field(default=None, description="Additional context nmap reports alongside the match", alias="extraInfo")
-    os_type: Optional[Dict[str, Any]] = Field(default=None, description="Inferred OS family, if determinable", alias="osType")
+    name: Optional[Any] = None
+    product: Optional[Any] = None
+    version: Optional[Any] = None
+    extra_info: Optional[Any] = Field(default=None, alias="extraInfo")
+    os_type: Optional[Any] = Field(default=None, alias="osType")
     __properties: ClassVar[List[str]] = ["name", "product", "version", "extraInfo", "osType"]
 
     model_config = ConfigDict(
@@ -72,6 +72,31 @@ class DetectedServiceDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
+        # set to None if product (nullable) is None
+        # and model_fields_set contains the field
+        if self.product is None and "product" in self.model_fields_set:
+            _dict['product'] = None
+
+        # set to None if version (nullable) is None
+        # and model_fields_set contains the field
+        if self.version is None and "version" in self.model_fields_set:
+            _dict['version'] = None
+
+        # set to None if extra_info (nullable) is None
+        # and model_fields_set contains the field
+        if self.extra_info is None and "extra_info" in self.model_fields_set:
+            _dict['extraInfo'] = None
+
+        # set to None if os_type (nullable) is None
+        # and model_fields_set contains the field
+        if self.os_type is None and "os_type" in self.model_fields_set:
+            _dict['osType'] = None
+
         return _dict
 
     @classmethod
