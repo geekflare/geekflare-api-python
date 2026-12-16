@@ -19,8 +19,8 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, f
 from typing import Any, List, Optional
 from geekflare_api.models.load_time_multi_location_response_dto import LoadTimeMultiLocationResponseDto
 from geekflare_api.models.load_time_response_dto import LoadTimeResponseDto
-from pydantic import StrictStr, Field
-from typing import Union, List, Set, Optional, Dict
+from pydantic import BaseModel, Field, StrictStr, model_validator
+from typing import Any, Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 LOADTIME200RESPONSE_ONE_OF_SCHEMAS = ["LoadTimeMultiLocationResponseDto", "LoadTimeResponseDto"]
@@ -51,6 +51,16 @@ class LoadTime200Response(BaseModel):
             super().__init__(actual_instance=args[0])
         else:
             super().__init__(**kwargs)
+
+    @model_validator(mode='before')
+    @classmethod
+    def _coerce_plain_value(cls, data: Any) -> Any:
+        """Accept a plain value, a dict or one of the models, not only this wrapper."""
+        if isinstance(data, cls) or (isinstance(data, dict) and (not data or 'actual_instance' in data)):
+            return data
+        if isinstance(data, BaseModel):
+            return {'actual_instance': data}
+        return {'actual_instance': cls.from_json(json.dumps(data)).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):
