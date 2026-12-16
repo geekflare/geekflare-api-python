@@ -18,7 +18,7 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -27,7 +27,7 @@ class DefaultExtractionFieldDto(BaseModel):
     DefaultExtractionFieldDto
     """ # noqa: E501
     title: StrictStr = Field(description="Title/key of the extracted field")
-    value: Dict[str, Any] = Field(description="Static value to assign to this field")
+    value: Optional[Any]
     __properties: ClassVar[List[str]] = ["title", "value"]
 
     model_config = ConfigDict(
@@ -69,6 +69,11 @@ class DefaultExtractionFieldDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if value (nullable) is None
+        # and model_fields_set contains the field
+        if self.value is None and "value" in self.model_fields_set:
+            _dict['value'] = None
+
         return _dict
 
     @classmethod

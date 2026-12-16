@@ -3,6 +3,7 @@ from typing import Optional
 
 import geekflare_api
 from geekflare_api.api.api_tool_api import ApiToolApi
+from geekflare_api.exceptions import ApiException
 from geekflare_api.models import (
     BrandDto,
     BrokenLinkDto,
@@ -26,6 +27,7 @@ from geekflare_api.models import (
     WebScrapeAsyncRequestDto,
     WebScrapeDto,
 )
+from geekflare_api.rest import RESTResponse
 
 
 class GeekflareClient:
@@ -37,7 +39,22 @@ class GeekflareClient:
 
     def _call(self, method, **kwargs):
         response = method(**kwargs)
+        if not 200 <= response.status <= 299:
+            raise self._error(response)
         return json.loads(response.data)
+
+    @staticmethod
+    def _error(response) -> ApiException:
+        """Build the exception for a failed request. `data` holds the parsed error, if it is JSON."""
+        body = response.data.decode("utf-8", errors="replace")
+        try:
+            data = json.loads(body)
+        except ValueError:
+            data = None
+        try:
+            ApiException.from_response(http_resp=RESTResponse(response), body=body, data=data)
+        except ApiException as error:
+            return error
 
     def meta_scrape(self, body: MetaScrapeDto):
         return self._call(self._api.meta_scrape_without_preload_content, meta_scrape_dto=body)

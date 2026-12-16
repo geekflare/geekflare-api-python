@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **title** | **str** | Title/key of the extracted field | 
-**value** | **object** | Static value to assign to this field | 
+**value** | **object** |  | 
 
 ## Example
 

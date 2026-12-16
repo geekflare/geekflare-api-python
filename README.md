@@ -3,7 +3,7 @@
 Official Python SDK for the [Geekflare](https://geekflare.com/api/).
 
 - API version: 1.0.0
-- Package version: 0.5.0
+- Package version: 0.6.0
 
 ## Requirements.
 
@@ -131,45 +131,25 @@ with GeekflareClient(api_key="your-api-key") as client:
 
 ## Error Handling
 
+`GeekflareClient` raises an `ApiException` when the API request fails.
+
 ```python
+import os
 
-import geekflare_api
-from geekflare_api.rest import ApiException
-from pprint import pprint
+from geekflare_api.client import GeekflareClient
+from geekflare_api.exceptions import ApiException
+from geekflare_api.models import WebScrapeDto
 
-# Defining the host is optional and defaults to https://api.geekflare.com
-# See configuration.py for a list of all supported configuration parameters.
-configuration = geekflare_api.Configuration(
-    host = "https://api.geekflare.com"
-)
-
-# The client must configure the authentication and authorization parameters
-# in accordance with the API server security policy.
-# Examples for each auth method are provided below, use the example that
-# satisfies your auth use case.
-
-# Configure API key authorization: x-api-key
-configuration.api_key['x-api-key'] = os.environ["API_KEY"]
-
-# Uncomment below to setup prefix (e.g. Bearer) for API key, if needed
-# configuration.api_key_prefix['x-api-key'] = 'Bearer'
-
-
-# Enter a context with an instance of the API client
-with geekflare_api.ApiClient(configuration) as api_client:
-    # Create an instance of the API class
-    api_instance = geekflare_api.ApiToolApi(api_client)
-    broken_link_dto = geekflare_api.BrokenLinkDto() # BrokenLinkDto |
-
+with GeekflareClient(api_key=os.environ["GEEKFLARE_API_KEY"]) as client:
     try:
-        # Check if a webpage contains broken links
-        api_response = api_instance.broken_link(broken_link_dto)
-        print("The response of ApiToolApi->broken_link:\n")
-        pprint(api_response)
+        result = client.web_scrape(WebScrapeDto(url="https://toscrape.com/"))
+        print(result["data"])
     except ApiException as e:
-        print("Exception when calling ApiToolApi->broken_link: %s\n" % e)
-
+        print(e.status)  # HTTP status, such as 401 or 429
+        print(e.data)    # error details from the API as a dictionary
 ```
+
+Before 0.6.0, `GeekflareClient` returned API errors as a normal result. If your code checks the result for an error message, catch `ApiException` instead.
 
 ## Documentation for API Endpoints
 
