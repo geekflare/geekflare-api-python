@@ -98,9 +98,7 @@
           }
         },
         "summary": "Scrape a webpage meta with custom options",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/webscraping": {
@@ -126,10 +124,7 @@
                   "summary": "Custom options",
                   "value": {
                     "url": "https://example.com",
-                    "format": [
-                      "markdown",
-                      "json"
-                    ],
+                    "format": ["markdown", "json"],
                     "stealth": true,
                     "waitTime": 2.5
                   }
@@ -178,9 +173,7 @@
                       "meta": {
                         "url": "https://example.com",
                         "device": "desktop",
-                        "format": [
-                          "html-llm"
-                        ],
+                        "format": ["html-llm"],
                         "fileOutput": false,
                         "blockAds": true,
                         "renderJS": true,
@@ -205,9 +198,7 @@
                       "meta": {
                         "url": "https://testingurl.dev/contact",
                         "device": "desktop",
-                        "format": [
-                          "json"
-                        ],
+                        "format": ["json"],
                         "fileOutput": false,
                         "blockAds": true,
                         "renderJS": true,
@@ -264,9 +255,7 @@
                                   "value": "+1-555-0102"
                                 }
                               ],
-                              "forms": [
-                                "https://testingurl.dev/contact"
-                              ]
+                              "forms": ["https://testingurl.dev/contact"]
                             },
                             "socialProfiles": [
                               {
@@ -305,9 +294,7 @@
                       "meta": {
                         "url": "https://testingurl.dev/scraping/ecommerce/product/1",
                         "device": "desktop",
-                        "format": [
-                          "json"
-                        ],
+                        "format": ["json"],
                         "fileOutput": false,
                         "blockAds": true,
                         "renderJS": true,
@@ -414,9 +401,7 @@
           }
         },
         "summary": "Scrape a webpage with custom options",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/dnsrecord": {
@@ -481,9 +466,7 @@
           }
         },
         "summary": "Retrieve DNS records for a given domain",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/screenshot": {
@@ -565,9 +548,7 @@
           }
         },
         "summary": "Capture a full-page screenshot of a website",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/up": {
@@ -649,9 +630,7 @@
           }
         },
         "summary": "Check if a site is up or down",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/redirectcheck": {
@@ -733,9 +712,7 @@
           }
         },
         "summary": "Check the redirection chain of a given URL",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/brokenlink": {
@@ -800,9 +777,7 @@
           }
         },
         "summary": "Check if a webpage contains broken links",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/url2pdf": {
@@ -884,9 +859,7 @@
           }
         },
         "summary": "Capture a full-page Url2Pdf of a website",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/openport": {
@@ -997,9 +970,7 @@
           }
         },
         "summary": "Scan a website for open ports",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/tlsscan": {
@@ -1112,9 +1083,7 @@
           }
         },
         "summary": "Perform TLS scan for a given domain",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/loadtime": {
@@ -1147,10 +1116,7 @@
                   "summary": "With target countries",
                   "value": {
                     "url": "https://example.com",
-                    "targetCountries": [
-                      "gb",
-                      "ca"
-                    ]
+                    "targetCountries": ["gb", "ca"]
                   }
                 }
               }
@@ -1212,19 +1178,11 @@
                         "test": {
                           "id": "cc20cf78-3bfb-4ad4-8e75-4be137f7fb3d"
                         },
-                        "targetCountries": [
-                          "us",
-                          "gb",
-                          "ca"
-                        ],
+                        "targetCountries": ["us", "gb", "ca"],
                         "followRedirect": true
                       },
                       "summary": {
-                        "reachable": [
-                          "us",
-                          "gb",
-                          "ca"
-                        ]
+                        "reachable": ["us", "gb", "ca"]
                       },
                       "locations": [
                         {
@@ -1305,9 +1263,7 @@
           }
         },
         "summary": "Measure the page load time for a given URL",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/mixedcontent": {
@@ -1389,9 +1345,7 @@
           }
         },
         "summary": "Check for mixed content on a site",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/dnssec": {
@@ -1490,9 +1444,7 @@
           }
         },
         "summary": "Check if DNSSEC is enabled for a domain",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/mtr": {
@@ -1557,9 +1509,7 @@
           }
         },
         "summary": "Perform MTR (My Traceroute) network diagnostic test",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/ping": {
@@ -1624,9 +1574,7 @@
           }
         },
         "summary": "Perform ICMP Ping test on a given URL or IP",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/lighthouse": {
@@ -1708,9 +1656,7 @@
           }
         },
         "summary": "Run Lighthouse audit on a website",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/search": {
@@ -1755,9 +1701,7 @@
                     "source": "news",
                     "time": "w",
                     "limit": 5,
-                    "excludeDomains": [
-                      "pinterest.com"
-                    ]
+                    "excludeDomains": ["pinterest.com"]
                   }
                 }
               }
@@ -1801,9 +1745,7 @@
                       "meta": {
                         "query": "best running shoes",
                         "count": 10,
-                        "source": [
-                          "web"
-                        ],
+                        "source": ["web"],
                         "location": "us",
                         "time": "any",
                         "scrape": false,
@@ -1839,9 +1781,7 @@
                         "query": "ats for agencies",
                         "limit": 10,
                         "count": 10,
-                        "source": [
-                          "web"
-                        ],
+                        "source": ["web"],
                         "format": "json",
                         "location": "us",
                         "time": "any",
@@ -1920,9 +1860,7 @@
                             "display_link": "https://smartsearchinc.com › ats-for-your-recruiting-age...",
                             "title": "Choosing the Right ATS for Your Recruiting Agency",
                             "description": "Discover how to choose an innovative ATS for your recruiting agency's success. Learn key features, benefits, and tips to boost your staffing ...",
-                            "snippet_highlighted_words": [
-                              "ATS"
-                            ],
+                            "snippet_highlighted_words": ["ATS"],
                             "extensions": [
                               {
                                 "inline": true,
@@ -1994,9 +1932,7 @@
                       "apiCode": 200,
                       "meta": {
                         "query": "laptops under $1000",
-                        "source": [
-                          "web"
-                        ],
+                        "source": ["web"],
                         "format": "json",
                         "location": "us",
                         "time": "any",
@@ -2099,9 +2035,7 @@
           }
         },
         "summary": "Search API for AI Agents & LLMs",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/brand": {
@@ -2449,9 +2383,7 @@
           }
         },
         "summary": "Get brand data for a domain",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/map": {
@@ -2478,12 +2410,8 @@
                   "value": {
                     "url": "https://example.com",
                     "maxPages": 100,
-                    "allowPatterns": [
-                      "/blog/*"
-                    ],
-                    "denyPatterns": [
-                      "/tag/*"
-                    ]
+                    "allowPatterns": ["/blog/*"],
+                    "denyPatterns": ["/tag/*"]
                   }
                 },
                 "sitemapOnly": {
@@ -2573,9 +2501,7 @@
           }
         },
         "summary": "Map the URLs of a website",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/map/async": {
@@ -2602,12 +2528,8 @@
                   "value": {
                     "url": "https://example.com",
                     "maxPages": 100,
-                    "allowPatterns": [
-                      "/blog/*"
-                    ],
-                    "denyPatterns": [
-                      "/tag/*"
-                    ]
+                    "allowPatterns": ["/blog/*"],
+                    "denyPatterns": ["/tag/*"]
                   }
                 },
                 "sitemapOnly": {
@@ -2656,9 +2578,7 @@
           }
         },
         "summary": "Start a map as a background job",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/map/async/{id}": {
@@ -2721,9 +2641,7 @@
           }
         },
         "summary": "Get map job status/result",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/crawl/sync": {
@@ -2751,12 +2669,8 @@
                     "url": "https://example.com/docs",
                     "maxDepth": 2,
                     "maxPages": 50,
-                    "allowPatterns": [
-                      "/docs/*"
-                    ],
-                    "denyPatterns": [
-                      "/docs/changelog"
-                    ],
+                    "allowPatterns": ["/docs/*"],
+                    "denyPatterns": ["/docs/changelog"],
                     "renderJS": false
                   }
                 },
@@ -2849,9 +2763,7 @@
           }
         },
         "summary": "Crawl a small site and return page content in the same response",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Crawl a website from a start URL and return every page as Markdown or HTML in the same response. Geekflare follows links and sitemaps from the start URL, fetches each page once, and handles JavaScript rendering, retries and proxies. It waits for the crawl to finish and returns up to 500 pages. If it runs out of time, you get the pages finished so far and `partial` is `true`. For larger sites use `POST /crawl`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed. Use [Map](/endpoint/map) first to see what a crawl would visit."
       }
     },
@@ -2888,12 +2800,8 @@
                   "value": {
                     "url": "https://example.com/docs",
                     "maxPages": 500,
-                    "allowPatterns": [
-                      "/docs/*"
-                    ],
-                    "denyPatterns": [
-                      "/docs/archive/*"
-                    ]
+                    "allowPatterns": ["/docs/*"],
+                    "denyPatterns": ["/docs/archive/*"]
                   }
                 }
               }
@@ -2945,9 +2853,7 @@
           }
         },
         "summary": "Start an asynchronous crawl",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Start a crawl as a background job and get a job `id` right away. Use it for large sites, up to 10,000 pages. Track the job with `GET /crawl/{id}`, or pass `webhookUrl` to be notified as it runs. If you pass `webhookUrl`, the response includes `webhookSecret` once, so store it. When the crawl finishes, read the pages from `GET /crawl/{id}` or download them as a ZIP with `GET /crawl/{id}/download`. The pages and the ZIP are deleted at `expiresAt`. Each page costs 0.25 credits without a browser or 1 credit with `renderJS`, plus more when a proxy is needed."
       },
       "get": {
@@ -3035,9 +2941,7 @@
           }
         },
         "summary": "List crawls",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "List the crawls started with your account. Filter by `status` and page through the results with `offset` and `limit`."
       }
     },
@@ -3137,9 +3041,7 @@
           }
         },
         "summary": "Get crawl status, progress, timing and pages",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Get the status of a crawl: progress, timing, credits and its pages. While the crawl is `queued` or `running`, `totalPages` can still grow until `discoveryComplete` is `true`. Each page has a `contentUrl`, a temporary signed link to its content. The links stop working at `linkExpiresAt`; call this endpoint again for fresh ones. The pages are paged with `offset` and `limit`. `failedPages` counts pages that could not be scraped. Use `GET /crawl/{id}/errors` to see why."
       }
     },
@@ -3210,9 +3112,7 @@
           }
         },
         "summary": "List failed pages of a crawl with error details",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "List the pages of a crawl that failed, with the error type, message, HTTP status and how many retries were used. `summary` counts failures by `errorType`. `crawlError` is set when the whole crawl failed, for example when credits ran out or no pages were found."
       }
     },
@@ -3284,9 +3184,7 @@
           }
         },
         "summary": "Show how a URL was reached from the seed",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Show how a URL was reached from the start URL: the chain of pages, seed first and the requested URL last. It shows the first link that led to each page, not every link. `found` is `false` if the URL is not part of the crawl."
       }
     },
@@ -3338,9 +3236,7 @@
           }
         },
         "summary": "Cancel a running crawl",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Cancel a crawl that has not finished. Pages scraped so far stay available. Returns the crawl with the status `cancelled`."
       }
     },
@@ -3429,9 +3325,7 @@
           }
         },
         "summary": "List webhook deliveries for a crawl",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "List every webhook delivery for a crawl: the event, whether it was delivered, how many attempts were made and the last error. Use it to debug a webhook endpoint. See the [Webhooks guide](/guides/webhooks) for the event types."
       }
     },
@@ -3491,9 +3385,7 @@
           }
         },
         "summary": "Get a ZIP of the crawled pages",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Get a temporary link to a ZIP of the crawled pages. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the crawl's retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`."
       }
     },
@@ -3527,9 +3419,7 @@
                       "https://example.com/products/1",
                       "https://example.com/products/2"
                     ],
-                    "format": [
-                      "markdown"
-                    ]
+                    "format": ["markdown"]
                   }
                 },
                 "webhook": {
@@ -3539,9 +3429,7 @@
                       "https://example.com/blog/1",
                       "https://example.com/blog/2"
                     ],
-                    "format": [
-                      "markdown"
-                    ],
+                    "format": ["markdown"],
                     "renderJS": false,
                     "webhookUrl": "https://your-app.example/webhooks/geekflare"
                   }
@@ -3611,9 +3499,7 @@
           }
         },
         "summary": "Scrape a list of URLs in the background",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/webscraping/async/{id}": {
@@ -3719,9 +3605,7 @@
           }
         },
         "summary": "Get the status and per-URL results of an async scrape job",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/webscraping/async/{id}/cancel": {
@@ -3768,9 +3652,7 @@
           }
         },
         "summary": "Cancel an async scrape job",
-        "tags": [
-          "api-tool"
-        ]
+        "tags": ["api-tool"]
       }
     },
     "/webscraping/async/{id}/download": {
@@ -3831,9 +3713,7 @@
           }
         },
         "summary": "Get a ZIP of the scraped results",
-        "tags": [
-          "api-tool"
-        ],
+        "tags": ["api-tool"],
         "description": "Get a temporary link to a ZIP of the scraped results. The ZIP is built the first time you ask: the response is `202` with the status `building`, so call again shortly. When the status is `ready`, download the file from `downloadUrl` before `linkExpiresAt`; call this endpoint again for a fresh link. After the retention period (`availableUntil`) the ZIP is deleted and the endpoint answers `410`."
       }
     }
@@ -3872,10 +3752,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "blockAds": {
@@ -3899,10 +3776,7 @@
             "type": "string",
             "description": "Format of the scraped result. Defaults to html.",
             "example": "json",
-            "enum": [
-              "markdown",
-              "json"
-            ],
+            "enum": ["markdown", "json"],
             "default": "json"
           },
           "fileOutput": {
@@ -3912,9 +3786,7 @@
             "default": false
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "TestMetaDto": {
         "type": "object",
@@ -3925,9 +3797,7 @@
             "example": "mxqx9v9y0742lap6altwdteqd28t23nq"
           }
         },
-        "required": [
-          "id"
-        ]
+        "required": ["id"]
       },
       "MetaScrapeMetaDto": {
         "type": "object",
@@ -3941,19 +3811,13 @@
             "type": "string",
             "description": "Device type used",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ]
+            "enum": ["desktop", "mobile"]
           },
           "format": {
             "type": "string",
             "description": "Output format of the result",
             "example": "json",
-            "enum": [
-              "markdown",
-              "json"
-            ]
+            "enum": ["markdown", "json"]
           },
           "fileOutput": {
             "type": "boolean",
@@ -3999,16 +3863,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -4036,13 +3897,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "BaseErrorResponseDto": {
         "type": "object",
@@ -4056,10 +3911,7 @@
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -4077,12 +3929,7 @@
             "example": "The URL must be a valid HTTP or HTTPS URL"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "message"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "message"]
       },
       "PromptAiPromptDto": {
         "type": "object",
@@ -4091,7 +3938,12 @@
             "type": "string",
             "description": "AI extraction mode",
             "enum": [
-              "prompt"
+              "prompt",
+              "schema",
+              "listing",
+              "summary",
+              "sentiment",
+              "keywords"
             ],
             "example": "prompt"
           },
@@ -4101,10 +3953,7 @@
             "example": "What is the return policy?"
           }
         },
-        "required": [
-          "type",
-          "query"
-        ]
+        "required": ["type", "query"]
       },
       "SchemaAiPromptDto": {
         "type": "object",
@@ -4113,9 +3962,14 @@
             "type": "string",
             "description": "AI extraction mode",
             "enum": [
-              "schema"
+              "prompt",
+              "schema",
+              "listing",
+              "summary",
+              "sentiment",
+              "keywords"
             ],
-            "example": "schema"
+            "example": "prompt"
           },
           "schema": {
             "type": "object",
@@ -4133,10 +3987,7 @@
             }
           }
         },
-        "required": [
-          "type",
-          "schema"
-        ]
+        "required": ["type", "schema"]
       },
       "ListingAiPromptDto": {
         "type": "object",
@@ -4145,9 +3996,14 @@
             "type": "string",
             "description": "AI extraction mode",
             "enum": [
-              "listing"
+              "prompt",
+              "schema",
+              "listing",
+              "summary",
+              "sentiment",
+              "keywords"
             ],
-            "example": "listing"
+            "example": "prompt"
           },
           "itemSchema": {
             "type": "object",
@@ -4171,10 +4027,7 @@
             "example": 20
           }
         },
-        "required": [
-          "type",
-          "itemSchema"
-        ]
+        "required": ["type", "itemSchema"]
       },
       "SummaryAiPromptDto": {
         "type": "object",
@@ -4183,18 +4036,19 @@
             "type": "string",
             "description": "AI extraction mode",
             "enum": [
-              "summary"
+              "prompt",
+              "schema",
+              "listing",
+              "summary",
+              "sentiment",
+              "keywords"
             ],
-            "example": "summary"
+            "example": "prompt"
           },
           "style": {
             "type": "string",
             "description": "Summary style",
-            "enum": [
-              "paragraph",
-              "bullets",
-              "tldr"
-            ],
+            "enum": ["paragraph", "bullets", "tldr"],
             "default": "paragraph"
           },
           "focus": {
@@ -4209,9 +4063,7 @@
             "example": 5
           }
         },
-        "required": [
-          "type"
-        ]
+        "required": ["type"]
       },
       "SentimentAiPromptDto": {
         "type": "object",
@@ -4220,27 +4072,25 @@
             "type": "string",
             "description": "AI extraction mode",
             "enum": [
-              "sentiment"
+              "prompt",
+              "schema",
+              "listing",
+              "summary",
+              "sentiment",
+              "keywords"
             ],
-            "example": "sentiment"
+            "example": "prompt"
           },
           "aspects": {
             "description": "Aspects to score individually (aspect-based sentiment). If omitted, only overall sentiment is returned.",
-            "example": [
-              "sound quality",
-              "battery life",
-              "comfort",
-              "price"
-            ],
+            "example": ["sound quality", "battery life", "comfort", "price"],
             "type": "array",
             "items": {
               "type": "string"
             }
           }
         },
-        "required": [
-          "type"
-        ]
+        "required": ["type"]
       },
       "KeywordsAiPromptDto": {
         "type": "object",
@@ -4249,9 +4099,14 @@
             "type": "string",
             "description": "AI extraction mode",
             "enum": [
+              "prompt",
+              "schema",
+              "listing",
+              "summary",
+              "sentiment",
               "keywords"
             ],
-            "example": "keywords"
+            "example": "prompt"
           },
           "maxKeywords": {
             "type": "number",
@@ -4265,9 +4120,7 @@
             "default": false
           }
         },
-        "required": [
-          "type"
-        ]
+        "required": ["type"]
       },
       "DefaultExtractionFieldDto": {
         "type": "object",
@@ -4278,14 +4131,23 @@
             "example": "Product Name"
           },
           "value": {
-            "description": "Static text, number or boolean to assign to this field",
-            "example": "Some hardcoded string"
+            "type": "object",
+            "description": "Static value to assign to this field",
+            "example": "Some hardcoded string",
+            "oneOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "number"
+              },
+              {
+                "type": "boolean"
+              }
+            ]
           }
         },
-        "required": [
-          "title",
-          "value"
-        ]
+        "required": ["title", "value"]
       },
       "SelectorExtractionFieldDto": {
         "type": "object",
@@ -4318,11 +4180,7 @@
             }
           }
         },
-        "required": [
-          "name",
-          "selector",
-          "type"
-        ]
+        "required": ["name", "selector", "type"]
       },
       "ExtractionSchemaDto": {
         "type": "object",
@@ -4352,10 +4210,7 @@
             }
           }
         },
-        "required": [
-          "name",
-          "fields"
-        ]
+        "required": ["name", "fields"]
       },
       "WebScrapeDto": {
         "type": "object",
@@ -4369,10 +4224,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "blockAds": {
@@ -4395,9 +4247,7 @@
               },
               {
                 "type": "string",
-                "enum": [
-                  "auto"
-                ],
+                "enum": ["auto"],
                 "example": "auto"
               }
             ]
@@ -4411,9 +4261,7 @@
             "type": "array",
             "description": "Format(s) of the scraped result. Comma-separated or array. Defaults to html-llm. markdown is recommended for most use cases.",
             "example": "markdown,json",
-            "default": [
-              "html-llm"
-            ],
+            "default": ["html-llm"],
             "items": {
               "type": "string",
               "enum": [
@@ -4455,12 +4303,7 @@
             "type": "string",
             "description": "Extraction mode. JSON output is used automatically when an extraction mode is requested — you don't need to set `format` to `json`. Set to `template` to use a ready-made extraction template instead of a custom schema — see the `template` field.",
             "example": "default",
-            "enum": [
-              "default",
-              "cssSchema",
-              "xpathSchema",
-              "template"
-            ],
+            "enum": ["default", "cssSchema", "xpathSchema", "template"],
             "default": "default"
           },
           "template": {
@@ -4651,9 +4494,7 @@
             }
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "WebScrapeMetaDto": {
         "type": "object",
@@ -4667,17 +4508,12 @@
             "type": "string",
             "description": "Device type used",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ]
+            "enum": ["desktop", "mobile"]
           },
           "format": {
             "type": "array",
             "description": "Output format(s) of the result",
-            "example": [
-              "html-llm"
-            ],
+            "example": ["html-llm"],
             "items": {
               "type": "string",
               "enum": [
@@ -4740,13 +4576,29 @@
             "type": "string",
             "description": "Extraction template used, if extractionMode was `template`",
             "example": "product",
-            "enum": [
-              "product",
-              "contact"
-            ]
+            "enum": ["product", "contact"]
           },
           "extractionSchema": {
+            "description": "Extraction schema (optional in default mode, required in css/xpath)",
             "nullable": true,
+            "examples": {
+              "default": {
+                "summary": "Default Mode Schema",
+                "value": {
+                  "name": "Quick Fields",
+                  "fields": [
+                    {
+                      "title": "Category",
+                      "value": "Electronics"
+                    },
+                    {
+                      "title": "Country",
+                      "value": "India"
+                    }
+                  ]
+                }
+              }
+            },
             "allOf": [
               {
                 "$ref": "#/components/schemas/ExtractionSchemaDto"
@@ -4790,6 +4642,7 @@
           "proxyUsed",
           "waitTime",
           "extractionMode",
+          "extractionSchema",
           "test"
         ]
       },
@@ -4802,30 +4655,31 @@
             "example": "http://example.com/"
           },
           "statusCode": {
+            "type": "number",
             "description": "HTTP status code of the redirect response",
             "example": 301,
             "nullable": true
           },
           "location": {
+            "type": "string",
             "description": "Location header of the redirect response",
             "example": "https://example.com/",
             "nullable": true
           }
         },
-        "required": [
-          "url",
-          "statusCode"
-        ]
+        "required": ["url", "statusCode"]
       },
       "ResponseInfoDto": {
         "type": "object",
         "properties": {
           "statusCode": {
+            "type": "number",
             "description": "HTTP status code of the final response (the page whose content is returned)",
             "example": 200,
             "nullable": true
           },
           "initialStatusCode": {
+            "type": "number",
             "description": "HTTP status code of the first response for the submitted URL (e.g. 301). Equals statusCode when there was no redirect.",
             "example": 301,
             "nullable": true
@@ -4870,16 +4724,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -4919,13 +4770,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "DnsRecordDto": {
         "type": "object",
@@ -4938,10 +4783,7 @@
           "types": {
             "type": "array",
             "description": "List of DNS record types to query. If omitted, all supported types will be returned.",
-            "example": [
-              "A",
-              "MX"
-            ],
+            "example": ["A", "MX"],
             "items": {
               "type": "string",
               "enum": [
@@ -4958,9 +4800,7 @@
             }
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "DnsMetaDto": {
         "type": "object",
@@ -4973,10 +4813,7 @@
           "types": {
             "type": "string",
             "description": "List of DNS record types to query. If omitted, all supported types will be returned.",
-            "example": [
-              "A",
-              "MX"
-            ],
+            "example": ["A", "MX"],
             "enum": [
               "A",
               "AAAA",
@@ -4998,11 +4835,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "types",
-          "test"
-        ]
+        "required": ["url", "types", "test"]
       },
       "DnsRecordResponseDto": {
         "type": "object",
@@ -5010,16 +4843,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -5030,10 +4860,7 @@
             "description": "Metadata about the request.",
             "example": {
               "url": "example.com",
-              "types": [
-                "A",
-                "MX"
-              ],
+              "types": ["A", "MX"],
               "test": {
                 "id": "zmkqoxxu075dwn4u61yoqhq2rwo0029m"
               }
@@ -5048,11 +4875,7 @@
             "type": "object",
             "description": "DNS records grouped by type.",
             "example": {
-              "A": [
-                "172.67.70.213",
-                "104.26.11.88",
-                "104.26.10.88"
-              ],
+              "A": ["172.67.70.213", "104.26.11.88", "104.26.10.88"],
               "MX": [
                 {
                   "exchange": "alt3.aspmx.l.google.com",
@@ -5066,13 +4889,7 @@
             }
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "ScreenshotDto": {
         "type": "object",
@@ -5086,10 +4903,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "proxyCountry": {
@@ -5101,11 +4915,7 @@
             "type": "string",
             "description": "File type of screenshot. Defaults to png.",
             "example": "png",
-            "enum": [
-              "png",
-              "jpeg",
-              "webp"
-            ],
+            "enum": ["png", "jpeg", "webp"],
             "default": "png"
           },
           "fullPage": {
@@ -5163,11 +4973,7 @@
             "type": "string",
             "description": "Theme to use for rendering",
             "example": "auto",
-            "enum": [
-              "light",
-              "dark",
-              "auto"
-            ],
+            "enum": ["light", "dark", "auto"],
             "default": "auto"
           },
           "removeBackground": {
@@ -5229,9 +5035,7 @@
             "default": false
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "ScreenshotMetaDto": {
         "type": "object",
@@ -5385,10 +5189,7 @@
             "example": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAA..."
           }
         },
-        "required": [
-          "base64",
-          "dataUri"
-        ]
+        "required": ["base64", "dataUri"]
       },
       "ScreenshotResponseDto": {
         "type": "object",
@@ -5396,16 +5197,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -5434,13 +5232,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "SiteStatusDto": {
         "type": "object",
@@ -5462,9 +5254,7 @@
             "default": false
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "SiteStatusMetaDto": {
         "type": "object",
@@ -5498,12 +5288,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "followRedirect",
-          "proxyCountry",
-          "test"
-        ]
+        "required": ["url", "followRedirect", "proxyCountry", "test"]
       },
       "SiteStatusResponseDto": {
         "type": "object",
@@ -5511,16 +5296,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -5581,9 +5363,7 @@
             "example": "us"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "RedirectCheckMetaDto": {
         "type": "object",
@@ -5607,11 +5387,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "proxyCountry",
-          "test"
-        ]
+        "required": ["url", "proxyCountry", "test"]
       },
       "RedirectHopDto": {
         "type": "object",
@@ -5644,11 +5420,7 @@
             }
           }
         },
-        "required": [
-          "url",
-          "status",
-          "headers"
-        ]
+        "required": ["url", "status", "headers"]
       },
       "RedirectCheckResponseDto": {
         "type": "object",
@@ -5656,16 +5428,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -5695,13 +5464,7 @@
             }
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "BrokenLinkDto": {
         "type": "object",
@@ -5723,9 +5486,7 @@
             "default": false
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "BrokenLinkMetaDto": {
         "type": "object",
@@ -5822,16 +5583,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -5940,10 +5698,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "proxyCountry": {
@@ -5972,10 +5727,7 @@
             "type": "string",
             "description": "Orientation",
             "example": "portrait",
-            "enum": [
-              "portrait",
-              "landscape"
-            ],
+            "enum": ["portrait", "landscape"],
             "default": "portrait"
           },
           "margin": {
@@ -6011,9 +5763,7 @@
             "default": false
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "Url2PdfMetaDto": {
         "type": "object",
@@ -6064,14 +5814,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "device",
-          "format",
-          "orientation",
-          "scale",
-          "test"
-        ]
+        "required": ["url", "device", "format", "orientation", "scale", "test"]
       },
       "Url2PdfResponseDto": {
         "type": "object",
@@ -6079,16 +5822,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -6109,13 +5849,7 @@
             "example": "https://api-assets.example.com/tests/pdf/o5jiqf08bmp93jsll7vb24vs.pdf"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "OpenPortDto": {
         "type": "object",
@@ -6129,13 +5863,7 @@
             "type": "number",
             "description": "Scan only the top N ports (optional)",
             "example": 100,
-            "enum": [
-              50,
-              100,
-              500,
-              1000,
-              5000
-            ]
+            "enum": [50, 100, 500, 1000, 5000]
           },
           "portRanges": {
             "type": "string",
@@ -6149,9 +5877,7 @@
             "default": false
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "OpenPortMetaDto": {
         "type": "object",
@@ -6165,13 +5891,7 @@
             "type": "number",
             "description": "Top ports scanned (if any)",
             "example": 100,
-            "enum": [
-              50,
-              100,
-              500,
-              1000,
-              5000
-            ]
+            "enum": [50, 100, 500, 1000, 5000]
           },
           "portRanges": {
             "type": "string",
@@ -6192,35 +5912,37 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "test"
-        ]
+        "required": ["url", "test"]
       },
       "DetectedServiceDto": {
         "type": "object",
         "properties": {
           "name": {
+            "type": "string",
             "description": "Service name (e.g. \"ssh\", \"http\")",
             "example": "ssh",
             "nullable": true
           },
           "product": {
+            "type": "string",
             "description": "Product name (e.g. \"OpenSSH\")",
             "example": "OpenSSH",
             "nullable": true
           },
           "version": {
+            "type": "string",
             "description": "Product version string",
             "example": "8.9p1",
             "nullable": true
           },
           "extraInfo": {
+            "type": "string",
             "description": "Additional context nmap reports alongside the match",
             "example": "Ubuntu Linux; protocol 2.0",
             "nullable": true
           },
           "osType": {
+            "type": "string",
             "description": "Inferred OS family, if determinable",
             "example": "Linux",
             "nullable": true
@@ -6249,11 +5971,7 @@
             ]
           }
         },
-        "required": [
-          "port",
-          "state",
-          "service"
-        ]
+        "required": ["port", "state", "service"]
       },
       "OpenPortResponseDto": {
         "type": "object",
@@ -6261,16 +5979,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -6305,13 +6020,7 @@
             "example": "Service detection could not complete for this target; the port list above is still accurate."
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "TlsScanDto": {
         "type": "object",
@@ -6322,9 +6031,7 @@
             "example": "https://example.com"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "TlsScanMetaDto": {
         "type": "object",
@@ -6346,10 +6053,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "test"
-        ]
+        "required": ["url", "test"]
       },
       "TlsProtocolsDto": {
         "type": "object",
@@ -6385,14 +6089,7 @@
             "example": true
           }
         },
-        "required": [
-          "ssl2",
-          "ssl3",
-          "tls10",
-          "tls11",
-          "tls12",
-          "tls13"
-        ]
+        "required": ["ssl2", "ssl3", "tls10", "tls11", "tls12", "tls13"]
       },
       "TlsCertificateIssuerDto": {
         "type": "object",
@@ -6413,11 +6110,7 @@
             "example": "Cloudflare Inc ECC CA-3"
           }
         },
-        "required": [
-          "country",
-          "organization",
-          "commonName"
-        ]
+        "required": ["country", "organization", "commonName"]
       },
       "TlsCertificateChainEntryDto": {
         "type": "object",
@@ -6435,11 +6128,7 @@
             "description": "SHA-1 fingerprint of this certificate"
           }
         },
-        "required": [
-          "commonName",
-          "issuerCommonName",
-          "fingerprint"
-        ]
+        "required": ["commonName", "issuerCommonName", "fingerprint"]
       },
       "TlsCertificateChainDto": {
         "type": "object",
@@ -6460,33 +6149,28 @@
             }
           }
         },
-        "required": [
-          "length",
-          "complete",
-          "certificates"
-        ]
+        "required": ["length", "complete", "certificates"]
       },
       "TlsForwardSecrecyDto": {
         "type": "object",
         "properties": {
           "negotiatedCipher": {
+            "type": "string",
             "description": "Cipher suite negotiated on the primary handshake",
             "nullable": true
           },
           "ephemeralKeyType": {
+            "type": "string",
             "description": "Ephemeral key exchange type (e.g. ECDH, DH), null if the cipher does not provide forward secrecy",
             "nullable": true
           },
           "ephemeralKeySize": {
+            "type": "number",
             "description": "Ephemeral key size in bits",
             "nullable": true
           }
         },
-        "required": [
-          "negotiatedCipher",
-          "ephemeralKeyType",
-          "ephemeralKeySize"
-        ]
+        "required": ["negotiatedCipher", "ephemeralKeyType", "ephemeralKeySize"]
       },
       "TlsCertificateDto": {
         "type": "object",
@@ -6535,14 +6219,17 @@
             "description": "Whether the leaf certificate is self-signed"
           },
           "keyBits": {
+            "type": "number",
             "description": "Public key size in bits, null if not an RSA key",
             "nullable": true
           },
           "weakKey": {
+            "type": "boolean",
             "description": "Whether the key size is considered weak (RSA < 2048 bits), null if not applicable",
             "nullable": true
           },
           "weakSignatureAlgorithm": {
+            "type": "boolean",
             "description": "Whether the certificate uses a weak signature algorithm (SHA-1/MD5); heuristic OID scan, null if undeterminable",
             "nullable": true
           },
@@ -6567,6 +6254,7 @@
             "description": "Whether the chain validates against Node/OpenSSL's built-in trust store"
           },
           "authorizationError": {
+            "type": "string",
             "description": "Node TLS authorization error code/message if not trusted, null otherwise",
             "nullable": true
           }
@@ -6609,6 +6297,10 @@
             "type": "object",
             "description": "LOGJAM — whether the server negotiates a DHE group under 1024 bits"
           },
+          "weakDh": {
+            "type": "object",
+            "description": "Weak finite-field Diffie-Hellman: the server negotiates a DHE group of 1024 bits or less. Not an export downgrade; see logjam"
+          },
           "sweet32": {
             "type": "object",
             "description": "SWEET32 — whether the server negotiates 3DES/64-bit block ciphers"
@@ -6635,6 +6327,7 @@
           "drown",
           "freak",
           "logjam",
+          "weakDh",
           "sweet32",
           "rc4",
           "nullCipher",
@@ -6658,15 +6351,21 @@
             "description": "Whether the server stapled an OCSP response during the handshake"
           }
         },
-        "required": [
-          "breach",
-          "secureRenegotiation",
-          "ocspStapling"
-        ]
+        "required": ["breach", "secureRenegotiation", "ocspStapling"]
       },
       "TlsScanDataDto": {
         "type": "object",
         "properties": {
+          "scanStatus": {
+            "type": "string",
+            "description": "complete: handshake and certificate analysed. partial: the server speaks TLS but some checks could not run (see scanNote). failed: TLS is not available (see reason/message)",
+            "enum": ["complete", "partial", "failed"]
+          },
+          "scanNote": {
+            "type": "string",
+            "description": "Why the scan is partial; absent when complete",
+            "nullable": true
+          },
           "protocols": {
             "description": "Protocols supported",
             "allOf": [
@@ -6701,6 +6400,8 @@
           }
         },
         "required": [
+          "scanStatus",
+          "scanNote",
           "protocols",
           "certificate",
           "vulnerabilities",
@@ -6713,16 +6414,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -6772,13 +6470,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "LoadTimeDto": {
         "type": "object",
@@ -6802,19 +6494,14 @@
           "targetCountries": {
             "type": "array",
             "description": "Test the URL from up to 3 additional locations via proxy, alongside the default US server test. Each entry is an ISO alpha-2 country code. When set, the response includes a per-location reachability breakdown instead of a single result.",
-            "example": [
-              "gb",
-              "ca"
-            ],
+            "example": ["gb", "ca"],
             "maxItems": 3,
             "items": {
               "type": "string"
             }
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "LoadTimeMetaDto": {
         "type": "object",
@@ -6848,11 +6535,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "redirectedURL",
-          "test"
-        ]
+        "required": ["url", "redirectedURL", "test"]
       },
       "TimingsDto": {
         "type": "object",
@@ -6934,10 +6617,7 @@
             "example": 15400
           }
         },
-        "required": [
-          "protocol",
-          "bytesRead"
-        ]
+        "required": ["protocol", "bytesRead"]
       },
       "ProtocolSupportDto": {
         "type": "object",
@@ -6964,22 +6644,14 @@
           },
           "http3SupportedVersion": {
             "description": "HTTP/3 supported versions if available",
-            "example": [
-              "h3-29",
-              "h3"
-            ],
+            "example": ["h3-29", "h3"],
             "type": "array",
             "items": {
               "type": "string"
             }
           }
         },
-        "required": [
-          "http10",
-          "http11",
-          "http2",
-          "http3"
-        ]
+        "required": ["http10", "http11", "http2", "http3"]
       },
       "LoadTimeDataDto": {
         "type": "object",
@@ -7085,10 +6757,7 @@
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -7117,13 +6786,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "LoadTimeMultiLocationMetaDto": {
         "type": "object",
@@ -7144,11 +6807,7 @@
           "targetCountries": {
             "type": "array",
             "description": "The full list of locations tested: the default US server plus every requested targetCountries entry",
-            "example": [
-              "us",
-              "gb",
-              "ca"
-            ],
+            "example": ["us", "gb", "ca"],
             "items": {
               "type": "string"
             }
@@ -7159,11 +6818,7 @@
             "example": true
           }
         },
-        "required": [
-          "url",
-          "test",
-          "targetCountries"
-        ]
+        "required": ["url", "test", "targetCountries"]
       },
       "LoadTimeLocationResultDto": {
         "type": "object",
@@ -7182,10 +6837,7 @@
             "type": "string",
             "description": "Whether the site was reachable from this location",
             "example": "reachable",
-            "enum": [
-              "reachable",
-              "unreachable"
-            ]
+            "enum": ["reachable", "unreachable"]
           },
           "data": {
             "type": "object",
@@ -7193,12 +6845,7 @@
             "additionalProperties": true
           }
         },
-        "required": [
-          "location",
-          "countryName",
-          "status",
-          "data"
-        ]
+        "required": ["location", "countryName", "status", "data"]
       },
       "LoadTimeMultiLocationResponseDto": {
         "type": "object",
@@ -7213,10 +6860,7 @@
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -7243,11 +6887,7 @@
               "reachable": {
                 "type": "array",
                 "description": "Locations from which the site was reachable",
-                "example": [
-                  "us",
-                  "gb",
-                  "ca"
-                ],
+                "example": ["us", "gb", "ca"],
                 "items": {
                   "type": "string"
                 }
@@ -7292,9 +6932,7 @@
             "example": "us"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "MixedContentMetaDto": {
         "type": "object",
@@ -7328,10 +6966,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "test"
-        ]
+        "required": ["url", "test"]
       },
       "MixedContentDataDto": {
         "type": "object",
@@ -7360,10 +6995,7 @@
             }
           }
         },
-        "required": [
-          "insecure",
-          "secure"
-        ]
+        "required": ["insecure", "secure"]
       },
       "MixedContentResponseDto": {
         "type": "object",
@@ -7371,16 +7003,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -7439,9 +7068,7 @@
             "example": "https://example.com"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "DnsSecMetaDto": {
         "type": "object",
@@ -7460,10 +7087,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "test"
-        ]
+        "required": ["url", "test"]
       },
       "DnsSecDataDto": {
         "type": "object",
@@ -7494,9 +7118,7 @@
             }
           }
         },
-        "required": [
-          "isEnabled"
-        ]
+        "required": ["isEnabled"]
       },
       "DnsSecResponseDto": {
         "type": "object",
@@ -7504,16 +7126,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -7537,13 +7156,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "MtrDto": {
         "type": "object",
@@ -7565,9 +7178,7 @@
             "example": "us"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "MtrMetaDto": {
         "type": "object",
@@ -7601,11 +7212,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "redirectedURL",
-          "test"
-        ]
+        "required": ["url", "redirectedURL", "test"]
       },
       "MtrDataDto": {
         "type": "object",
@@ -7680,16 +7287,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -7738,13 +7342,7 @@
             }
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "PingDto": {
         "type": "object",
@@ -7755,9 +7353,7 @@
             "example": "https://example.com"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "PingMetaDto": {
         "type": "object",
@@ -7776,10 +7372,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "test"
-        ]
+        "required": ["url", "test"]
       },
       "PingDataDto": {
         "type": "object",
@@ -7842,16 +7435,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -7885,13 +7475,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "LighthouseDto": {
         "type": "object",
@@ -7905,10 +7489,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "followRedirect": {
@@ -7924,18 +7505,14 @@
           },
           "parameters": {
             "description": "Extra Lighthouse CLI parameters",
-            "example": [
-              "--only-categories=seo"
-            ],
+            "example": ["--only-categories=seo"],
             "type": "array",
             "items": {
               "type": "string"
             }
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "LighthouseMetaDto": {
         "type": "object",
@@ -7948,10 +7525,7 @@
           "device": {
             "type": "string",
             "description": "Device type used",
-            "enum": [
-              "desktop",
-              "mobile"
-            ]
+            "enum": ["desktop", "mobile"]
           },
           "followRedirect": {
             "type": "boolean",
@@ -7975,13 +7549,7 @@
             ]
           }
         },
-        "required": [
-          "url",
-          "device",
-          "followRedirect",
-          "redirectedURL",
-          "test"
-        ]
+        "required": ["url", "device", "followRedirect", "redirectedURL", "test"]
       },
       "LighthouseResponseDto": {
         "type": "object",
@@ -7989,16 +7557,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8019,13 +7584,7 @@
             "example": "https://example.com/report.html"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "SearchMetaDto": {
         "type": "object",
@@ -8079,9 +7638,7 @@
             "items": {
               "type": "string"
             },
-            "example": [
-              "reddit.com"
-            ]
+            "example": ["reddit.com"]
           },
           "excludeDomains": {
             "type": "array",
@@ -8089,9 +7646,7 @@
             "items": {
               "type": "string"
             },
-            "example": [
-              "pinterest.com"
-            ]
+            "example": ["pinterest.com"]
           },
           "format": {
             "type": "string",
@@ -8178,12 +7733,7 @@
             "example": "https://example.com/thumb.jpg"
           }
         },
-        "required": [
-          "title",
-          "url",
-          "snippet",
-          "position"
-        ]
+        "required": ["title", "url", "snippet", "position"]
       },
       "SearchResponseDto": {
         "type": "object",
@@ -8191,16 +7741,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8217,13 +7764,7 @@
             }
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "ImageSearchResultItemDto": {
         "type": "object",
@@ -8249,13 +7790,7 @@
             "example": 768
           }
         },
-        "required": [
-          "title",
-          "imageUrl",
-          "sourceUrl",
-          "width",
-          "height"
-        ]
+        "required": ["title", "imageUrl", "sourceUrl", "width", "height"]
       },
       "ImageSearchResponseDto": {
         "type": "object",
@@ -8263,16 +7798,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8289,13 +7821,7 @@
             }
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "SearchMarkdownResponseDto": {
         "type": "object",
@@ -8303,16 +7829,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8327,13 +7850,7 @@
             "example": "1. [Title](https://example.com)\n   - snippet"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "SearchHtmlResponseDto": {
         "type": "object",
@@ -8341,16 +7858,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8365,13 +7879,7 @@
             "example": "<ul><li><a href=\"...\">Title</a></li></ul>"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "GroundedSourceDto": {
         "type": "object",
@@ -8389,11 +7897,7 @@
             "example": 1
           }
         },
-        "required": [
-          "title",
-          "url",
-          "position"
-        ]
+        "required": ["title", "url", "position"]
       },
       "GroundedAnswerDataDto": {
         "type": "object",
@@ -8410,10 +7914,7 @@
             }
           }
         },
-        "required": [
-          "answer",
-          "sources"
-        ]
+        "required": ["answer", "sources"]
       },
       "GroundedAnswerResponseDto": {
         "type": "object",
@@ -8421,16 +7922,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8444,13 +7942,7 @@
             "$ref": "#/components/schemas/GroundedAnswerDataDto"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "SearchSerpDataDto": {
         "type": "object",
@@ -8789,10 +8281,7 @@
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -8816,13 +8305,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "SearchRequestDto": {
         "type": "object",
@@ -8856,44 +8339,27 @@
           "device": {
             "type": "string",
             "description": "Device to emulate when searching. Defaults to desktop.",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "example": "desktop",
             "default": "desktop"
           },
           "source": {
             "type": "string",
             "description": "Search source. SERP mode accepts one source per request.",
-            "enum": [
-              "web",
-              "news",
-              "images"
-            ],
+            "enum": ["web", "news", "images"],
             "example": "web",
             "default": "web"
           },
           "category": {
             "type": "string",
             "description": "Category filter. Ignored in SERP mode.",
-            "enum": [
-              "general",
-              "code",
-              "pdf",
-              "research",
-              "linkedin",
-              "wiki"
-            ],
+            "enum": ["general", "code", "pdf", "research", "linkedin", "wiki"],
             "example": "code",
             "default": "general"
           },
           "includeDomains": {
             "description": "Include only these domains",
-            "example": [
-              "reddit.com",
-              "stackoverflow.com"
-            ],
+            "example": ["reddit.com", "stackoverflow.com"],
             "type": "array",
             "items": {
               "type": "string"
@@ -8901,9 +8367,7 @@
           },
           "excludeDomains": {
             "description": "Exclude these domains",
-            "example": [
-              "pinterest.com"
-            ],
+            "example": ["pinterest.com"],
             "type": "array",
             "items": {
               "type": "string"
@@ -8912,11 +8376,7 @@
           "format": {
             "type": "string",
             "description": "Output format. Ignored in SERP mode.",
-            "enum": [
-              "json",
-              "markdown",
-              "html"
-            ],
+            "enum": ["json", "markdown", "html"],
             "default": "json"
           },
           "scrape": {
@@ -8951,9 +8411,7 @@
             "example": "London,England,United Kingdom"
           }
         },
-        "required": [
-          "query"
-        ]
+        "required": ["query"]
       },
       "BrandDto": {
         "type": "object",
@@ -8973,16 +8431,11 @@
             "type": "string",
             "description": "Depth of brand data to return. Enriched includes LLM-synthesized company intelligence.",
             "example": "standard",
-            "enum": [
-              "standard",
-              "enriched"
-            ],
+            "enum": ["standard", "enriched"],
             "default": "standard"
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "BrandMetaDto": {
         "type": "object",
@@ -8996,10 +8449,7 @@
             "type": "string",
             "description": "Mode requested",
             "example": "standard",
-            "enum": [
-              "standard",
-              "enriched"
-            ]
+            "enum": ["standard", "enriched"]
           },
           "cached": {
             "type": "boolean",
@@ -9045,18 +8495,11 @@
         "properties": {
           "type": {
             "type": "string",
-            "enum": [
-              "logo",
-              "symbol",
-              "icon"
-            ]
+            "enum": ["logo", "symbol", "icon"]
           },
           "theme": {
             "type": "string",
-            "enum": [
-              "light",
-              "dark"
-            ],
+            "enum": ["light", "dark"],
             "nullable": true
           },
           "url": {
@@ -9067,11 +8510,7 @@
             "example": "svg"
           }
         },
-        "required": [
-          "type",
-          "url",
-          "format"
-        ]
+        "required": ["type", "url", "format"]
       },
       "BrandColorEntryDto": {
         "type": "object",
@@ -9085,10 +8524,7 @@
             "example": "primary"
           }
         },
-        "required": [
-          "hex",
-          "usage"
-        ]
+        "required": ["hex", "usage"]
       },
       "BrandColorsDto": {
         "type": "object",
@@ -9118,9 +8554,7 @@
             }
           }
         },
-        "required": [
-          "palette"
-        ]
+        "required": ["palette"]
       },
       "BrandFontDto": {
         "type": "object",
@@ -9134,18 +8568,10 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              "custom",
-              "google",
-              "system"
-            ]
+            "enum": ["custom", "google", "system"]
           }
         },
-        "required": [
-          "family",
-          "usage",
-          "source"
-        ]
+        "required": ["family", "usage", "source"]
       },
       "BrandTypographyDto": {
         "type": "object",
@@ -9218,10 +8644,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "name",
-          "url"
-        ]
+        "required": ["name", "url"]
       },
       "BrandLinksDto": {
         "type": "object",
@@ -9256,15 +8679,19 @@
         "type": "object",
         "properties": {
           "city": {
+            "type": "string",
             "nullable": true
           },
           "state": {
+            "type": "string",
             "nullable": true
           },
           "country": {
+            "type": "string",
             "nullable": true
           },
           "countryCode": {
+            "type": "string",
             "nullable": true
           }
         }
@@ -9444,10 +8871,7 @@
           },
           "colorScheme": {
             "type": "string",
-            "enum": [
-              "light",
-              "dark"
-            ]
+            "enum": ["light", "dark"]
           },
           "fonts": {
             "type": "array",
@@ -9480,9 +8904,7 @@
             "$ref": "#/components/schemas/BrandPageMetaDto"
           }
         },
-        "required": [
-          "domain"
-        ]
+        "required": ["domain"]
       },
       "BrandResponseDto": {
         "type": "object",
@@ -9490,16 +8912,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -9523,13 +8942,7 @@
             ]
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "meta",
-          "data"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "meta", "data"]
       },
       "HealthResponseDto": {
         "type": "object",
@@ -9543,10 +8956,7 @@
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -9558,12 +8968,7 @@
             "description": "Metadata about the request"
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "message"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "message"]
       },
       "ServiceStatus": {
         "type": "object",
@@ -9584,11 +8989,7 @@
             "description": "Additional info or error message if any"
           }
         },
-        "required": [
-          "name",
-          "status",
-          "message"
-        ]
+        "required": ["name", "status", "message"]
       },
       "ServiceHealthResponseDto": {
         "type": "object",
@@ -9602,10 +9003,7 @@
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -9625,13 +9023,7 @@
             }
           }
         },
-        "required": [
-          "timestamp",
-          "apiStatus",
-          "apiCode",
-          "message",
-          "services"
-        ]
+        "required": ["timestamp", "apiStatus", "apiCode", "message", "services"]
       },
       "DiscoveryRequestDto": {
         "type": "object",
@@ -9663,9 +9055,7 @@
           "allowPatterns": {
             "type": "array",
             "description": "Only list URLs that match one of these patterns, for example `/blog/*`.",
-            "example": [
-              "/blog/*"
-            ],
+            "example": ["/blog/*"],
             "items": {
               "type": "string"
             }
@@ -9673,10 +9063,7 @@
           "denyPatterns": {
             "type": "array",
             "description": "Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.",
-            "example": [
-              "/tag/*",
-              "/login"
-            ],
+            "example": ["/tag/*", "/login"],
             "items": {
               "type": "string"
             }
@@ -9692,18 +9079,12 @@
           },
           "sitemap": {
             "type": "string",
-            "enum": [
-              "include",
-              "skip",
-              "only"
-            ],
+            "enum": ["include", "skip", "only"],
             "default": "include",
             "description": "How sitemaps are used. \"include\" reads the sitemap (from robots.txt, else /sitemap.xml) and follows links, merging both. \"skip\" only follows links. \"only\" uses the sitemap and does not follow links. Needs maxDepth of 1 or more."
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "DiscoveryMetaDto": {
         "type": "object",
@@ -9720,20 +9101,16 @@
           "includeExternal": {
             "type": "boolean"
           },
+          "sitemap": {
+            "type": "string",
+            "enum": ["include", "skip", "only"]
+          },
           "test": {
             "description": "Test details object",
             "allOf": [
               {
                 "$ref": "#/components/schemas/TestMetaDto"
               }
-            ]
-          },
-          "sitemap": {
-            "type": "string",
-            "enum": [
-              "include",
-              "skip",
-              "only"
             ]
           }
         },
@@ -9742,6 +9119,7 @@
           "maxDepth",
           "maxPages",
           "includeExternal",
+          "sitemap",
           "test"
         ]
       },
@@ -9752,6 +9130,7 @@
             "type": "string"
           },
           "status": {
+            "type": "number",
             "nullable": true
           },
           "depth": {
@@ -9759,19 +9138,11 @@
           },
           "source": {
             "type": "string",
-            "enum": [
-              "sitemap",
-              "link",
-              "both"
-            ],
+            "enum": ["sitemap", "link", "both"],
             "description": "How the URL was found: listed in a sitemap, found by following links, or both. \"sitemap\" alone marks a page nothing links to (an orphan page). The start URL counts as \"link\"."
           }
         },
-        "required": [
-          "url",
-          "status",
-          "depth"
-        ]
+        "required": ["url", "status", "depth"]
       },
       "DiscoveryDataDto": {
         "type": "object",
@@ -9796,6 +9167,14 @@
             "type": "boolean",
             "default": false
           },
+          "partialReasons": {
+            "type": "array",
+            "description": "Why partial is true. max_pages: more pages were found than maxPages allows. timeout: the time budget ran out. sitemap_incomplete: the sitemap was only partly read (time, file count, URL count or nesting limit). error: the crawl failed part-way. Empty when partial is false.",
+            "items": {
+              "type": "string",
+              "enum": ["max_pages", "timeout", "sitemap_incomplete", "error"]
+            }
+          },
           "discoveryComplete": {
             "type": "boolean",
             "description": "Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count",
@@ -9804,11 +9183,7 @@
           "confidence": {
             "type": "string",
             "description": "\"high\" once discoveryComplete is true; \"low\" while the count may still be a moving target",
-            "enum": [
-              "low",
-              "medium",
-              "high"
-            ],
+            "enum": ["low", "medium", "high"],
             "default": "high"
           },
           "estimatedCredits": {
@@ -9816,6 +9191,7 @@
             "description": "Estimated minimum credits a crawl of these URLs would cost. Counts only pages a crawl would scrape (status below 400) at the base per-page rate. Proxy surcharges are added at scrape time and are not included."
           },
           "error": {
+            "type": "string",
             "nullable": true
           }
         },
@@ -9833,16 +9209,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -9906,6 +9279,7 @@
             "description": "Estimated minimum credits a crawl of the discovered URLs would cost. Present once the job is completed. Proxy surcharges are not included."
           },
           "error": {
+            "type": "string",
             "nullable": true
           },
           "credits": {
@@ -9925,10 +9299,7 @@
             "description": "Signing secret. Returned once, when the job is created."
           }
         },
-        "required": [
-          "id",
-          "status"
-        ]
+        "required": ["id", "status"]
       },
       "CrawlStartRequestDto": {
         "type": "object",
@@ -9961,9 +9332,7 @@
               "type": "string"
             },
             "description": "Only crawl URLs that match one of these patterns, for example `/docs/*`.",
-            "example": [
-              "/docs/*"
-            ]
+            "example": ["/docs/*"]
           },
           "denyPatterns": {
             "type": "array",
@@ -9971,10 +9340,7 @@
               "type": "string"
             },
             "description": "Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.",
-            "example": [
-              "/tag/*",
-              "/login"
-            ]
+            "example": ["/tag/*", "/login"]
           },
           "timeout": {
             "type": "number",
@@ -9989,10 +9355,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "blockAds": {
@@ -10014,10 +9377,7 @@
           },
           "format": {
             "type": "string",
-            "enum": [
-              "markdown",
-              "html"
-            ],
+            "enum": ["markdown", "html"],
             "default": "markdown",
             "description": "Output format of each page."
           },
@@ -10028,11 +9388,7 @@
           },
           "proxyMode": {
             "type": "string",
-            "enum": [
-              "auto",
-              "true",
-              "false"
-            ],
+            "enum": ["auto", "true", "false"],
             "default": "false",
             "description": "`auto` uses a proxy only for pages that block the crawler. `true` always uses one. `false` never does. Pages that succeed through a proxy cost extra credits."
           },
@@ -10054,18 +9410,12 @@
           },
           "sitemap": {
             "type": "string",
-            "enum": [
-              "include",
-              "skip",
-              "only"
-            ],
+            "enum": ["include", "skip", "only"],
             "default": "include",
             "description": "How sitemaps are used. \"include\" reads the sitemap (from robots.txt, else /sitemap.xml) and follows links, merging both. \"skip\" only follows links. \"only\" uses the sitemap and does not follow links. Needs maxDepth of 1 or more."
           }
         },
-        "required": [
-          "url"
-        ]
+        "required": ["url"]
       },
       "CrawlSyncMetaDto": {
         "type": "object",
@@ -10084,10 +9434,7 @@
           },
           "format": {
             "type": "string",
-            "enum": [
-              "markdown",
-              "html"
-            ]
+            "enum": ["markdown", "html"]
           },
           "test": {
             "description": "Test details object",
@@ -10128,17 +9475,21 @@
             "type": "number"
           },
           "httpStatusCode": {
+            "type": "number",
             "nullable": true,
             "description": "The target site's HTTP status. A 404 here is still a successful scrape."
           },
           "contentUrl": {
+            "type": "string",
             "nullable": true,
             "description": "Temporary signed link to the page content. Call GET /crawl/{id} again for a fresh link. Null once the content has expired."
           },
           "durationMs": {
+            "type": "number",
             "nullable": true
           },
           "error": {
+            "type": "string",
             "nullable": true
           },
           "proxyUsed": {
@@ -10150,14 +9501,11 @@
             "description": "Credits charged for this page"
           },
           "content": {
+            "type": "string",
             "nullable": true
           }
         },
-        "required": [
-          "url",
-          "status",
-          "depth"
-        ]
+        "required": ["url", "status", "depth"]
       },
       "CrawlSyncDataDto": {
         "type": "object",
@@ -10209,16 +9557,13 @@
           "timestamp": {
             "type": "number",
             "description": "Timestamp of the request in milliseconds",
-            "example": 1796376151614
+            "example": 1797508318499
           },
           "apiStatus": {
             "type": "string",
             "description": "API status message",
             "example": "success",
-            "enum": [
-              "success",
-              "failure"
-            ]
+            "enum": ["success", "failure"]
           },
           "apiCode": {
             "type": "number",
@@ -10248,38 +9593,38 @@
         "type": "object",
         "properties": {
           "startedAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           },
           "elapsedMs": {
             "type": "number"
           },
           "avgMsPerPage": {
+            "type": "number",
             "nullable": true,
             "description": "Rolling average over the last 50 completed pages"
           },
           "throughputPagesPerSec": {
+            "type": "number",
             "nullable": true,
             "description": "Finished pages divided by the elapsed time of the job"
           },
           "estimatedRemainingMs": {
+            "type": "number",
             "nullable": true
           },
           "estimatedCompletionAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           },
           "confidence": {
             "type": "string",
-            "enum": [
-              "low",
-              "medium",
-              "high"
-            ]
+            "enum": ["low", "medium", "high"]
           }
         },
-        "required": [
-          "elapsedMs",
-          "confidence"
-        ]
+        "required": ["elapsedMs", "confidence"]
       },
       "CrawlCreditsDto": {
         "type": "object",
@@ -10293,10 +9638,7 @@
             "description": "Credits actually charged so far, including proxy surcharges"
           }
         },
-        "required": [
-          "estimated",
-          "consumed"
-        ]
+        "required": ["estimated", "consumed"]
       },
       "CrawlPageDto": {
         "type": "object",
@@ -10319,17 +9661,21 @@
             "type": "number"
           },
           "httpStatusCode": {
+            "type": "number",
             "nullable": true,
             "description": "The target site's HTTP status. A 404 here is still a successful scrape."
           },
           "contentUrl": {
+            "type": "string",
             "nullable": true,
             "description": "Temporary signed link to the page content. Call GET /crawl/{id} again for a fresh link. Null once the content has expired."
           },
           "durationMs": {
+            "type": "number",
             "nullable": true
           },
           "error": {
+            "type": "string",
             "nullable": true
           },
           "proxyUsed": {
@@ -10341,11 +9687,7 @@
             "description": "Credits charged for this page"
           }
         },
-        "required": [
-          "url",
-          "status",
-          "depth"
-        ]
+        "required": ["url", "status", "depth"]
       },
       "CrawlPaginationDto": {
         "type": "object",
@@ -10360,11 +9702,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "limit",
-          "offset",
-          "total"
-        ]
+        "required": ["limit", "offset", "total"]
       },
       "WebhookDeliveryDto": {
         "type": "object",
@@ -10396,25 +9734,27 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "pending",
-              "delivered",
-              "failed"
-            ]
+            "enum": ["pending", "delivered", "failed"]
           },
           "attempts": {
             "type": "number"
           },
           "lastHttpStatus": {
+            "type": "number",
             "nullable": true
           },
           "lastError": {
+            "type": "string",
             "nullable": true
           },
           "nextAttemptAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           },
           "deliveredAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           },
           "createdAt": {
@@ -10422,13 +9762,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "event",
-          "status",
-          "attempts",
-          "createdAt"
-        ]
+        "required": ["id", "event", "status", "attempts", "createdAt"]
       },
       "CrawlWebhookInfoDto": {
         "type": "object",
@@ -10450,11 +9784,7 @@
             }
           }
         },
-        "required": [
-          "url",
-          "events",
-          "deliveries"
-        ]
+        "required": ["url", "events", "deliveries"]
       },
       "CrawlJobResponseDto": {
         "type": "object",
@@ -10513,31 +9843,29 @@
           "holdReason": {
             "type": "string",
             "nullable": true,
-            "enum": [
-              "credits",
-              "billing",
-              "maintenance",
-              "resuming"
-            ],
+            "enum": ["credits", "billing", "maintenance", "resuming"],
             "description": "Why the crawl is on hold. Null otherwise."
           },
           "holdExpiresAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true,
             "description": "While on hold: when the crawl fails if credits have not been added. Null otherwise."
           },
           "expiresAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true,
             "description": "When the pages and the ZIP of the crawl are deleted. Set once the crawl has finished. The job record is kept."
           },
           "contentStatus": {
             "type": "string",
-            "enum": [
-              "available",
-              "expired"
-            ],
+            "enum": ["available", "expired"],
             "description": "expired once the pages and the ZIP have been deleted: contentUrl is then null and the ZIP can no longer be built."
           },
           "linkExpiresAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true,
             "description": "When the contentUrl links in this response stop working. Never later than expiresAt."
           },
@@ -10550,6 +9878,7 @@
             ]
           },
           "error": {
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -10591,10 +9920,7 @@
             "$ref": "#/components/schemas/CrawlPaginationDto"
           }
         },
-        "required": [
-          "items",
-          "pagination"
-        ]
+        "required": ["items", "pagination"]
       },
       "CrawlErrorSummaryDto": {
         "type": "object",
@@ -10606,10 +9932,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "errorType",
-          "count"
-        ]
+        "required": ["errorType", "count"]
       },
       "CrawlErrorDto": {
         "type": "object",
@@ -10621,12 +9944,15 @@
             "type": "number"
           },
           "errorType": {
+            "type": "string",
             "nullable": true
           },
           "errorMessage": {
+            "type": "string",
             "nullable": true
           },
           "httpStatusCode": {
+            "type": "number",
             "nullable": true
           },
           "retryCount": {
@@ -10636,9 +9962,12 @@
             "type": "boolean"
           },
           "durationMs": {
+            "type": "number",
             "nullable": true
           },
           "failedAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true
           }
         },
@@ -10669,6 +9998,7 @@
             ]
           },
           "crawlError": {
+            "type": "string",
             "nullable": true,
             "description": "Crawl-level error, for example credits exhausted or no pages discovered"
           },
@@ -10712,12 +10042,7 @@
           "discoveredVia": {
             "type": "string",
             "nullable": true,
-            "enum": [
-              "seed",
-              "html",
-              "sitemap",
-              "text"
-            ],
+            "enum": ["seed", "html", "sitemap", "text"],
             "description": "How this URL was first found: the seed, an HTML link, a sitemap entry or a link in a text/markdown file"
           },
           "status": {
@@ -10732,14 +10057,11 @@
             ]
           },
           "httpStatusCode": {
+            "type": "number",
             "nullable": true
           }
         },
-        "required": [
-          "url",
-          "depth",
-          "status"
-        ]
+        "required": ["url", "depth", "status"]
       },
       "CrawlTraceResponseDto": {
         "type": "object",
@@ -10769,13 +10091,7 @@
             "$ref": "#/components/schemas/CrawlPageDto"
           }
         },
-        "required": [
-          "id",
-          "url",
-          "found",
-          "complete",
-          "path"
-        ]
+        "required": ["id", "url", "found", "complete", "path"]
       },
       "WebhookPaginationDto": {
         "type": "object",
@@ -10790,11 +10106,7 @@
             "type": "number"
           }
         },
-        "required": [
-          "limit",
-          "offset",
-          "total"
-        ]
+        "required": ["limit", "offset", "total"]
       },
       "WebhookDeliveriesResponseDto": {
         "type": "object",
@@ -10813,11 +10125,7 @@
             "$ref": "#/components/schemas/WebhookPaginationDto"
           }
         },
-        "required": [
-          "id",
-          "items",
-          "pagination"
-        ]
+        "required": ["id", "items", "pagination"]
       },
       "CrawlArchiveResponseDto": {
         "type": "object",
@@ -10827,36 +10135,36 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "building",
-              "ready",
-              "failed"
-            ]
+            "enum": ["building", "ready", "failed"]
           },
           "downloadUrl": {
+            "type": "string",
             "nullable": true,
             "description": "Temporary link to the ZIP. Present when status is ready."
           },
           "linkExpiresAt": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true,
             "description": "When downloadUrl stops working. Call the endpoint again for a fresh link."
           },
           "availableUntil": {
+            "type": "string",
+            "format": "date-time",
             "nullable": true,
             "description": "When the archive is deleted. This is the end of the crawl retention period; after it the endpoint answers 410."
           },
           "sizeBytes": {
+            "type": "number",
             "nullable": true
           },
           "error": {
+            "type": "string",
             "nullable": true,
             "description": "Why the build failed. Call with retry=true to try again."
           }
         },
-        "required": [
-          "id",
-          "status"
-        ]
+        "required": ["id", "status"]
       },
       "WebScrapeAsyncRequestDto": {
         "type": "object",
@@ -10865,10 +10173,7 @@
             "type": "string",
             "description": "Device type to emulate. Defaults to desktop.",
             "example": "desktop",
-            "enum": [
-              "desktop",
-              "mobile"
-            ],
+            "enum": ["desktop", "mobile"],
             "default": "desktop"
           },
           "blockAds": {
@@ -10891,9 +10196,7 @@
               },
               {
                 "type": "string",
-                "enum": [
-                  "auto"
-                ],
+                "enum": ["auto"],
                 "example": "auto"
               }
             ]
@@ -10907,9 +10210,7 @@
             "type": "array",
             "description": "Format(s) of the scraped result. Comma-separated or array. Defaults to html-llm. markdown is recommended for most use cases.",
             "example": "markdown,json",
-            "default": [
-              "html-llm"
-            ],
+            "default": ["html-llm"],
             "items": {
               "type": "string",
               "enum": [
@@ -10951,12 +10252,7 @@
             "type": "string",
             "description": "Extraction mode. JSON output is used automatically when an extraction mode is requested — you don't need to set `format` to `json`. Set to `template` to use a ready-made extraction template instead of a custom schema — see the `template` field.",
             "example": "default",
-            "enum": [
-              "default",
-              "cssSchema",
-              "xpathSchema",
-              "template"
-            ],
+            "enum": ["default", "cssSchema", "xpathSchema", "template"],
             "default": "default"
           },
           "template": {
@@ -11179,9 +10475,7 @@
             }
           }
         },
-        "required": [
-          "urls"
-        ]
+        "required": ["urls"]
       },
       "WebScrapeAsyncInvalidUrlDto": {
         "type": "object",
@@ -11194,10 +10488,7 @@
             "description": "Why the URL was skipped."
           }
         },
-        "required": [
-          "url",
-          "reason"
-        ]
+        "required": ["url", "reason"]
       },
       "WebScrapeAsyncCreditsDto": {
         "type": "object",
@@ -11211,10 +10502,7 @@
             "description": "Credits actually charged so far, including proxy surcharges"
           }
         },
-        "required": [
-          "estimated",
-          "consumed"
-        ]
+        "required": ["estimated", "consumed"]
       },
       "WebScrapeAsyncResultDto": {
         "type": "object",
@@ -11234,13 +10522,16 @@
             ]
           },
           "contentUrl": {
+            "type": "string",
             "nullable": true,
             "description": "Temporary signed link to the JSON result of this URL ({ url, meta, data, aiResult, responseInfo }). Call GET /webscraping/async/{id} again for a fresh link. Null once the content has expired."
           },
           "durationMs": {
+            "type": "number",
             "nullable": true
           },
           "error": {
+            "type": "string",
             "nullable": true
           },
           "proxyUsed": {
@@ -11252,10 +10543,7 @@
             "description": "Credits charged for this URL. Failed URLs are free."
           }
         },
-        "required": [
-          "url",
-          "status"
-        ]
+        "required": ["url", "status"]
       },
       "WebScrapeAsyncJobResponseDto": {
         "type": "object",
@@ -11291,8 +10579,8 @@
             "description": "Duplicate URLs that were removed and are not charged"
           },
           "invalidUrls": {
-            "type": "array",
             "description": "URLs that were skipped, with the reason",
+            "type": "array",
             "items": {
               "$ref": "#/components/schemas/WebScrapeAsyncInvalidUrlDto"
             }
@@ -11312,10 +10600,7 @@
           "holdReason": {
             "type": "string",
             "nullable": true,
-            "enum": [
-              "credits",
-              "billing"
-            ]
+            "enum": ["credits", "billing"]
           },
           "holdExpiresAt": {
             "type": "string",
@@ -11331,10 +10616,7 @@
           },
           "contentStatus": {
             "type": "string",
-            "enum": [
-              "available",
-              "expired"
-            ]
+            "enum": ["available", "expired"]
           },
           "linkExpiresAt": {
             "type": "string",
@@ -11351,6 +10633,7 @@
             ]
           },
           "error": {
+            "type": "string",
             "nullable": true
           },
           "createdAt": {
@@ -11392,13 +10675,10 @@
           },
           "status": {
             "type": "string",
-            "enum": [
-              "building",
-              "ready",
-              "failed"
-            ]
+            "enum": ["building", "ready", "failed"]
           },
           "downloadUrl": {
+            "type": "string",
             "nullable": true,
             "description": "Temporary link to the ZIP. Present when status is ready."
           },
@@ -11415,17 +10695,16 @@
             "description": "When the ZIP is deleted: the end of the retention period. After it the endpoint answers 410."
           },
           "sizeBytes": {
+            "type": "number",
             "nullable": true
           },
           "error": {
+            "type": "string",
             "nullable": true,
             "description": "Why the build failed. Call with retry=true to try again."
           }
         },
-        "required": [
-          "id",
-          "status"
-        ]
+        "required": ["id", "status"]
       }
     }
   }
