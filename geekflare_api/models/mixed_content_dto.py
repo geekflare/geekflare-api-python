@@ -21,18 +21,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MixedContentDto(BaseModel):
     """
     MixedContentDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry")
-    follow_redirect: Optional[StrictBool] = Field(default=False, description="Whether to follow redirects when checking site status", alias="followRedirect")
+    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
+    follow_redirect: Optional[StrictBool] = Field(default=False, description="Whether to follow redirects when checking site status", alias="followRedirect", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["url", "proxyCountry", "followRedirect"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class MixedContentDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

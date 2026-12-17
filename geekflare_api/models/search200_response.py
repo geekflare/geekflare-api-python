@@ -23,8 +23,8 @@ from geekflare_api.models.search_html_response_dto import SearchHtmlResponseDto
 from geekflare_api.models.search_markdown_response_dto import SearchMarkdownResponseDto
 from geekflare_api.models.search_response_dto import SearchResponseDto
 from geekflare_api.models.search_serp_response_dto import SearchSerpResponseDto
-from pydantic import BaseModel, Field, StrictStr, model_validator
-from typing import Any, Union, List, Set, Optional, Dict
+from pydantic import StrictStr, Field
+from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 SEARCH200RESPONSE_ONE_OF_SCHEMAS = ["GroundedAnswerResponseDto", "ImageSearchResponseDto", "SearchHtmlResponseDto", "SearchMarkdownResponseDto", "SearchResponseDto", "SearchSerpResponseDto"]
@@ -63,16 +63,6 @@ class Search200Response(BaseModel):
             super().__init__(actual_instance=args[0])
         else:
             super().__init__(**kwargs)
-
-    @model_validator(mode='before')
-    @classmethod
-    def _coerce_plain_value(cls, data: Any) -> Any:
-        """Accept a plain value, a dict or one of the models, not only this wrapper."""
-        if isinstance(data, cls) or (isinstance(data, dict) and (not data or 'actual_instance' in data)):
-            return data
-        if isinstance(data, BaseModel):
-            return {'actual_instance': data}
-        return {'actual_instance': cls.from_json(json.dumps(data)).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):

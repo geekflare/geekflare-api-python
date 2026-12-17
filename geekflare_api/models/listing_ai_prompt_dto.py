@@ -21,25 +21,27 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ListingAiPromptDto(BaseModel):
     """
     ListingAiPromptDto
     """ # noqa: E501
-    type: StrictStr = Field(description="AI extraction mode")
-    item_schema: Dict[str, Any] = Field(description="JSON Schema-like object describing each item to extract from a listing/category page", alias="itemSchema")
-    max_items: Optional[Union[StrictFloat, StrictInt]] = Field(default=20, description="Maximum number of items to extract", alias="maxItems")
+    type: StrictStr = Field(description="AI extraction mode", json_schema_extra={"examples": ["prompt"]})
+    item_schema: Dict[str, Any] = Field(description="JSON Schema-like object describing each item to extract from a listing/category page", alias="itemSchema", json_schema_extra={"examples": [{"type": "object", "properties": {"name": {"type": "string"}, "price": {"type": "number"}}}]})
+    max_items: Optional[Union[StrictFloat, StrictInt]] = Field(default=20, description="Maximum number of items to extract", alias="maxItems", json_schema_extra={"examples": [20]})
     __properties: ClassVar[List[str]] = ["type", "itemSchema", "maxItems"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['listing']):
-            raise ValueError("must be one of enum values ('listing')")
+        if value not in set(['prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords']):
+            raise ValueError("must be one of enum values ('prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords')")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class ListingAiPromptDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

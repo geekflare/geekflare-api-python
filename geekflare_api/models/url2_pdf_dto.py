@@ -22,21 +22,22 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.margin_dto import MarginDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class Url2PdfDto(BaseModel):
     """
     Url2PdfDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL")
-    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry")
-    format: Optional[StrictStr] = Field(default='a4', description="Paper format")
-    orientation: Optional[StrictStr] = Field(default='portrait', description="Orientation")
+    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
+    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.", json_schema_extra={"examples": ["desktop"]})
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
+    format: Optional[StrictStr] = Field(default='a4', description="Paper format", json_schema_extra={"examples": ["a4"]})
+    orientation: Optional[StrictStr] = Field(default='portrait', description="Orientation", json_schema_extra={"examples": ["portrait"]})
     margin: Optional[MarginDto] = Field(default=None, description="Margins in mm")
-    scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=1, description="Rendering scale between 0–2")
-    hide_cookie: Optional[StrictBool] = Field(default=False, description="Hide cookie popups", alias="hideCookie")
-    skip_captcha: Optional[StrictBool] = Field(default=False, description="Try to skip captcha", alias="skipCaptcha")
-    add_timestamp: Optional[StrictBool] = Field(default=False, description="Add timestamp watermark", alias="addTimestamp")
+    scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=1, description="Rendering scale between 0–2", json_schema_extra={"examples": [1.5]})
+    hide_cookie: Optional[StrictBool] = Field(default=False, description="Hide cookie popups", alias="hideCookie", json_schema_extra={"examples": [False]})
+    skip_captcha: Optional[StrictBool] = Field(default=False, description="Try to skip captcha", alias="skipCaptcha", json_schema_extra={"examples": [False]})
+    add_timestamp: Optional[StrictBool] = Field(default=False, description="Add timestamp watermark", alias="addTimestamp", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["url", "device", "proxyCountry", "format", "orientation", "margin", "scale", "hideCookie", "skipCaptcha", "addTimestamp"]
 
     @field_validator('device')
@@ -70,7 +71,8 @@ class Url2PdfDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -82,8 +84,7 @@ class Url2PdfDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

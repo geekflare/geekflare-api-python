@@ -18,20 +18,23 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from typing import Any, ClassVar, Dict, List
+from geekflare_api.models.default_extraction_field_dto_value import DefaultExtractionFieldDtoValue
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DefaultExtractionFieldDto(BaseModel):
     """
     DefaultExtractionFieldDto
     """ # noqa: E501
-    title: StrictStr = Field(description="Title/key of the extracted field")
-    value: Optional[Any]
+    title: StrictStr = Field(description="Title/key of the extracted field", json_schema_extra={"examples": ["Product Name"]})
+    value: DefaultExtractionFieldDtoValue
     __properties: ClassVar[List[str]] = ["title", "value"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -43,8 +46,7 @@ class DefaultExtractionFieldDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -69,11 +71,9 @@ class DefaultExtractionFieldDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if value (nullable) is None
-        # and model_fields_set contains the field
-        if self.value is None and "value" in self.model_fields_set:
-            _dict['value'] = None
-
+        # override the default output from pydantic by calling `to_dict()` of value
+        if self.value:
+            _dict['value'] = self.value.to_dict()
         return _dict
 
     @classmethod
@@ -87,7 +87,7 @@ class DefaultExtractionFieldDto(BaseModel):
 
         _obj = cls.model_validate({
             "title": obj.get("title"),
-            "value": obj.get("value")
+            "value": DefaultExtractionFieldDtoValue.from_dict(obj["value"]) if obj.get("value") is not None else None
         })
         return _obj
 

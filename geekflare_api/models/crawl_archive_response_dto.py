@@ -17,10 +17,12 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional
+from datetime import datetime
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlArchiveResponseDto(BaseModel):
     """
@@ -28,11 +30,11 @@ class CrawlArchiveResponseDto(BaseModel):
     """ # noqa: E501
     id: StrictStr
     status: StrictStr
-    download_url: Optional[Any] = Field(default=None, alias="downloadUrl")
-    link_expires_at: Optional[Any] = Field(default=None, alias="linkExpiresAt")
-    available_until: Optional[Any] = Field(default=None, alias="availableUntil")
-    size_bytes: Optional[Any] = Field(default=None, alias="sizeBytes")
-    error: Optional[Any] = None
+    download_url: Optional[StrictStr] = Field(default=None, description="Temporary link to the ZIP. Present when status is ready.", alias="downloadUrl")
+    link_expires_at: Optional[datetime] = Field(default=None, description="When downloadUrl stops working. Call the endpoint again for a fresh link.", alias="linkExpiresAt")
+    available_until: Optional[datetime] = Field(default=None, description="When the archive is deleted. This is the end of the crawl retention period; after it the endpoint answers 410.", alias="availableUntil")
+    size_bytes: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="sizeBytes")
+    error: Optional[StrictStr] = Field(default=None, description="Why the build failed. Call with retry=true to try again.")
     __properties: ClassVar[List[str]] = ["id", "status", "downloadUrl", "linkExpiresAt", "availableUntil", "sizeBytes", "error"]
 
     @field_validator('status')
@@ -43,7 +45,8 @@ class CrawlArchiveResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +58,7 @@ class CrawlArchiveResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,31 +83,6 @@ class CrawlArchiveResponseDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if download_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.download_url is None and "download_url" in self.model_fields_set:
-            _dict['downloadUrl'] = None
-
-        # set to None if link_expires_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.link_expires_at is None and "link_expires_at" in self.model_fields_set:
-            _dict['linkExpiresAt'] = None
-
-        # set to None if available_until (nullable) is None
-        # and model_fields_set contains the field
-        if self.available_until is None and "available_until" in self.model_fields_set:
-            _dict['availableUntil'] = None
-
-        # set to None if size_bytes (nullable) is None
-        # and model_fields_set contains the field
-        if self.size_bytes is None and "size_bytes" in self.model_fields_set:
-            _dict['sizeBytes'] = None
-
-        # set to None if error (nullable) is None
-        # and model_fields_set contains the field
-        if self.error is None and "error" in self.model_fields_set:
-            _dict['error'] = None
-
         return _dict
 
     @classmethod

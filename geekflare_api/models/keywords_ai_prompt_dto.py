@@ -21,25 +21,27 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class KeywordsAiPromptDto(BaseModel):
     """
     KeywordsAiPromptDto
     """ # noqa: E501
-    type: StrictStr = Field(description="AI extraction mode")
-    max_keywords: Optional[Union[StrictFloat, StrictInt]] = Field(default=10, description="Maximum number of keywords to return", alias="maxKeywords")
+    type: StrictStr = Field(description="AI extraction mode", json_schema_extra={"examples": ["prompt"]})
+    max_keywords: Optional[Union[StrictFloat, StrictInt]] = Field(default=10, description="Maximum number of keywords to return", alias="maxKeywords", json_schema_extra={"examples": [10]})
     include_entities: Optional[StrictBool] = Field(default=False, description="Also extract named entities (organizations, people, dates, laws, locations)", alias="includeEntities")
     __properties: ClassVar[List[str]] = ["type", "maxKeywords", "includeEntities"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['keywords']):
-            raise ValueError("must be one of enum values ('keywords')")
+        if value not in set(['prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords']):
+            raise ValueError("must be one of enum values ('prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords')")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -51,8 +53,7 @@ class KeywordsAiPromptDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

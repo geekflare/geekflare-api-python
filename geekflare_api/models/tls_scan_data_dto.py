@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from geekflare_api.models.tls_advisory_dto import TlsAdvisoryDto
 from geekflare_api.models.tls_certificate_dto import TlsCertificateDto
@@ -25,19 +25,30 @@ from geekflare_api.models.tls_protocols_dto import TlsProtocolsDto
 from geekflare_api.models.tls_vulnerabilities_dto import TlsVulnerabilitiesDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TlsScanDataDto(BaseModel):
     """
     TlsScanDataDto
     """ # noqa: E501
+    scan_status: StrictStr = Field(description="complete: handshake and certificate analysed. partial: the server speaks TLS but some checks could not run (see scanNote). failed: TLS is not available (see reason/message)", alias="scanStatus")
+    scan_note: StrictStr = Field(description="Why the scan is partial; absent when complete", alias="scanNote")
     protocols: TlsProtocolsDto = Field(description="Protocols supported")
     certificate: TlsCertificateDto = Field(description="Certificate details")
     vulnerabilities: TlsVulnerabilitiesDto = Field(description="Category A vulnerability findings (definitive pass/fail)")
     advisory: TlsAdvisoryDto = Field(description="Category B advisory signals (informational, not a verdict)")
-    __properties: ClassVar[List[str]] = ["protocols", "certificate", "vulnerabilities", "advisory"]
+    __properties: ClassVar[List[str]] = ["scanStatus", "scanNote", "protocols", "certificate", "vulnerabilities", "advisory"]
+
+    @field_validator('scan_status')
+    def scan_status_validate_enum(cls, value):
+        """Validates the enum"""
+        if value not in set(['complete', 'partial', 'failed']):
+            raise ValueError("must be one of enum values ('complete', 'partial', 'failed')")
+        return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +60,7 @@ class TlsScanDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -99,6 +109,8 @@ class TlsScanDataDto(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "scanStatus": obj.get("scanStatus"),
+            "scanNote": obj.get("scanNote"),
             "protocols": TlsProtocolsDto.from_dict(obj["protocols"]) if obj.get("protocols") is not None else None,
             "certificate": TlsCertificateDto.from_dict(obj["certificate"]) if obj.get("certificate") is not None else None,
             "vulnerabilities": TlsVulnerabilitiesDto.from_dict(obj["vulnerabilities"]) if obj.get("vulnerabilities") is not None else None,

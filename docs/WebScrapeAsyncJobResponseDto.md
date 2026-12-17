@@ -21,7 +21,7 @@ Name | Type | Description | Notes
 **content_status** | **str** |  | 
 **link_expires_at** | **datetime** | When the contentUrl links in this response stop working. Never later than expiresAt. | [optional] 
 **webhook** | [**CrawlWebhookInfoDto**](CrawlWebhookInfoDto.md) | Present when the job has a webhookUrl. | [optional] 
-**error** | **object** |  | [optional] 
+**error** | **str** |  | [optional] 
 **created_at** | **datetime** |  | [optional] 
 **started_at** | **datetime** |  | [optional] 
 **completed_at** | **datetime** |  | [optional] 

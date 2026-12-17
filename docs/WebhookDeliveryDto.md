@@ -9,10 +9,10 @@ Name | Type | Description | Notes
 **event** | **str** |  | 
 **status** | **str** |  | 
 **attempts** | **float** |  | 
-**last_http_status** | **object** |  | [optional] 
-**last_error** | **object** |  | [optional] 
-**next_attempt_at** | **object** |  | [optional] 
-**delivered_at** | **object** |  | [optional] 
+**last_http_status** | **float** |  | [optional] 
+**last_error** | **str** |  | [optional] 
+**next_attempt_at** | **datetime** |  | [optional] 
+**delivered_at** | **datetime** |  | [optional] 
 **created_at** | **datetime** |  | 
 
 ## Example

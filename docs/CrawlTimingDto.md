@@ -5,12 +5,12 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**started_at** | **object** |  | [optional] 
+**started_at** | **datetime** |  | [optional] 
 **elapsed_ms** | **float** |  | 
-**avg_ms_per_page** | **object** |  | [optional] 
-**throughput_pages_per_sec** | **object** |  | [optional] 
-**estimated_remaining_ms** | **object** |  | [optional] 
-**estimated_completion_at** | **object** |  | [optional] 
+**avg_ms_per_page** | **float** | Rolling average over the last 50 completed pages | [optional] 
+**throughput_pages_per_sec** | **float** | Finished pages divided by the elapsed time of the job | [optional] 
+**estimated_remaining_ms** | **float** |  | [optional] 
+**estimated_completion_at** | **datetime** |  | [optional] 
 **confidence** | **str** |  | 
 
 ## Example

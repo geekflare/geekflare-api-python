@@ -17,22 +17,24 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WebScrapeRedirectHopDto(BaseModel):
     """
     WebScrapeRedirectHopDto
     """ # noqa: E501
-    url: StrictStr = Field(description="URL that responded with a redirect")
-    status_code: Optional[Any] = Field(alias="statusCode")
-    location: Optional[Any] = None
+    url: StrictStr = Field(description="URL that responded with a redirect", json_schema_extra={"examples": ["http://example.com/"]})
+    status_code: Union[StrictFloat, StrictInt] = Field(description="HTTP status code of the redirect response", alias="statusCode", json_schema_extra={"examples": [301]})
+    location: Optional[StrictStr] = Field(default=None, description="Location header of the redirect response", json_schema_extra={"examples": ["https://example.com/"]})
     __properties: ClassVar[List[str]] = ["url", "statusCode", "location"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class WebScrapeRedirectHopDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -70,16 +71,6 @@ class WebScrapeRedirectHopDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if status_code (nullable) is None
-        # and model_fields_set contains the field
-        if self.status_code is None and "status_code" in self.model_fields_set:
-            _dict['statusCode'] = None
-
-        # set to None if location (nullable) is None
-        # and model_fields_set contains the field
-        if self.location is None and "location" in self.model_fields_set:
-            _dict['location'] = None
-
         return _dict
 
     @classmethod

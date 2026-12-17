@@ -5,6 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
+**scan_status** | **str** | complete: handshake and certificate analysed. partial: the server speaks TLS but some checks could not run (see scanNote). failed: TLS is not available (see reason/message) | 
+**scan_note** | **str** | Why the scan is partial; absent when complete | 
 **protocols** | [**TlsProtocolsDto**](TlsProtocolsDto.md) | Protocols supported | 
 **certificate** | [**TlsCertificateDto**](TlsCertificateDto.md) | Certificate details | 
 **vulnerabilities** | [**TlsVulnerabilitiesDto**](TlsVulnerabilitiesDto.md) | Category A vulnerability findings (definitive pass/fail) | 

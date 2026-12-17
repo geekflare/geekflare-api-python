@@ -21,24 +21,26 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SchemaAiPromptDto(BaseModel):
     """
     SchemaAiPromptDto
     """ # noqa: E501
-    type: StrictStr = Field(description="AI extraction mode")
-    var_schema: Dict[str, Any] = Field(description="JSON Schema-like object describing fields to extract", alias="schema")
+    type: StrictStr = Field(description="AI extraction mode", json_schema_extra={"examples": ["prompt"]})
+    var_schema: Dict[str, Any] = Field(description="JSON Schema-like object describing fields to extract", alias="schema", json_schema_extra={"examples": [{"type": "object", "properties": {"title": {"type": "string"}, "price": {"type": "number"}}}]})
     __properties: ClassVar[List[str]] = ["type", "schema"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['schema']):
-            raise ValueError("must be one of enum values ('schema')")
+        if value not in set(['prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords']):
+            raise ValueError("must be one of enum values ('prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords')")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +52,7 @@ class SchemaAiPromptDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -21,23 +21,25 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class PingDataDto(BaseModel):
     """
     PingDataDto
     """ # noqa: E501
-    requests: Union[StrictFloat, StrictInt] = Field(description="Number of ping requests sent")
-    loss: Union[StrictFloat, StrictInt] = Field(description="Packet loss percentage")
-    latency: Union[StrictFloat, StrictInt] = Field(description="Average latency in milliseconds")
-    min: Union[StrictFloat, StrictInt] = Field(description="Minimum round-trip time (RTT) in milliseconds")
-    max: Union[StrictFloat, StrictInt] = Field(description="Maximum round-trip time (RTT) in milliseconds")
-    avg: Union[StrictFloat, StrictInt] = Field(description="Average round-trip time (RTT) in milliseconds")
-    std_dev: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of RTT in milliseconds", alias="stdDev")
-    ip: StrictStr = Field(description="Resolved IP address of the tested domain")
+    requests: Union[StrictFloat, StrictInt] = Field(description="Number of ping requests sent", json_schema_extra={"examples": [4]})
+    loss: Union[StrictFloat, StrictInt] = Field(description="Packet loss percentage", json_schema_extra={"examples": [0]})
+    latency: Union[StrictFloat, StrictInt] = Field(description="Average latency in milliseconds", json_schema_extra={"examples": [32.5]})
+    min: Union[StrictFloat, StrictInt] = Field(description="Minimum round-trip time (RTT) in milliseconds", json_schema_extra={"examples": [30]})
+    max: Union[StrictFloat, StrictInt] = Field(description="Maximum round-trip time (RTT) in milliseconds", json_schema_extra={"examples": [35]})
+    avg: Union[StrictFloat, StrictInt] = Field(description="Average round-trip time (RTT) in milliseconds", json_schema_extra={"examples": [32.5]})
+    std_dev: Union[StrictFloat, StrictInt] = Field(description="Standard deviation of RTT in milliseconds", alias="stdDev", json_schema_extra={"examples": [1.5]})
+    ip: StrictStr = Field(description="Resolved IP address of the tested domain", json_schema_extra={"examples": ["142.250.183.206"]})
     __properties: ClassVar[List[str]] = ["requests", "loss", "latency", "min", "max", "avg", "stdDev", "ip"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -49,8 +51,7 @@ class PingDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

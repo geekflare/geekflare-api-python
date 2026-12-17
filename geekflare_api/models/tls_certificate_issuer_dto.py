@@ -21,18 +21,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TlsCertificateIssuerDto(BaseModel):
     """
     TlsCertificateIssuerDto
     """ # noqa: E501
-    country: StrictStr = Field(description="Issuer country")
-    organization: StrictStr = Field(description="Issuer organization")
-    common_name: StrictStr = Field(description="Issuer common name", alias="commonName")
+    country: StrictStr = Field(description="Issuer country", json_schema_extra={"examples": ["US"]})
+    organization: StrictStr = Field(description="Issuer organization", json_schema_extra={"examples": ["Cloudflare, Inc."]})
+    common_name: StrictStr = Field(description="Issuer common name", alias="commonName", json_schema_extra={"examples": ["Cloudflare Inc ECC CA-3"]})
     __properties: ClassVar[List[str]] = ["country", "organization", "commonName"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class TlsCertificateIssuerDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

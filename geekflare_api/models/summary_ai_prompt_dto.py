@@ -21,22 +21,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SummaryAiPromptDto(BaseModel):
     """
     SummaryAiPromptDto
     """ # noqa: E501
-    type: StrictStr = Field(description="AI extraction mode")
+    type: StrictStr = Field(description="AI extraction mode", json_schema_extra={"examples": ["prompt"]})
     style: Optional[StrictStr] = Field(default='paragraph', description="Summary style")
-    focus: Optional[StrictStr] = Field(default=None, description="Only summarize the parts of the content relevant to this focus area")
-    max_length: Optional[Union[StrictFloat, StrictInt]] = Field(default=5, description="Sentence count (paragraph/tldr) or bullet count (bullets)", alias="maxLength")
+    focus: Optional[StrictStr] = Field(default=None, description="Only summarize the parts of the content relevant to this focus area", json_schema_extra={"examples": ["pricing"]})
+    max_length: Optional[Union[StrictFloat, StrictInt]] = Field(default=5, description="Sentence count (paragraph/tldr) or bullet count (bullets)", alias="maxLength", json_schema_extra={"examples": [5]})
     __properties: ClassVar[List[str]] = ["type", "style", "focus", "maxLength"]
 
     @field_validator('type')
     def type_validate_enum(cls, value):
         """Validates the enum"""
-        if value not in set(['summary']):
-            raise ValueError("must be one of enum values ('summary')")
+        if value not in set(['prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords']):
+            raise ValueError("must be one of enum values ('prompt', 'schema', 'listing', 'summary', 'sentiment', 'keywords')")
         return value
 
     @field_validator('style')
@@ -50,7 +51,8 @@ class SummaryAiPromptDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,8 +64,7 @@ class SummaryAiPromptDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

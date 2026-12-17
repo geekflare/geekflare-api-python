@@ -21,20 +21,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ImageSearchResultItemDto(BaseModel):
     """
     ImageSearchResultItemDto
     """ # noqa: E501
-    title: StrictStr
-    image_url: StrictStr = Field(alias="imageUrl")
-    source_url: StrictStr = Field(alias="sourceUrl")
-    width: Union[StrictFloat, StrictInt]
-    height: Union[StrictFloat, StrictInt]
+    title: StrictStr = Field(json_schema_extra={"examples": ["Nike Alphafly 3"]})
+    image_url: StrictStr = Field(alias="imageUrl", json_schema_extra={"examples": ["https://example.com/img.jpg"]})
+    source_url: StrictStr = Field(alias="sourceUrl", json_schema_extra={"examples": ["https://example.com/page"]})
+    width: Union[StrictFloat, StrictInt] = Field(json_schema_extra={"examples": [1024]})
+    height: Union[StrictFloat, StrictInt] = Field(json_schema_extra={"examples": [768]})
     __properties: ClassVar[List[str]] = ["title", "imageUrl", "sourceUrl", "width", "height"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class ImageSearchResultItemDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

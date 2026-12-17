@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlSyncPageDto(BaseModel):
     """
@@ -29,13 +30,13 @@ class CrawlSyncPageDto(BaseModel):
     url: StrictStr
     status: StrictStr
     depth: Union[StrictFloat, StrictInt]
-    http_status_code: Optional[Any] = Field(default=None, alias="httpStatusCode")
-    content_url: Optional[Any] = Field(default=None, alias="contentUrl")
-    duration_ms: Optional[Any] = Field(default=None, alias="durationMs")
-    error: Optional[Any] = None
+    http_status_code: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The target site's HTTP status. A 404 here is still a successful scrape.", alias="httpStatusCode")
+    content_url: Optional[StrictStr] = Field(default=None, description="Temporary signed link to the page content. Call GET /crawl/{id} again for a fresh link. Null once the content has expired.", alias="contentUrl")
+    duration_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="durationMs")
+    error: Optional[StrictStr] = None
     proxy_used: Optional[StrictBool] = Field(default=None, description="Whether a proxy was needed to scrape this page", alias="proxyUsed")
     credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Credits charged for this page")
-    content: Optional[Any] = None
+    content: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["url", "status", "depth", "httpStatusCode", "contentUrl", "durationMs", "error", "proxyUsed", "credits", "content"]
 
     @field_validator('status')
@@ -46,7 +47,8 @@ class CrawlSyncPageDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class CrawlSyncPageDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -84,31 +85,6 @@ class CrawlSyncPageDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if http_status_code (nullable) is None
-        # and model_fields_set contains the field
-        if self.http_status_code is None and "http_status_code" in self.model_fields_set:
-            _dict['httpStatusCode'] = None
-
-        # set to None if content_url (nullable) is None
-        # and model_fields_set contains the field
-        if self.content_url is None and "content_url" in self.model_fields_set:
-            _dict['contentUrl'] = None
-
-        # set to None if duration_ms (nullable) is None
-        # and model_fields_set contains the field
-        if self.duration_ms is None and "duration_ms" in self.model_fields_set:
-            _dict['durationMs'] = None
-
-        # set to None if error (nullable) is None
-        # and model_fields_set contains the field
-        if self.error is None and "error" in self.model_fields_set:
-            _dict['error'] = None
-
-        # set to None if content (nullable) is None
-        # and model_fields_set contains the field
-        if self.content is None and "content" in self.model_fields_set:
-            _dict['content'] = None
-
         return _dict
 
     @classmethod

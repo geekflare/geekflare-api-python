@@ -22,17 +22,18 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DiscoveryRequestDto(BaseModel):
     """
     DiscoveryRequestDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL")
+    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
     max_depth: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=0)], Annotated[int, Field(le=10, strict=True, ge=0)]]] = Field(default=3, description="Max hops from the seed URL, up to 10. The start URL is depth 0.", alias="maxDepth")
     max_pages: Optional[Union[Annotated[float, Field(le=10000, strict=True, ge=1)], Annotated[int, Field(le=10000, strict=True, ge=1)]]] = Field(default=500, description="The most URLs to return, up to 10,000. Discovery stops once this many are found and the result is marked `partial`.", alias="maxPages")
     include_external: Optional[StrictBool] = Field(default=False, description="Follow links to other domains.", alias="includeExternal")
-    allow_patterns: Optional[List[StrictStr]] = Field(default=None, description="Only list URLs that match one of these patterns, for example `/blog/*`.", alias="allowPatterns")
-    deny_patterns: Optional[List[StrictStr]] = Field(default=None, description="Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.", alias="denyPatterns")
+    allow_patterns: Optional[List[StrictStr]] = Field(default=None, description="Only list URLs that match one of these patterns, for example `/blog/*`.", alias="allowPatterns", json_schema_extra={"examples": [["/blog/*"]]})
+    deny_patterns: Optional[List[StrictStr]] = Field(default=None, description="Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.", alias="denyPatterns", json_schema_extra={"examples": [["/tag/*", "/login"]]})
     timeout: Optional[Union[StrictFloat, StrictInt]] = Field(default=99, description="Seconds to keep looking before returning what has been found so far. The result is then marked `partial`.")
     webhook_url: Optional[StrictStr] = Field(default=None, description="HTTPS URL that receives job events. Only used by async jobs. See the [Webhooks guide](/guides/webhooks).", alias="webhookUrl")
     sitemap: Optional[StrictStr] = Field(default='include', description="How sitemaps are used. \"include\" reads the sitemap (from robots.txt, else /sitemap.xml) and follows links, merging both. \"skip\" only follows links. \"only\" uses the sitemap and does not follow links. Needs maxDepth of 1 or more.")
@@ -49,7 +50,8 @@ class DiscoveryRequestDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +63,7 @@ class DiscoveryRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

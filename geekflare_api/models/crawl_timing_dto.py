@@ -17,21 +17,23 @@ import pprint
 import re  # noqa: F401
 import json
 
+from datetime import datetime
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlTimingDto(BaseModel):
     """
     CrawlTimingDto
     """ # noqa: E501
-    started_at: Optional[Any] = Field(default=None, alias="startedAt")
+    started_at: Optional[datetime] = Field(default=None, alias="startedAt")
     elapsed_ms: Union[StrictFloat, StrictInt] = Field(alias="elapsedMs")
-    avg_ms_per_page: Optional[Any] = Field(default=None, alias="avgMsPerPage")
-    throughput_pages_per_sec: Optional[Any] = Field(default=None, alias="throughputPagesPerSec")
-    estimated_remaining_ms: Optional[Any] = Field(default=None, alias="estimatedRemainingMs")
-    estimated_completion_at: Optional[Any] = Field(default=None, alias="estimatedCompletionAt")
+    avg_ms_per_page: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Rolling average over the last 50 completed pages", alias="avgMsPerPage")
+    throughput_pages_per_sec: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Finished pages divided by the elapsed time of the job", alias="throughputPagesPerSec")
+    estimated_remaining_ms: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="estimatedRemainingMs")
+    estimated_completion_at: Optional[datetime] = Field(default=None, alias="estimatedCompletionAt")
     confidence: StrictStr
     __properties: ClassVar[List[str]] = ["startedAt", "elapsedMs", "avgMsPerPage", "throughputPagesPerSec", "estimatedRemainingMs", "estimatedCompletionAt", "confidence"]
 
@@ -43,7 +45,8 @@ class CrawlTimingDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +58,7 @@ class CrawlTimingDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,31 +83,6 @@ class CrawlTimingDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if started_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.started_at is None and "started_at" in self.model_fields_set:
-            _dict['startedAt'] = None
-
-        # set to None if avg_ms_per_page (nullable) is None
-        # and model_fields_set contains the field
-        if self.avg_ms_per_page is None and "avg_ms_per_page" in self.model_fields_set:
-            _dict['avgMsPerPage'] = None
-
-        # set to None if throughput_pages_per_sec (nullable) is None
-        # and model_fields_set contains the field
-        if self.throughput_pages_per_sec is None and "throughput_pages_per_sec" in self.model_fields_set:
-            _dict['throughputPagesPerSec'] = None
-
-        # set to None if estimated_remaining_ms (nullable) is None
-        # and model_fields_set contains the field
-        if self.estimated_remaining_ms is None and "estimated_remaining_ms" in self.model_fields_set:
-            _dict['estimatedRemainingMs'] = None
-
-        # set to None if estimated_completion_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.estimated_completion_at is None and "estimated_completion_at" in self.model_fields_set:
-            _dict['estimatedCompletionAt'] = None
-
         return _dict
 
     @classmethod

@@ -22,34 +22,35 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ScreenshotDto(BaseModel):
     """
     ScreenshotDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Target URL")
-    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry")
-    type: Optional[StrictStr] = Field(default='png', description="File type of screenshot. Defaults to png.")
-    full_page: Optional[StrictBool] = Field(default=False, description="Take full-page screenshot", alias="fullPage")
-    block_ads: Optional[StrictBool] = Field(default=True, description="Block ads on the page", alias="blockAds")
-    hide_cookie: Optional[StrictBool] = Field(default=True, description="Hide cookie popups", alias="hideCookie")
-    skip_captcha: Optional[StrictBool] = Field(default=True, description="Try to bypass captcha", alias="skipCaptcha")
-    add_timestamp: Optional[StrictBool] = Field(default=False, description="Add timestamp watermark", alias="addTimestamp")
-    page_height: Optional[Union[Annotated[float, Field(le=5000, strict=True, ge=100)], Annotated[int, Field(le=5000, strict=True, ge=100)]]] = Field(default=None, description="Height of the page (for partial screenshot)", alias="pageHeight")
-    viewport_width: Optional[Union[Annotated[float, Field(le=3840, strict=True, ge=320)], Annotated[int, Field(le=3840, strict=True, ge=320)]]] = Field(default=None, description="Width of the viewport", alias="viewportWidth")
-    viewport_height: Optional[Union[Annotated[float, Field(le=2160, strict=True, ge=240)], Annotated[int, Field(le=2160, strict=True, ge=240)]]] = Field(default=None, description="Height of the viewport", alias="viewportHeight")
-    theme: Optional[StrictStr] = Field(default='auto', description="Theme to use for rendering")
-    remove_background: Optional[StrictBool] = Field(default=None, description="Remove background from screenshot", alias="removeBackground")
-    highlight_links: Optional[StrictBool] = Field(default=None, description="Highlight links on the page", alias="highlightLinks")
-    delay: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=0)], Annotated[int, Field(le=10, strict=True, ge=0)]]] = Field(default=None, description="Delay before taking screenshot (in seconds)")
-    disable_animations: Optional[StrictBool] = Field(default=None, description="Disable animations on the page", alias="disableAnimations")
-    quality: Optional[Union[Annotated[float, Field(le=100, strict=True, ge=10)], Annotated[int, Field(le=100, strict=True, ge=10)]]] = Field(default=None, description="Image quality (for JPEG/WEBP)")
-    scale_factor: Optional[Union[Annotated[float, Field(le=5, strict=True, ge=0.1)], Annotated[int, Field(le=5, strict=True, ge=1)]]] = Field(default=None, description="Device scale factor", alias="scaleFactor")
-    capture_beyond_viewport: Optional[StrictBool] = Field(default=None, description="Capture beyond viewport if possible", alias="captureBeyondViewport")
-    selector: Optional[StrictStr] = Field(default=None, description="CSS selector to capture only a specific element on the page. Supports class (.), ID (#), and attribute selectors.")
-    fallback_to_full_page: Optional[StrictBool] = Field(default=False, description="If true and the selector is not found, falls back to a full-page screenshot instead of returning an error. Default: false.", alias="fallbackToFullPage")
-    inline: Optional[StrictBool] = Field(default=False, description="If true, includes a Base64-encoded image and data URI in the response. Useful for AI agents and LLMs that cannot fetch URLs. Default: false.")
+    url: StrictStr = Field(description="Target URL", json_schema_extra={"examples": ["https://example.com"]})
+    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.", json_schema_extra={"examples": ["desktop"]})
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Proxy country code to route the request", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
+    type: Optional[StrictStr] = Field(default='png', description="File type of screenshot. Defaults to png.", json_schema_extra={"examples": ["png"]})
+    full_page: Optional[StrictBool] = Field(default=False, description="Take full-page screenshot", alias="fullPage", json_schema_extra={"examples": [True]})
+    block_ads: Optional[StrictBool] = Field(default=True, description="Block ads on the page", alias="blockAds", json_schema_extra={"examples": [True]})
+    hide_cookie: Optional[StrictBool] = Field(default=True, description="Hide cookie popups", alias="hideCookie", json_schema_extra={"examples": [True]})
+    skip_captcha: Optional[StrictBool] = Field(default=True, description="Try to bypass captcha", alias="skipCaptcha", json_schema_extra={"examples": [True]})
+    add_timestamp: Optional[StrictBool] = Field(default=False, description="Add timestamp watermark", alias="addTimestamp", json_schema_extra={"examples": [True]})
+    page_height: Optional[Union[Annotated[float, Field(le=5000, strict=True, ge=100)], Annotated[int, Field(le=5000, strict=True, ge=100)]]] = Field(default=None, description="Height of the page (for partial screenshot)", alias="pageHeight", json_schema_extra={"examples": [2000]})
+    viewport_width: Optional[Union[Annotated[float, Field(le=3840, strict=True, ge=320)], Annotated[int, Field(le=3840, strict=True, ge=320)]]] = Field(default=None, description="Width of the viewport", alias="viewportWidth", json_schema_extra={"examples": [1280]})
+    viewport_height: Optional[Union[Annotated[float, Field(le=2160, strict=True, ge=240)], Annotated[int, Field(le=2160, strict=True, ge=240)]]] = Field(default=None, description="Height of the viewport", alias="viewportHeight", json_schema_extra={"examples": [800]})
+    theme: Optional[StrictStr] = Field(default='auto', description="Theme to use for rendering", json_schema_extra={"examples": ["auto"]})
+    remove_background: Optional[StrictBool] = Field(default=None, description="Remove background from screenshot", alias="removeBackground", json_schema_extra={"examples": [False]})
+    highlight_links: Optional[StrictBool] = Field(default=None, description="Highlight links on the page", alias="highlightLinks", json_schema_extra={"examples": [False]})
+    delay: Optional[Union[Annotated[float, Field(le=10, strict=True, ge=0)], Annotated[int, Field(le=10, strict=True, ge=0)]]] = Field(default=None, description="Delay before taking screenshot (in seconds)", json_schema_extra={"examples": [2]})
+    disable_animations: Optional[StrictBool] = Field(default=None, description="Disable animations on the page", alias="disableAnimations", json_schema_extra={"examples": [False]})
+    quality: Optional[Union[Annotated[float, Field(le=100, strict=True, ge=10)], Annotated[int, Field(le=100, strict=True, ge=10)]]] = Field(default=None, description="Image quality (for JPEG/WEBP)", json_schema_extra={"examples": [90]})
+    scale_factor: Optional[Union[Annotated[float, Field(le=5, strict=True, ge=0.1)], Annotated[int, Field(le=5, strict=True, ge=1)]]] = Field(default=None, description="Device scale factor", alias="scaleFactor", json_schema_extra={"examples": [1]})
+    capture_beyond_viewport: Optional[StrictBool] = Field(default=None, description="Capture beyond viewport if possible", alias="captureBeyondViewport", json_schema_extra={"examples": [True]})
+    selector: Optional[StrictStr] = Field(default=None, description="CSS selector to capture only a specific element on the page. Supports class (.), ID (#), and attribute selectors.", json_schema_extra={"examples": [".hero-section"]})
+    fallback_to_full_page: Optional[StrictBool] = Field(default=False, description="If true and the selector is not found, falls back to a full-page screenshot instead of returning an error. Default: false.", alias="fallbackToFullPage", json_schema_extra={"examples": [False]})
+    inline: Optional[StrictBool] = Field(default=False, description="If true, includes a Base64-encoded image and data URI in the response. Useful for AI agents and LLMs that cannot fetch URLs. Default: false.", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["url", "device", "proxyCountry", "type", "fullPage", "blockAds", "hideCookie", "skipCaptcha", "addTimestamp", "pageHeight", "viewportWidth", "viewportHeight", "theme", "removeBackground", "highlightLinks", "delay", "disableAnimations", "quality", "scaleFactor", "captureBeyondViewport", "selector", "fallbackToFullPage", "inline"]
 
     @field_validator('device')
@@ -83,7 +84,8 @@ class ScreenshotDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -95,8 +97,7 @@ class ScreenshotDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

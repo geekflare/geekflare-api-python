@@ -22,16 +22,17 @@ from typing import Any, ClassVar, Dict, List, Union
 from geekflare_api.models.lighthouse_meta_dto import LighthouseMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LighthouseResponseDto(BaseModel):
     """
     LighthouseResponseDto
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1797508318499]})
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
     meta: LighthouseMetaDto = Field(description="Metadata about the request")
-    data: StrictStr = Field(description="URL to the Lighthouse report")
+    data: StrictStr = Field(description="URL to the Lighthouse report", json_schema_extra={"examples": ["https://example.com/report.html"]})
     __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "meta", "data"]
 
     @field_validator('api_status')
@@ -42,7 +43,8 @@ class LighthouseResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -54,8 +56,7 @@ class LighthouseResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -21,18 +21,20 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class NetworkDto(BaseModel):
     """
     NetworkDto
     """ # noqa: E501
-    protocol: StrictStr = Field(description="The actual HTTP protocol used (e.g. h2, h3, http/1.1, http/1.0)")
-    remote_ip: Optional[StrictStr] = Field(default=None, description="Remote IP address of the server", alias="remoteIp")
-    bytes_read: Union[StrictFloat, StrictInt] = Field(description="Total bytes read from the response", alias="bytesRead")
+    protocol: StrictStr = Field(description="The actual HTTP protocol used (e.g. h2, h3, http/1.1, http/1.0)", json_schema_extra={"examples": ["h2"]})
+    remote_ip: Optional[StrictStr] = Field(default=None, description="Remote IP address of the server", alias="remoteIp", json_schema_extra={"examples": ["1.1.1.1"]})
+    bytes_read: Union[StrictFloat, StrictInt] = Field(description="Total bytes read from the response", alias="bytesRead", json_schema_extra={"examples": [15400]})
     __properties: ClassVar[List[str]] = ["protocol", "remoteIp", "bytesRead"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -44,8 +46,7 @@ class NetworkDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

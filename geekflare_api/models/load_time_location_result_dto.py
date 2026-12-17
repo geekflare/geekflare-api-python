@@ -21,14 +21,15 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class LoadTimeLocationResultDto(BaseModel):
     """
     LoadTimeLocationResultDto
     """ # noqa: E501
-    location: StrictStr = Field(description="ISO alpha-2 country code for this test location")
-    country_name: StrictStr = Field(description="Full country name for this test location", alias="countryName")
-    status: StrictStr = Field(description="Whether the site was reachable from this location")
+    location: StrictStr = Field(description="ISO alpha-2 country code for this test location", json_schema_extra={"examples": ["gb"]})
+    country_name: StrictStr = Field(description="Full country name for this test location", alias="countryName", json_schema_extra={"examples": ["Great Britain"]})
+    status: StrictStr = Field(description="Whether the site was reachable from this location", json_schema_extra={"examples": ["reachable"]})
     data: Dict[str, Any] = Field(description="Load time metrics for this location, same structure as the single-location `data` object")
     __properties: ClassVar[List[str]] = ["location", "countryName", "status", "data"]
 
@@ -40,7 +41,8 @@ class LoadTimeLocationResultDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class LoadTimeLocationResultDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

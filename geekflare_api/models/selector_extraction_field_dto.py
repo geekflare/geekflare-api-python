@@ -21,20 +21,22 @@ from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SelectorExtractionFieldDto(BaseModel):
     """
     SelectorExtractionFieldDto
     """ # noqa: E501
-    name: StrictStr = Field(description="Field name in the extracted JSON")
-    selector: StrictStr = Field(description="Selector or XPath to extract value")
-    type: StrictStr = Field(description="Type of data to extract")
-    attribute: Optional[StrictStr] = Field(default=None, description="If type=attr, specify attribute name")
+    name: StrictStr = Field(description="Field name in the extracted JSON", json_schema_extra={"examples": ["title"]})
+    selector: StrictStr = Field(description="Selector or XPath to extract value", json_schema_extra={"examples": ["h1.product-title"]})
+    type: StrictStr = Field(description="Type of data to extract", json_schema_extra={"examples": ["text"]})
+    attribute: Optional[StrictStr] = Field(default=None, description="If type=attr, specify attribute name", json_schema_extra={"examples": ["href"]})
     fields: Optional[List[SelectorExtractionFieldDto]] = Field(default=None, description="Nested fields")
     __properties: ClassVar[List[str]] = ["name", "selector", "type", "attribute", "fields"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class SelectorExtractionFieldDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -76,8 +77,7 @@ class SelectorExtractionFieldDto(BaseModel):
         _items = []
         if self.fields:
             for _item_fields in self.fields:
-                if _item_fields:
-                    _items.append(_item_fields.to_dict())
+                _items.append(_item_fields.to_dict() if _item_fields is not None else None)
             _dict['fields'] = _items
         return _dict
 

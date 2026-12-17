@@ -10,10 +10,11 @@ Name | Type | Description | Notes
 **failed_count** | **float** | URLs that could not be reached or returned a server error (&#x60;5xx&#x60;). A &#x60;4xx&#x60; such as &#x60;404&#x60; is not counted, so check each URL&#39;s &#x60;status&#x60; to find broken pages. | 
 **elapsed_seconds** | **float** |  | 
 **partial** | **bool** |  | [default to False]
+**partial_reasons** | **List[str]** | Why partial is true. max_pages: more pages were found than maxPages allows. timeout: the time budget ran out. sitemap_incomplete: the sitemap was only partly read (time, file count, URL count or nesting limit). error: the crawl failed part-way. Empty when partial is false. | [optional] 
 **discovery_complete** | **bool** | Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count | [optional] [default to True]
 **confidence** | **str** | \&quot;high\&quot; once discoveryComplete is true; \&quot;low\&quot; while the count may still be a moving target | [optional] [default to 'high']
 **estimated_credits** | **float** | Estimated minimum credits a crawl of these URLs would cost. Counts only pages a crawl would scrape (status below 400) at the base per-page rate. Proxy surcharges are added at scrape time and are not included. | [optional] 
-**error** | **object** |  | [optional] 
+**error** | **str** |  | [optional] 
 
 ## Example
 

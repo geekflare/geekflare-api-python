@@ -5,10 +5,10 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**city** | **object** |  | [optional] 
-**state** | **object** |  | [optional] 
-**country** | **object** |  | [optional] 
-**country_code** | **object** |  | [optional] 
+**city** | **str** |  | [optional] 
+**state** | **str** |  | [optional] 
+**country** | **str** |  | [optional] 
+**country_code** | **str** |  | [optional] 
 
 ## Example
 

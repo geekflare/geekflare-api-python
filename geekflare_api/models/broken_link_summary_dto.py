@@ -21,22 +21,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BrokenLinkSummaryDto(BaseModel):
     """
     BrokenLinkSummaryDto
     """ # noqa: E501
-    total: Union[StrictFloat, StrictInt] = Field(description="Total number of links checked")
-    successful: Union[StrictFloat, StrictInt] = Field(description="Number of successful links (2xx status codes)")
-    redirects: Union[StrictFloat, StrictInt] = Field(description="Number of redirect links (3xx status codes)")
-    broken: Union[StrictFloat, StrictInt] = Field(description="Number of broken links (4xx status codes and DNS/network failures)")
-    server_error: Union[StrictFloat, StrictInt] = Field(description="Number of server errors (5xx status codes)", alias="serverError")
-    forbidden: Union[StrictFloat, StrictInt] = Field(description="Number of forbidden links (403 status codes)")
-    timed_out: Union[StrictFloat, StrictInt] = Field(description="Number of timed-out links", alias="timedOut")
+    total: Union[StrictFloat, StrictInt] = Field(description="Total number of links checked", json_schema_extra={"examples": [5]})
+    successful: Union[StrictFloat, StrictInt] = Field(description="Number of successful links (2xx status codes)", json_schema_extra={"examples": [2]})
+    redirects: Union[StrictFloat, StrictInt] = Field(description="Number of redirect links (3xx status codes)", json_schema_extra={"examples": [2]})
+    broken: Union[StrictFloat, StrictInt] = Field(description="Number of broken links (4xx status codes and DNS/network failures)", json_schema_extra={"examples": [1]})
+    server_error: Union[StrictFloat, StrictInt] = Field(description="Number of server errors (5xx status codes)", alias="serverError", json_schema_extra={"examples": [0]})
+    forbidden: Union[StrictFloat, StrictInt] = Field(description="Number of forbidden links (403 status codes)", json_schema_extra={"examples": [0]})
+    timed_out: Union[StrictFloat, StrictInt] = Field(description="Number of timed-out links", alias="timedOut", json_schema_extra={"examples": [0]})
     __properties: ClassVar[List[str]] = ["total", "successful", "redirects", "broken", "serverError", "forbidden", "timedOut"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class BrokenLinkSummaryDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

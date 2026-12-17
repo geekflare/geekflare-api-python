@@ -9,8 +9,8 @@ Name | Type | Description | Notes
 **max_depth** | **float** |  | 
 **max_pages** | **float** |  | 
 **include_external** | **bool** |  | 
+**sitemap** | **str** |  | 
 **test** | [**TestMetaDto**](TestMetaDto.md) | Test details object | 
-**sitemap** | **str** |  | [optional] 
 
 ## Example
 

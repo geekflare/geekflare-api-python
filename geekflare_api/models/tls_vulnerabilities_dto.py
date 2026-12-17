@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TlsVulnerabilitiesDto(BaseModel):
     """
@@ -30,15 +31,17 @@ class TlsVulnerabilitiesDto(BaseModel):
     drown: Dict[str, Any] = Field(description="DROWN exposure, simplified to SSLv2 support (full check requires cross-server key reuse analysis)")
     freak: Dict[str, Any] = Field(description="FREAK — whether the server accepts EXPORT-grade RSA cipher suites")
     logjam: Dict[str, Any] = Field(description="LOGJAM — whether the server negotiates a DHE group under 1024 bits")
+    weak_dh: Dict[str, Any] = Field(description="Weak finite-field Diffie-Hellman: the server negotiates a DHE group of 1024 bits or less. Not an export downgrade; see logjam", alias="weakDh")
     sweet32: Dict[str, Any] = Field(description="SWEET32 — whether the server negotiates 3DES/64-bit block ciphers")
     rc4: Dict[str, Any] = Field(description="Whether the server accepts RC4 cipher suites")
     null_cipher: Dict[str, Any] = Field(description="Whether the server accepts NULL-encryption cipher suites", alias="nullCipher")
     anonymous_cipher: Dict[str, Any] = Field(description="Whether the server accepts anonymous (unauthenticated) cipher suites", alias="anonymousCipher")
     crime: Dict[str, Any] = Field(description="CRIME — whether the server accepts TLS-level (DEFLATE) compression")
-    __properties: ClassVar[List[str]] = ["poodle", "drown", "freak", "logjam", "sweet32", "rc4", "nullCipher", "anonymousCipher", "crime"]
+    __properties: ClassVar[List[str]] = ["poodle", "drown", "freak", "logjam", "weakDh", "sweet32", "rc4", "nullCipher", "anonymousCipher", "crime"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -50,8 +53,7 @@ class TlsVulnerabilitiesDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -92,6 +94,7 @@ class TlsVulnerabilitiesDto(BaseModel):
             "drown": obj.get("drown"),
             "freak": obj.get("freak"),
             "logjam": obj.get("logjam"),
+            "weakDh": obj.get("weakDh"),
             "sweet32": obj.get("sweet32"),
             "rc4": obj.get("rc4"),
             "nullCipher": obj.get("nullCipher"),

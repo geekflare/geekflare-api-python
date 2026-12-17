@@ -21,21 +21,23 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TlsProtocolsDto(BaseModel):
     """
     TlsProtocolsDto
     """ # noqa: E501
-    ssl2: StrictBool = Field(description="Whether the deprecated and insecure SSL 2.0 is supported")
-    ssl3: StrictBool = Field(description="Whether the deprecated and insecure SSL 3.0 is supported")
-    tls10: StrictBool = Field(description="Whether TLS 1.0 is supported")
-    tls11: StrictBool = Field(description="Whether TLS 1.1 is supported")
-    tls12: StrictBool = Field(description="Whether TLS 1.2 is supported")
-    tls13: StrictBool = Field(description="Whether TLS 1.3 is supported")
+    ssl2: StrictBool = Field(description="Whether the deprecated and insecure SSL 2.0 is supported", json_schema_extra={"examples": [False]})
+    ssl3: StrictBool = Field(description="Whether the deprecated and insecure SSL 3.0 is supported", json_schema_extra={"examples": [False]})
+    tls10: StrictBool = Field(description="Whether TLS 1.0 is supported", json_schema_extra={"examples": [False]})
+    tls11: StrictBool = Field(description="Whether TLS 1.1 is supported", json_schema_extra={"examples": [False]})
+    tls12: StrictBool = Field(description="Whether TLS 1.2 is supported", json_schema_extra={"examples": [True]})
+    tls13: StrictBool = Field(description="Whether TLS 1.3 is supported", json_schema_extra={"examples": [True]})
     __properties: ClassVar[List[str]] = ["ssl2", "ssl3", "tls10", "tls11", "tls12", "tls13"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class TlsProtocolsDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -12,7 +12,7 @@ Name | Type | Description | Notes
 **partial** | **bool** |  | [optional] 
 **urls** | [**List[DiscoveredUrlDto]**](DiscoveredUrlDto.md) |  | [optional] 
 **estimated_credits** | **float** | Estimated minimum credits a crawl of the discovered URLs would cost. Present once the job is completed. Proxy surcharges are not included. | [optional] 
-**error** | **object** |  | [optional] 
+**error** | **str** |  | [optional] 
 **credits** | **float** | Credits charged for this discovery job | [optional] 
 **started_at** | **datetime** |  | [optional] 
 **completed_at** | **datetime** |  | [optional] 

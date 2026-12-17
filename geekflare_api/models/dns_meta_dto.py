@@ -22,13 +22,14 @@ from typing import Any, ClassVar, Dict, List
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DnsMetaDto(BaseModel):
     """
     DnsMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The target URL that was scraped")
-    types: StrictStr = Field(description="List of DNS record types to query. If omitted, all supported types will be returned.")
+    url: StrictStr = Field(description="The target URL that was scraped", json_schema_extra={"examples": ["https://example.com"]})
+    types: StrictStr = Field(description="List of DNS record types to query. If omitted, all supported types will be returned.", json_schema_extra={"examples": [["A", "MX"]]})
     test: TestMetaDto = Field(description="Test details object")
     __properties: ClassVar[List[str]] = ["url", "types", "test"]
 
@@ -40,7 +41,8 @@ class DnsMetaDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -52,8 +54,7 @@ class DnsMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

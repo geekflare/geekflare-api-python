@@ -28,6 +28,13 @@ __all__ = [
     "ApiKeyError",
     "ApiAttributeError",
     "ApiException",
+    "BadRequestException",
+    "NotFoundException",
+    "UnauthorizedException",
+    "ForbiddenException",
+    "ServiceException",
+    "ConflictException",
+    "UnprocessableEntityException",
     "BaseErrorResponseDto",
     "BrandButtonStyleDto",
     "BrandColorEntryDto",
@@ -69,6 +76,7 @@ __all__ = [
     "CrawlTraceStepDto",
     "CrawlWebhookInfoDto",
     "DefaultExtractionFieldDto",
+    "DefaultExtractionFieldDtoValue",
     "DetectedServiceDto",
     "DiscoveredUrlDto",
     "DiscoveryDataDto",
@@ -216,6 +224,13 @@ from geekflare_api.exceptions import ApiValueError as ApiValueError
 from geekflare_api.exceptions import ApiKeyError as ApiKeyError
 from geekflare_api.exceptions import ApiAttributeError as ApiAttributeError
 from geekflare_api.exceptions import ApiException as ApiException
+from geekflare_api.exceptions import BadRequestException as BadRequestException
+from geekflare_api.exceptions import NotFoundException as NotFoundException
+from geekflare_api.exceptions import UnauthorizedException as UnauthorizedException
+from geekflare_api.exceptions import ForbiddenException as ForbiddenException
+from geekflare_api.exceptions import ServiceException as ServiceException
+from geekflare_api.exceptions import ConflictException as ConflictException
+from geekflare_api.exceptions import UnprocessableEntityException as UnprocessableEntityException
 
 # import models into sdk package
 from geekflare_api.models.base_error_response_dto import BaseErrorResponseDto as BaseErrorResponseDto
@@ -259,6 +274,7 @@ from geekflare_api.models.crawl_trace_response_dto import CrawlTraceResponseDto 
 from geekflare_api.models.crawl_trace_step_dto import CrawlTraceStepDto as CrawlTraceStepDto
 from geekflare_api.models.crawl_webhook_info_dto import CrawlWebhookInfoDto as CrawlWebhookInfoDto
 from geekflare_api.models.default_extraction_field_dto import DefaultExtractionFieldDto as DefaultExtractionFieldDto
+from geekflare_api.models.default_extraction_field_dto_value import DefaultExtractionFieldDtoValue as DefaultExtractionFieldDtoValue
 from geekflare_api.models.detected_service_dto import DetectedServiceDto as DetectedServiceDto
 from geekflare_api.models.discovered_url_dto import DiscoveredUrlDto as DiscoveredUrlDto
 from geekflare_api.models.discovery_data_dto import DiscoveryDataDto as DiscoveryDataDto

@@ -17,25 +17,27 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, StrictFloat, StrictInt, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.search_serp_data_dto_pagination_pages_inner import SearchSerpDataDtoPaginationPagesInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SearchSerpDataDtoPagination(BaseModel):
     """
     SearchSerpDataDtoPagination
     """ # noqa: E501
     pages: Optional[List[SearchSerpDataDtoPaginationPagesInner]] = None
-    current_page: Optional[Union[StrictFloat, StrictInt]] = None
-    next_page: Optional[Union[StrictFloat, StrictInt]] = None
-    next_page_start: Optional[Union[StrictFloat, StrictInt]] = None
+    current_page: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, json_schema_extra={"examples": [1]})
+    next_page: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, json_schema_extra={"examples": [2]})
+    next_page_start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, json_schema_extra={"examples": [10]})
     next_page_link: Optional[StrictStr] = None
     __properties: ClassVar[List[str]] = ["pages", "current_page", "next_page", "next_page_start", "next_page_link"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class SearchSerpDataDtoPagination(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -77,8 +78,7 @@ class SearchSerpDataDtoPagination(BaseModel):
         _items = []
         if self.pages:
             for _item_pages in self.pages:
-                if _item_pages:
-                    _items.append(_item_pages.to_dict())
+                _items.append(_item_pages.to_dict() if _item_pages is not None else None)
             _dict['pages'] = _items
         return _dict
 

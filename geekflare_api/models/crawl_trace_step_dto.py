@@ -21,6 +21,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlTraceStepDto(BaseModel):
     """
@@ -30,7 +31,7 @@ class CrawlTraceStepDto(BaseModel):
     depth: Union[StrictFloat, StrictInt]
     discovered_via: Optional[StrictStr] = Field(default=None, description="How this URL was first found: the seed, an HTML link, a sitemap entry or a link in a text/markdown file", alias="discoveredVia")
     status: StrictStr
-    http_status_code: Optional[Any] = Field(default=None, alias="httpStatusCode")
+    http_status_code: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="httpStatusCode")
     __properties: ClassVar[List[str]] = ["url", "depth", "discoveredVia", "status", "httpStatusCode"]
 
     @field_validator('discovered_via')
@@ -51,7 +52,8 @@ class CrawlTraceStepDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -63,8 +65,7 @@ class CrawlTraceStepDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -89,11 +90,6 @@ class CrawlTraceStepDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if http_status_code (nullable) is None
-        # and model_fields_set contains the field
-        if self.http_status_code is None and "http_status_code" in self.model_fields_set:
-            _dict['httpStatusCode'] = None
-
         return _dict
 
     @classmethod

@@ -22,31 +22,33 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SearchMetaDto(BaseModel):
     """
     SearchMetaDto
     """ # noqa: E501
-    query: StrictStr = Field(description="Original query")
-    limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of results requested")
-    count: Union[StrictFloat, StrictInt] = Field(description="Number of results returned")
-    source: List[StrictStr] = Field(description="Search source used")
-    location: StrictStr = Field(description="Country used for ranking")
-    city: Optional[StrictStr] = Field(default=None, description="City used for localized results, if one was requested")
-    time: StrictStr = Field(description="Time filter applied")
-    category: Optional[StrictStr] = Field(default=None, description="Category filter applied")
-    include_domains: Optional[List[StrictStr]] = Field(default=None, description="Domains results were restricted to, if any", alias="includeDomains")
-    exclude_domains: Optional[List[StrictStr]] = Field(default=None, description="Domains excluded from results, if any", alias="excludeDomains")
-    format: Optional[StrictStr] = Field(default=None, description="Output format requested")
-    scrape: StrictBool = Field(description="Whether URL scraping was enabled")
-    scrape_limit: Union[StrictFloat, StrictInt] = Field(description="Number of URLs scraped", alias="scrapeLimit")
-    scraped_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of result pages whose content was successfully scraped and billed", alias="scrapedCount")
-    device: StrictStr = Field(description="Device the search was run as")
+    query: StrictStr = Field(description="Original query", json_schema_extra={"examples": ["best running shoes"]})
+    limit: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of results requested", json_schema_extra={"examples": [10]})
+    count: Union[StrictFloat, StrictInt] = Field(description="Number of results returned", json_schema_extra={"examples": [10]})
+    source: List[StrictStr] = Field(description="Search source used", json_schema_extra={"examples": ["web"]})
+    location: StrictStr = Field(description="Country used for ranking", json_schema_extra={"examples": ["us"]})
+    city: Optional[StrictStr] = Field(default=None, description="City used for localized results, if one was requested", json_schema_extra={"examples": ["London,England,United Kingdom"]})
+    time: StrictStr = Field(description="Time filter applied", json_schema_extra={"examples": ["d"]})
+    category: Optional[StrictStr] = Field(default=None, description="Category filter applied", json_schema_extra={"examples": ["general"]})
+    include_domains: Optional[List[StrictStr]] = Field(default=None, description="Domains results were restricted to, if any", alias="includeDomains", json_schema_extra={"examples": [["reddit.com"]]})
+    exclude_domains: Optional[List[StrictStr]] = Field(default=None, description="Domains excluded from results, if any", alias="excludeDomains", json_schema_extra={"examples": [["pinterest.com"]]})
+    format: Optional[StrictStr] = Field(default=None, description="Output format requested", json_schema_extra={"examples": ["json"]})
+    scrape: StrictBool = Field(description="Whether URL scraping was enabled", json_schema_extra={"examples": [False]})
+    scrape_limit: Union[StrictFloat, StrictInt] = Field(description="Number of URLs scraped", alias="scrapeLimit", json_schema_extra={"examples": [3]})
+    scraped_count: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Number of result pages whose content was successfully scraped and billed", alias="scrapedCount", json_schema_extra={"examples": [3]})
+    device: StrictStr = Field(description="Device the search was run as", json_schema_extra={"examples": ["desktop"]})
     test: TestMetaDto = Field(description="Test metadata")
     __properties: ClassVar[List[str]] = ["query", "limit", "count", "source", "location", "city", "time", "category", "includeDomains", "excludeDomains", "format", "scrape", "scrapeLimit", "scrapedCount", "device", "test"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class SearchMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

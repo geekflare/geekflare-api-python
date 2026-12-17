@@ -22,6 +22,7 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WebhookDeliveryDto(BaseModel):
     """
@@ -31,10 +32,10 @@ class WebhookDeliveryDto(BaseModel):
     event: StrictStr
     status: StrictStr
     attempts: Union[StrictFloat, StrictInt]
-    last_http_status: Optional[Any] = Field(default=None, alias="lastHttpStatus")
-    last_error: Optional[Any] = Field(default=None, alias="lastError")
-    next_attempt_at: Optional[Any] = Field(default=None, alias="nextAttemptAt")
-    delivered_at: Optional[Any] = Field(default=None, alias="deliveredAt")
+    last_http_status: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, alias="lastHttpStatus")
+    last_error: Optional[StrictStr] = Field(default=None, alias="lastError")
+    next_attempt_at: Optional[datetime] = Field(default=None, alias="nextAttemptAt")
+    delivered_at: Optional[datetime] = Field(default=None, alias="deliveredAt")
     created_at: datetime = Field(alias="createdAt")
     __properties: ClassVar[List[str]] = ["id", "event", "status", "attempts", "lastHttpStatus", "lastError", "nextAttemptAt", "deliveredAt", "createdAt"]
 
@@ -53,7 +54,8 @@ class WebhookDeliveryDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -65,8 +67,7 @@ class WebhookDeliveryDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -91,26 +92,6 @@ class WebhookDeliveryDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if last_http_status (nullable) is None
-        # and model_fields_set contains the field
-        if self.last_http_status is None and "last_http_status" in self.model_fields_set:
-            _dict['lastHttpStatus'] = None
-
-        # set to None if last_error (nullable) is None
-        # and model_fields_set contains the field
-        if self.last_error is None and "last_error" in self.model_fields_set:
-            _dict['lastError'] = None
-
-        # set to None if next_attempt_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.next_attempt_at is None and "next_attempt_at" in self.model_fields_set:
-            _dict['nextAttemptAt'] = None
-
-        # set to None if delivered_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.delivered_at is None and "delivered_at" in self.model_fields_set:
-            _dict['deliveredAt'] = None
-
         return _dict
 
     @classmethod

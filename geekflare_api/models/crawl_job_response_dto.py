@@ -27,6 +27,7 @@ from geekflare_api.models.crawl_timing_dto import CrawlTimingDto
 from geekflare_api.models.crawl_webhook_info_dto import CrawlWebhookInfoDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlJobResponseDto(BaseModel):
     """
@@ -45,12 +46,12 @@ class CrawlJobResponseDto(BaseModel):
     pages: Optional[List[CrawlPageDto]] = None
     pagination: Optional[CrawlPaginationDto] = None
     hold_reason: Optional[StrictStr] = Field(default=None, description="Why the crawl is on hold. Null otherwise.", alias="holdReason")
-    hold_expires_at: Optional[Any] = Field(default=None, alias="holdExpiresAt")
-    expires_at: Optional[Any] = Field(default=None, alias="expiresAt")
+    hold_expires_at: Optional[datetime] = Field(default=None, description="While on hold: when the crawl fails if credits have not been added. Null otherwise.", alias="holdExpiresAt")
+    expires_at: Optional[datetime] = Field(default=None, description="When the pages and the ZIP of the crawl are deleted. Set once the crawl has finished. The job record is kept.", alias="expiresAt")
     content_status: StrictStr = Field(description="expired once the pages and the ZIP have been deleted: contentUrl is then null and the ZIP can no longer be built.", alias="contentStatus")
-    link_expires_at: Optional[Any] = Field(default=None, alias="linkExpiresAt")
+    link_expires_at: Optional[datetime] = Field(default=None, description="When the contentUrl links in this response stop working. Never later than expiresAt.", alias="linkExpiresAt")
     webhook: Optional[CrawlWebhookInfoDto] = Field(default=None, description="Present when the crawl has a webhookUrl.")
-    error: Optional[Any] = None
+    error: Optional[StrictStr] = None
     created_at: Optional[datetime] = Field(default=None, alias="createdAt")
     completed_at: Optional[datetime] = Field(default=None, alias="completedAt")
     webhook_secret: Optional[StrictStr] = Field(default=None, description="Signing secret. Returned once, when the job is created.", alias="webhookSecret")
@@ -81,7 +82,8 @@ class CrawlJobResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -93,8 +95,7 @@ class CrawlJobResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -129,8 +130,7 @@ class CrawlJobResponseDto(BaseModel):
         _items = []
         if self.pages:
             for _item_pages in self.pages:
-                if _item_pages:
-                    _items.append(_item_pages.to_dict())
+                _items.append(_item_pages.to_dict() if _item_pages is not None else None)
             _dict['pages'] = _items
         # override the default output from pydantic by calling `to_dict()` of pagination
         if self.pagination:
@@ -138,26 +138,6 @@ class CrawlJobResponseDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of webhook
         if self.webhook:
             _dict['webhook'] = self.webhook.to_dict()
-        # set to None if hold_expires_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.hold_expires_at is None and "hold_expires_at" in self.model_fields_set:
-            _dict['holdExpiresAt'] = None
-
-        # set to None if expires_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.expires_at is None and "expires_at" in self.model_fields_set:
-            _dict['expiresAt'] = None
-
-        # set to None if link_expires_at (nullable) is None
-        # and model_fields_set contains the field
-        if self.link_expires_at is None and "link_expires_at" in self.model_fields_set:
-            _dict['linkExpiresAt'] = None
-
-        # set to None if error (nullable) is None
-        # and model_fields_set contains the field
-        if self.error is None and "error" in self.model_fields_set:
-            _dict['error'] = None
-
         return _dict
 
     @classmethod

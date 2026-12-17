@@ -27,6 +27,7 @@ from geekflare_api.models.web_scrape_async_invalid_url_dto import WebScrapeAsync
 from geekflare_api.models.web_scrape_async_result_dto import WebScrapeAsyncResultDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class WebScrapeAsyncJobResponseDto(BaseModel):
     """
@@ -48,7 +49,7 @@ class WebScrapeAsyncJobResponseDto(BaseModel):
     content_status: StrictStr = Field(alias="contentStatus")
     link_expires_at: Optional[datetime] = Field(default=None, description="When the contentUrl links in this response stop working. Never later than expiresAt.", alias="linkExpiresAt")
     webhook: Optional[CrawlWebhookInfoDto] = Field(default=None, description="Present when the job has a webhookUrl.")
-    error: Optional[Any] = None
+    error: Optional[StrictStr] = None
     created_at: Optional[datetime] = Field(default=None, alias="createdAt")
     started_at: Optional[datetime] = Field(default=None, alias="startedAt")
     completed_at: Optional[datetime] = Field(default=None, alias="completedAt")
@@ -80,7 +81,8 @@ class WebScrapeAsyncJobResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -92,8 +94,7 @@ class WebScrapeAsyncJobResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -122,8 +123,7 @@ class WebScrapeAsyncJobResponseDto(BaseModel):
         _items = []
         if self.invalid_urls:
             for _item_invalid_urls in self.invalid_urls:
-                if _item_invalid_urls:
-                    _items.append(_item_invalid_urls.to_dict())
+                _items.append(_item_invalid_urls.to_dict() if _item_invalid_urls is not None else None)
             _dict['invalidUrls'] = _items
         # override the default output from pydantic by calling `to_dict()` of credits
         if self.credits:
@@ -132,8 +132,7 @@ class WebScrapeAsyncJobResponseDto(BaseModel):
         _items = []
         if self.results:
             for _item_results in self.results:
-                if _item_results:
-                    _items.append(_item_results.to_dict())
+                _items.append(_item_results.to_dict() if _item_results is not None else None)
             _dict['results'] = _items
         # override the default output from pydantic by calling `to_dict()` of pagination
         if self.pagination:
@@ -141,11 +140,6 @@ class WebScrapeAsyncJobResponseDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of webhook
         if self.webhook:
             _dict['webhook'] = self.webhook.to_dict()
-        # set to None if error (nullable) is None
-        # and model_fields_set contains the field
-        if self.error is None and "error" in self.model_fields_set:
-            _dict['error'] = None
-
         return _dict
 
     @classmethod

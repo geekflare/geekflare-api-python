@@ -22,6 +22,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.discovered_url_dto import DiscoveredUrlDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DiscoveryDataDto(BaseModel):
     """
@@ -32,11 +33,23 @@ class DiscoveryDataDto(BaseModel):
     failed_count: Union[StrictFloat, StrictInt] = Field(description="URLs that could not be reached or returned a server error (`5xx`). A `4xx` such as `404` is not counted, so check each URL's `status` to find broken pages.", alias="failedCount")
     elapsed_seconds: Union[StrictFloat, StrictInt] = Field(alias="elapsedSeconds")
     partial: StrictBool
+    partial_reasons: Optional[List[StrictStr]] = Field(default=None, description="Why partial is true. max_pages: more pages were found than maxPages allows. timeout: the time budget ran out. sitemap_incomplete: the sitemap was only partly read (time, file count, URL count or nesting limit). error: the crawl failed part-way. Empty when partial is false.", alias="partialReasons")
     discovery_complete: Optional[StrictBool] = Field(default=True, description="Whether discovery finished naturally (queue drained) or was cut off by maxPages/timeout. Governs how much to trust estimatedCredits and count", alias="discoveryComplete")
     confidence: Optional[StrictStr] = Field(default='high', description="\"high\" once discoveryComplete is true; \"low\" while the count may still be a moving target")
     estimated_credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Estimated minimum credits a crawl of these URLs would cost. Counts only pages a crawl would scrape (status below 400) at the base per-page rate. Proxy surcharges are added at scrape time and are not included.", alias="estimatedCredits")
-    error: Optional[Any] = None
-    __properties: ClassVar[List[str]] = ["urls", "count", "failedCount", "elapsedSeconds", "partial", "discoveryComplete", "confidence", "estimatedCredits", "error"]
+    error: Optional[StrictStr] = None
+    __properties: ClassVar[List[str]] = ["urls", "count", "failedCount", "elapsedSeconds", "partial", "partialReasons", "discoveryComplete", "confidence", "estimatedCredits", "error"]
+
+    @field_validator('partial_reasons')
+    def partial_reasons_validate_enum(cls, value):
+        """Validates the enum"""
+        if value is None:
+            return value
+
+        for i in value:
+            if i not in set(['max_pages', 'timeout', 'sitemap_incomplete', 'error']):
+                raise ValueError("each list item must be one of ('max_pages', 'timeout', 'sitemap_incomplete', 'error')")
+        return value
 
     @field_validator('confidence')
     def confidence_validate_enum(cls, value):
@@ -49,7 +62,8 @@ class DiscoveryDataDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -61,8 +75,7 @@ class DiscoveryDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -91,14 +104,8 @@ class DiscoveryDataDto(BaseModel):
         _items = []
         if self.urls:
             for _item_urls in self.urls:
-                if _item_urls:
-                    _items.append(_item_urls.to_dict())
+                _items.append(_item_urls.to_dict() if _item_urls is not None else None)
             _dict['urls'] = _items
-        # set to None if error (nullable) is None
-        # and model_fields_set contains the field
-        if self.error is None and "error" in self.model_fields_set:
-            _dict['error'] = None
-
         return _dict
 
     @classmethod
@@ -116,6 +123,7 @@ class DiscoveryDataDto(BaseModel):
             "failedCount": obj.get("failedCount"),
             "elapsedSeconds": obj.get("elapsedSeconds"),
             "partial": obj.get("partial") if obj.get("partial") is not None else False,
+            "partialReasons": obj.get("partialReasons"),
             "discoveryComplete": obj.get("discoveryComplete") if obj.get("discoveryComplete") is not None else True,
             "confidence": obj.get("confidence") if obj.get("confidence") is not None else 'high',
             "estimatedCredits": obj.get("estimatedCredits"),

@@ -6,8 +6,8 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** | URL that responded with a redirect | 
-**status_code** | **object** |  | 
-**location** | **object** |  | [optional] 
+**status_code** | **float** | HTTP status code of the redirect response | 
+**location** | **str** | Location header of the redirect response | [optional] 
 
 ## Example
 

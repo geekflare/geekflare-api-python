@@ -54,6 +54,7 @@ from geekflare_api.models.crawl_trace_response_dto import CrawlTraceResponseDto
 from geekflare_api.models.crawl_trace_step_dto import CrawlTraceStepDto
 from geekflare_api.models.crawl_webhook_info_dto import CrawlWebhookInfoDto
 from geekflare_api.models.default_extraction_field_dto import DefaultExtractionFieldDto
+from geekflare_api.models.default_extraction_field_dto_value import DefaultExtractionFieldDtoValue
 from geekflare_api.models.detected_service_dto import DetectedServiceDto
 from geekflare_api.models.discovered_url_dto import DiscoveredUrlDto
 from geekflare_api.models.discovery_data_dto import DiscoveryDataDto

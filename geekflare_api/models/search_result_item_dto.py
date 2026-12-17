@@ -21,22 +21,24 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SearchResultItemDto(BaseModel):
     """
     SearchResultItemDto
     """ # noqa: E501
-    title: StrictStr = Field(description="Result title")
-    url: StrictStr = Field(description="Canonical URL")
-    snippet: StrictStr = Field(description="Clean snippet (ads/HTML removed)")
-    var_date: Optional[StrictStr] = Field(default=None, description="Published date (if available)", alias="date")
-    position: Union[StrictFloat, StrictInt] = Field(description="Rank position")
-    content: Optional[Dict[str, Any]] = Field(default=None, description="Scraped cleaned HTML content from the result URL")
-    thumbnail: Optional[Dict[str, Any]] = Field(default=None, description="Thumbnail image URL (if available)")
+    title: StrictStr = Field(description="Result title", json_schema_extra={"examples": ["Best Running Shoes of 2025"]})
+    url: StrictStr = Field(description="Canonical URL", json_schema_extra={"examples": ["https://example.com/running-shoes"]})
+    snippet: StrictStr = Field(description="Clean snippet (ads/HTML removed)", json_schema_extra={"examples": ["We tested over 100 pairs to find the best running shoes..."]})
+    var_date: Optional[StrictStr] = Field(default=None, description="Published date (if available)", alias="date", json_schema_extra={"examples": ["Dec 18, 2025"]})
+    position: Union[StrictFloat, StrictInt] = Field(description="Rank position", json_schema_extra={"examples": [1]})
+    content: Optional[Dict[str, Any]] = Field(default=None, description="Scraped cleaned HTML content from the result URL", json_schema_extra={"examples": ["Full article cleaned for LLM consumption..."]})
+    thumbnail: Optional[Dict[str, Any]] = Field(default=None, description="Thumbnail image URL (if available)", json_schema_extra={"examples": ["https://example.com/thumb.jpg"]})
     __properties: ClassVar[List[str]] = ["title", "url", "snippet", "date", "position", "content", "thumbnail"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class SearchResultItemDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -9,7 +9,7 @@ Name | Type | Description | Notes
 **depth** | **float** |  | 
 **discovered_via** | **str** | How this URL was first found: the seed, an HTML link, a sitemap entry or a link in a text/markdown file | [optional] 
 **status** | **str** |  | 
-**http_status_code** | **object** |  | [optional] 
+**http_status_code** | **float** |  | [optional] 
 
 ## Example
 

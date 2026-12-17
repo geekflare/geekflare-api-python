@@ -22,23 +22,24 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlStartRequestDto(BaseModel):
     """
     CrawlStartRequestDto
     """ # noqa: E501
-    url: StrictStr = Field(description="Where the crawl starts. Any public URL, or a sitemap URL to crawl every page in it.")
+    url: StrictStr = Field(description="Where the crawl starts. Any public URL, or a sitemap URL to crawl every page in it.", json_schema_extra={"examples": ["https://example.com"]})
     max_depth: Optional[Union[Annotated[float, Field(strict=True, ge=0)], Annotated[int, Field(strict=True, ge=0)]]] = Field(default=3, description="How many links away from the start URL to follow. The start URL is depth 0, so `0` crawls only that page.", alias="maxDepth")
     max_pages: Optional[Union[Annotated[float, Field(strict=True, ge=1)], Annotated[int, Field(strict=True, ge=1)]]] = Field(default=500, description="The most pages to crawl. Up to 500 for `POST /crawl/sync` and up to 10,000 for `POST /crawl`. Discovery stops once this many pages are found and the crawl is marked partial.", alias="maxPages")
     include_external: Optional[StrictBool] = Field(default=False, description="Follow links to other domains.", alias="includeExternal")
-    allow_patterns: Optional[List[StrictStr]] = Field(default=None, description="Only crawl URLs that match one of these patterns, for example `/docs/*`.", alias="allowPatterns")
-    deny_patterns: Optional[List[StrictStr]] = Field(default=None, description="Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.", alias="denyPatterns")
+    allow_patterns: Optional[List[StrictStr]] = Field(default=None, description="Only crawl URLs that match one of these patterns, for example `/docs/*`.", alias="allowPatterns", json_schema_extra={"examples": [["/docs/*"]]})
+    deny_patterns: Optional[List[StrictStr]] = Field(default=None, description="Skip URLs that match one of these patterns, for example `/tag/*` or `/login`.", alias="denyPatterns", json_schema_extra={"examples": [["/tag/*", "/login"]]})
     timeout: Optional[Union[StrictFloat, StrictInt]] = Field(default=99, description="Seconds to wait before returning the pages finished so far. The result is then marked `partial`.")
     webhook_url: Optional[StrictStr] = Field(default=None, description="HTTPS URL that receives job events. Only used by `POST /crawl`. See the [Webhooks guide](/guides/webhooks).", alias="webhookUrl")
-    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.")
-    block_ads: Optional[StrictBool] = Field(default=True, description="Whether to block ads", alias="blockAds")
-    render_js: Optional[StrictBool] = Field(default=True, description="Render pages in a headless browser. Set to `false` for static sites: it is faster and costs less per page.", alias="renderJS")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Country code (ISO alpha-2) to crawl through a proxy in, for example `us`. Pages that succeed through a proxy cost extra credits.", alias="proxyCountry")
+    device: Optional[StrictStr] = Field(default='desktop', description="Device type to emulate. Defaults to desktop.", json_schema_extra={"examples": ["desktop"]})
+    block_ads: Optional[StrictBool] = Field(default=True, description="Whether to block ads", alias="blockAds", json_schema_extra={"examples": [True]})
+    render_js: Optional[StrictBool] = Field(default=True, description="Render pages in a headless browser. Set to `false` for static sites: it is faster and costs less per page.", alias="renderJS", json_schema_extra={"examples": [True]})
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Country code (ISO alpha-2) to crawl through a proxy in, for example `us`. Pages that succeed through a proxy cost extra credits.", alias="proxyCountry", json_schema_extra={"examples": ["us"]})
     format: Optional[StrictStr] = Field(default='markdown', description="Output format of each page.")
     max_retries: Optional[Union[StrictFloat, StrictInt]] = Field(default=1, description="Retries per page before it is counted as failed", alias="maxRetries")
     proxy_mode: Optional[StrictStr] = Field(default='false', description="`auto` uses a proxy only for pages that block the crawler. `true` always uses one. `false` never does. Pages that succeed through a proxy cost extra credits.", alias="proxyMode")
@@ -98,7 +99,8 @@ class CrawlStartRequestDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -110,8 +112,7 @@ class CrawlStartRequestDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

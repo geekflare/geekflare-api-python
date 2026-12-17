@@ -29,6 +29,7 @@ from geekflare_api.models.search_serp_data_dto_people_also_ask_inner import Sear
 from geekflare_api.models.search_serp_data_dto_related_inner import SearchSerpDataDtoRelatedInner
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SearchSerpDataDto(BaseModel):
     """
@@ -47,7 +48,8 @@ class SearchSerpDataDto(BaseModel):
     __properties: ClassVar[List[str]] = ["general", "input", "navigation", "organic", "news", "images", "pagination", "related", "ai_overview", "people_also_ask"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -59,8 +61,7 @@ class SearchSerpDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -95,15 +96,13 @@ class SearchSerpDataDto(BaseModel):
         _items = []
         if self.navigation:
             for _item_navigation in self.navigation:
-                if _item_navigation:
-                    _items.append(_item_navigation.to_dict())
+                _items.append(_item_navigation.to_dict() if _item_navigation is not None else None)
             _dict['navigation'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in organic (list)
         _items = []
         if self.organic:
             for _item_organic in self.organic:
-                if _item_organic:
-                    _items.append(_item_organic.to_dict())
+                _items.append(_item_organic.to_dict() if _item_organic is not None else None)
             _dict['organic'] = _items
         # override the default output from pydantic by calling `to_dict()` of pagination
         if self.pagination:
@@ -112,8 +111,7 @@ class SearchSerpDataDto(BaseModel):
         _items = []
         if self.related:
             for _item_related in self.related:
-                if _item_related:
-                    _items.append(_item_related.to_dict())
+                _items.append(_item_related.to_dict() if _item_related is not None else None)
             _dict['related'] = _items
         # override the default output from pydantic by calling `to_dict()` of ai_overview
         if self.ai_overview:
@@ -122,8 +120,7 @@ class SearchSerpDataDto(BaseModel):
         _items = []
         if self.people_also_ask:
             for _item_people_also_ask in self.people_also_ask:
-                if _item_people_also_ask:
-                    _items.append(_item_people_also_ask.to_dict())
+                _items.append(_item_people_also_ask.to_dict() if _item_people_also_ask is not None else None)
             _dict['people_also_ask'] = _items
         return _dict
 

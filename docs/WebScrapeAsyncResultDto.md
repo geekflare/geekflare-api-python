@@ -7,9 +7,9 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** |  | 
 **status** | **str** |  | 
-**content_url** | **object** |  | [optional] 
-**duration_ms** | **object** |  | [optional] 
-**error** | **object** |  | [optional] 
+**content_url** | **str** | Temporary signed link to the JSON result of this URL ({ url, meta, data, aiResult, responseInfo }). Call GET /webscraping/async/{id} again for a fresh link. Null once the content has expired. | [optional] 
+**duration_ms** | **float** |  | [optional] 
+**error** | **str** |  | [optional] 
 **proxy_used** | **bool** | Whether a proxy was needed for this URL | [optional] 
 **credits** | **float** | Credits charged for this URL. Failed URLs are free. | [optional] 
 

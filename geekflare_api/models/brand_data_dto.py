@@ -31,12 +31,13 @@ from geekflare_api.models.brand_spacing_dto import BrandSpacingDto
 from geekflare_api.models.brand_typography_dto import BrandTypographyDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BrandDataDto(BaseModel):
     """
     BrandDataDto
     """ # noqa: E501
-    domain: StrictStr
+    domain: StrictStr = Field(json_schema_extra={"examples": ["stripe.com"]})
     name: Optional[StrictStr] = None
     tagline: Optional[StrictStr] = None
     description: Optional[StrictStr] = None
@@ -68,7 +69,8 @@ class BrandDataDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -80,8 +82,7 @@ class BrandDataDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -110,8 +111,7 @@ class BrandDataDto(BaseModel):
         _items = []
         if self.logos:
             for _item_logos in self.logos:
-                if _item_logos:
-                    _items.append(_item_logos.to_dict())
+                _items.append(_item_logos.to_dict() if _item_logos is not None else None)
             _dict['logos'] = _items
         # override the default output from pydantic by calling `to_dict()` of colors
         if self.colors:
@@ -120,8 +120,7 @@ class BrandDataDto(BaseModel):
         _items = []
         if self.fonts:
             for _item_fonts in self.fonts:
-                if _item_fonts:
-                    _items.append(_item_fonts.to_dict())
+                _items.append(_item_fonts.to_dict() if _item_fonts is not None else None)
             _dict['fonts'] = _items
         # override the default output from pydantic by calling `to_dict()` of font_sizes
         if self.font_sizes:
@@ -136,8 +135,7 @@ class BrandDataDto(BaseModel):
         _items = []
         if self.social_profiles:
             for _item_social_profiles in self.social_profiles:
-                if _item_social_profiles:
-                    _items.append(_item_social_profiles.to_dict())
+                _items.append(_item_social_profiles.to_dict() if _item_social_profiles is not None else None)
             _dict['socialProfiles'] = _items
         # override the default output from pydantic by calling `to_dict()` of links
         if self.links:

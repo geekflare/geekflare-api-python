@@ -18,10 +18,11 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing import Any, ClassVar, Dict, List, Union
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DiscoveryMetaDto(BaseModel):
     """
@@ -31,22 +32,20 @@ class DiscoveryMetaDto(BaseModel):
     max_depth: Union[StrictFloat, StrictInt] = Field(alias="maxDepth")
     max_pages: Union[StrictFloat, StrictInt] = Field(alias="maxPages")
     include_external: StrictBool = Field(alias="includeExternal")
+    sitemap: StrictStr
     test: TestMetaDto = Field(description="Test details object")
-    sitemap: Optional[StrictStr] = None
-    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "test", "sitemap"]
+    __properties: ClassVar[List[str]] = ["url", "maxDepth", "maxPages", "includeExternal", "sitemap", "test"]
 
     @field_validator('sitemap')
     def sitemap_validate_enum(cls, value):
         """Validates the enum"""
-        if value is None:
-            return value
-
         if value not in set(['include', 'skip', 'only']):
             raise ValueError("must be one of enum values ('include', 'skip', 'only')")
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +57,7 @@ class DiscoveryMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -103,8 +101,8 @@ class DiscoveryMetaDto(BaseModel):
             "maxDepth": obj.get("maxDepth"),
             "maxPages": obj.get("maxPages"),
             "includeExternal": obj.get("includeExternal"),
-            "test": TestMetaDto.from_dict(obj["test"]) if obj.get("test") is not None else None,
-            "sitemap": obj.get("sitemap")
+            "sitemap": obj.get("sitemap"),
+            "test": TestMetaDto.from_dict(obj["test"]) if obj.get("test") is not None else None
         })
         return _obj
 

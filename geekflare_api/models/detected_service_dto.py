@@ -17,24 +17,26 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DetectedServiceDto(BaseModel):
     """
     DetectedServiceDto
     """ # noqa: E501
-    name: Optional[Any] = None
-    product: Optional[Any] = None
-    version: Optional[Any] = None
-    extra_info: Optional[Any] = Field(default=None, alias="extraInfo")
-    os_type: Optional[Any] = Field(default=None, alias="osType")
+    name: Optional[StrictStr] = Field(default=None, description="Service name (e.g. \"ssh\", \"http\")", json_schema_extra={"examples": ["ssh"]})
+    product: Optional[StrictStr] = Field(default=None, description="Product name (e.g. \"OpenSSH\")", json_schema_extra={"examples": ["OpenSSH"]})
+    version: Optional[StrictStr] = Field(default=None, description="Product version string", json_schema_extra={"examples": ["8.9p1"]})
+    extra_info: Optional[StrictStr] = Field(default=None, description="Additional context nmap reports alongside the match", alias="extraInfo", json_schema_extra={"examples": ["Ubuntu Linux; protocol 2.0"]})
+    os_type: Optional[StrictStr] = Field(default=None, description="Inferred OS family, if determinable", alias="osType", json_schema_extra={"examples": ["Linux"]})
     __properties: ClassVar[List[str]] = ["name", "product", "version", "extraInfo", "osType"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -46,8 +48,7 @@ class DetectedServiceDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -72,31 +73,6 @@ class DetectedServiceDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if name (nullable) is None
-        # and model_fields_set contains the field
-        if self.name is None and "name" in self.model_fields_set:
-            _dict['name'] = None
-
-        # set to None if product (nullable) is None
-        # and model_fields_set contains the field
-        if self.product is None and "product" in self.model_fields_set:
-            _dict['product'] = None
-
-        # set to None if version (nullable) is None
-        # and model_fields_set contains the field
-        if self.version is None and "version" in self.model_fields_set:
-            _dict['version'] = None
-
-        # set to None if extra_info (nullable) is None
-        # and model_fields_set contains the field
-        if self.extra_info is None and "extra_info" in self.model_fields_set:
-            _dict['extraInfo'] = None
-
-        # set to None if os_type (nullable) is None
-        # and model_fields_set contains the field
-        if self.os_type is None and "os_type" in self.model_fields_set:
-            _dict['osType'] = None
-
         return _dict
 
     @classmethod

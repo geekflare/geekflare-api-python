@@ -5,8 +5,8 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**status_code** | **object** |  | 
-**initial_status_code** | **object** |  | 
+**status_code** | **float** | HTTP status code of the final response (the page whose content is returned) | 
+**initial_status_code** | **float** | HTTP status code of the first response for the submitted URL (e.g. 301). Equals statusCode when there was no redirect. | 
 **headers** | **object** | Response headers of the final URL (lowercase names) | 
 **final_url** | **str** | URL after all redirects | 
 **redirected** | **bool** | Whether the submitted URL redirected | 

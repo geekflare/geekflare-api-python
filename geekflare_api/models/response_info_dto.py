@@ -17,26 +17,28 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Union
 from geekflare_api.models.web_scrape_redirect_hop_dto import WebScrapeRedirectHopDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class ResponseInfoDto(BaseModel):
     """
     ResponseInfoDto
     """ # noqa: E501
-    status_code: Optional[Any] = Field(alias="statusCode")
-    initial_status_code: Optional[Any] = Field(alias="initialStatusCode")
-    headers: Dict[str, Any] = Field(description="Response headers of the final URL (lowercase names)")
-    final_url: StrictStr = Field(description="URL after all redirects", alias="finalUrl")
-    redirected: StrictBool = Field(description="Whether the submitted URL redirected")
+    status_code: Union[StrictFloat, StrictInt] = Field(description="HTTP status code of the final response (the page whose content is returned)", alias="statusCode", json_schema_extra={"examples": [200]})
+    initial_status_code: Union[StrictFloat, StrictInt] = Field(description="HTTP status code of the first response for the submitted URL (e.g. 301). Equals statusCode when there was no redirect.", alias="initialStatusCode", json_schema_extra={"examples": [301]})
+    headers: Dict[str, Any] = Field(description="Response headers of the final URL (lowercase names)", json_schema_extra={"examples": [{"content-type": "text/html; charset=utf-8"}]})
+    final_url: StrictStr = Field(description="URL after all redirects", alias="finalUrl", json_schema_extra={"examples": ["https://www.example.com/"]})
+    redirected: StrictBool = Field(description="Whether the submitted URL redirected", json_schema_extra={"examples": [True]})
     redirect_chain: List[WebScrapeRedirectHopDto] = Field(description="Redirecting hops in order, excluding the final response. Empty when there was no redirect.", alias="redirectChain")
     __properties: ClassVar[List[str]] = ["statusCode", "initialStatusCode", "headers", "finalUrl", "redirected", "redirectChain"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -48,8 +50,7 @@ class ResponseInfoDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -78,19 +79,8 @@ class ResponseInfoDto(BaseModel):
         _items = []
         if self.redirect_chain:
             for _item_redirect_chain in self.redirect_chain:
-                if _item_redirect_chain:
-                    _items.append(_item_redirect_chain.to_dict())
+                _items.append(_item_redirect_chain.to_dict() if _item_redirect_chain is not None else None)
             _dict['redirectChain'] = _items
-        # set to None if status_code (nullable) is None
-        # and model_fields_set contains the field
-        if self.status_code is None and "status_code" in self.model_fields_set:
-            _dict['statusCode'] = None
-
-        # set to None if initial_status_code (nullable) is None
-        # and model_fields_set contains the field
-        if self.initial_status_code is None and "initial_status_code" in self.model_fields_set:
-            _dict['initialStatusCode'] = None
-
         return _dict
 
     @classmethod

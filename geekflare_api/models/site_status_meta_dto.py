@@ -22,20 +22,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class SiteStatusMetaDto(BaseModel):
     """
     SiteStatusMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The target URL checked")
-    follow_redirect: StrictBool = Field(description="Whether redirects were followed", alias="followRedirect")
-    redirected_url: Optional[Dict[str, Any]] = Field(default=None, description="Final redirected URL (if applicable)", alias="redirectedURL")
-    proxy_country: StrictStr = Field(description="Proxy country used (if any)", alias="proxyCountry")
+    url: StrictStr = Field(description="The target URL checked", json_schema_extra={"examples": ["https://example.com"]})
+    follow_redirect: StrictBool = Field(description="Whether redirects were followed", alias="followRedirect", json_schema_extra={"examples": [True]})
+    redirected_url: Optional[Dict[str, Any]] = Field(default=None, description="Final redirected URL (if applicable)", alias="redirectedURL", json_schema_extra={"examples": ["https://www.example.com/home"]})
+    proxy_country: StrictStr = Field(description="Proxy country used (if any)", alias="proxyCountry", json_schema_extra={"examples": ["US"]})
     test: TestMetaDto = Field(description="Test details object")
     __properties: ClassVar[List[str]] = ["url", "followRedirect", "redirectedURL", "proxyCountry", "test"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class SiteStatusMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

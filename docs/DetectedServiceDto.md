@@ -5,11 +5,11 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**name** | **object** |  | [optional] 
-**product** | **object** |  | [optional] 
-**version** | **object** |  | [optional] 
-**extra_info** | **object** |  | [optional] 
-**os_type** | **object** |  | [optional] 
+**name** | **str** | Service name (e.g. \&quot;ssh\&quot;, \&quot;http\&quot;) | [optional] 
+**product** | **str** | Product name (e.g. \&quot;OpenSSH\&quot;) | [optional] 
+**version** | **str** | Product version string | [optional] 
+**extra_info** | **str** | Additional context nmap reports alongside the match | [optional] 
+**os_type** | **str** | Inferred OS family, if determinable | [optional] 
 
 ## Example
 

@@ -18,8 +18,8 @@ import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
 from geekflare_api.models.mixed_content_data_dto import MixedContentDataDto
-from pydantic import BaseModel, Field, StrictStr, model_validator
-from typing import Any, Union, List, Set, Optional, Dict
+from pydantic import StrictStr, Field
+from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 MIXEDCONTENTRESPONSEDTODATA_ONE_OF_SCHEMAS = ["List[str]", "MixedContentDataDto"]
@@ -29,7 +29,7 @@ class MixedContentResponseDtoData(BaseModel):
     Contains either an array of all resources (when no mixed content) or an object with insecure/secure arrays (when mixed content found)
     """
     # data type: List[str]
-    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="Simple array of all resources when no mixed content found")
+    oneof_schema_1_validator: Optional[List[StrictStr]] = Field(default=None, description="Simple array of all resources when no mixed content found", json_schema_extra={"examples": [["https://example.com/", "https://example.com/style.css", "https://example.com/script.js"]]})
     # data type: MixedContentDataDto
     oneof_schema_2_validator: Optional[MixedContentDataDto] = None
     actual_instance: Optional[Union[List[str], MixedContentDataDto]] = None
@@ -50,16 +50,6 @@ class MixedContentResponseDtoData(BaseModel):
             super().__init__(actual_instance=args[0])
         else:
             super().__init__(**kwargs)
-
-    @model_validator(mode='before')
-    @classmethod
-    def _coerce_plain_value(cls, data: Any) -> Any:
-        """Accept a plain value, a dict or one of the models, not only this wrapper."""
-        if isinstance(data, cls) or (isinstance(data, dict) and (not data or 'actual_instance' in data)):
-            return data
-        if isinstance(data, BaseModel):
-            return {'actual_instance': data}
-        return {'actual_instance': cls.from_json(json.dumps(data)).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):

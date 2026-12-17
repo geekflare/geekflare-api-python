@@ -21,13 +21,14 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DiscoveredUrlDto(BaseModel):
     """
     DiscoveredUrlDto
     """ # noqa: E501
     url: StrictStr
-    status: Optional[Any]
+    status: Union[StrictFloat, StrictInt]
     depth: Union[StrictFloat, StrictInt]
     source: Optional[StrictStr] = Field(default=None, description="How the URL was found: listed in a sitemap, found by following links, or both. \"sitemap\" alone marks a page nothing links to (an orphan page). The start URL counts as \"link\".")
     __properties: ClassVar[List[str]] = ["url", "status", "depth", "source"]
@@ -43,7 +44,8 @@ class DiscoveredUrlDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class DiscoveredUrlDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -81,11 +82,6 @@ class DiscoveredUrlDto(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # set to None if status (nullable) is None
-        # and model_fields_set contains the field
-        if self.status is None and "status" in self.model_fields_set:
-            _dict['status'] = None
-
         return _dict
 
     @classmethod

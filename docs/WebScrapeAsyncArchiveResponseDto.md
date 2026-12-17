@@ -7,11 +7,11 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **id** | **str** |  | 
 **status** | **str** |  | 
-**download_url** | **object** |  | [optional] 
+**download_url** | **str** | Temporary link to the ZIP. Present when status is ready. | [optional] 
 **link_expires_at** | **datetime** | When downloadUrl stops working. Call the endpoint again for a fresh link. | [optional] 
 **available_until** | **datetime** | When the ZIP is deleted: the end of the retention period. After it the endpoint answers 410. | [optional] 
-**size_bytes** | **object** |  | [optional] 
-**error** | **object** |  | [optional] 
+**size_bytes** | **float** |  | [optional] 
+**error** | **str** | Why the build failed. Call with retry&#x3D;true to try again. | [optional] 
 
 ## Example
 

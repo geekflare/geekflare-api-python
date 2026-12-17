@@ -17,8 +17,8 @@ import json
 import pprint
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, ValidationError, field_validator
 from typing import Any, List, Optional
-from pydantic import BaseModel, Field, StrictStr, model_validator
-from typing import Any, Union, List, Set, Optional, Dict
+from pydantic import StrictStr, Field
+from typing import Union, List, Set, Optional, Dict
 from typing_extensions import Literal, Self
 
 WEBSCRAPEDTOPROXYMODE_ONE_OF_SCHEMAS = ["bool", "str"]
@@ -28,9 +28,9 @@ class WebScrapeDtoProxyMode(BaseModel):
     Controls when a proxy is used. `auto` (default) tries without a proxy first and retries through one if the site blocks the request, `true` always uses a proxy, `false` never uses one. `proxyMode` is optional — to route through a proxy in a specific country, you can set `proxyCountry` on its own.
     """
     # data type: bool
-    oneof_schema_1_validator: Optional[StrictBool] = None
+    oneof_schema_1_validator: Optional[StrictBool] = Field(default=None, json_schema_extra={"examples": [True]})
     # data type: str
-    oneof_schema_2_validator: Optional[StrictStr] = None
+    oneof_schema_2_validator: Optional[StrictStr] = Field(default=None, json_schema_extra={"examples": ["auto"]})
     actual_instance: Optional[Union[bool, str]] = None
     one_of_schemas: Set[str] = { "bool", "str" }
 
@@ -49,16 +49,6 @@ class WebScrapeDtoProxyMode(BaseModel):
             super().__init__(actual_instance=args[0])
         else:
             super().__init__(**kwargs)
-
-    @model_validator(mode='before')
-    @classmethod
-    def _coerce_plain_value(cls, data: Any) -> Any:
-        """Accept a plain value, a dict or one of the models, not only this wrapper."""
-        if isinstance(data, cls) or (isinstance(data, dict) and (not data or 'actual_instance' in data)):
-            return data
-        if isinstance(data, BaseModel):
-            return {'actual_instance': data}
-        return {'actual_instance': cls.from_json(json.dumps(data)).actual_instance}
 
     @field_validator('actual_instance')
     def actual_instance_must_validate_oneof(cls, v):

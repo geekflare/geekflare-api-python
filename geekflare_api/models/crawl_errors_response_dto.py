@@ -24,6 +24,7 @@ from geekflare_api.models.crawl_error_summary_dto import CrawlErrorSummaryDto
 from geekflare_api.models.crawl_pagination_dto import CrawlPaginationDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class CrawlErrorsResponseDto(BaseModel):
     """
@@ -31,7 +32,7 @@ class CrawlErrorsResponseDto(BaseModel):
     """ # noqa: E501
     id: StrictStr
     status: StrictStr
-    crawl_error: Optional[Any] = Field(default=None, alias="crawlError")
+    crawl_error: Optional[StrictStr] = Field(default=None, description="Crawl-level error, for example credits exhausted or no pages discovered", alias="crawlError")
     total_failed: Union[StrictFloat, StrictInt] = Field(alias="totalFailed")
     summary: List[CrawlErrorSummaryDto]
     errors: List[CrawlErrorDto]
@@ -46,7 +47,8 @@ class CrawlErrorsResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -58,8 +60,7 @@ class CrawlErrorsResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -88,24 +89,17 @@ class CrawlErrorsResponseDto(BaseModel):
         _items = []
         if self.summary:
             for _item_summary in self.summary:
-                if _item_summary:
-                    _items.append(_item_summary.to_dict())
+                _items.append(_item_summary.to_dict() if _item_summary is not None else None)
             _dict['summary'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in errors (list)
         _items = []
         if self.errors:
             for _item_errors in self.errors:
-                if _item_errors:
-                    _items.append(_item_errors.to_dict())
+                _items.append(_item_errors.to_dict() if _item_errors is not None else None)
             _dict['errors'] = _items
         # override the default output from pydantic by calling `to_dict()` of pagination
         if self.pagination:
             _dict['pagination'] = self.pagination.to_dict()
-        # set to None if crawl_error (nullable) is None
-        # and model_fields_set contains the field
-        if self.crawl_error is None and "crawl_error" in self.model_fields_set:
-            _dict['crawlError'] = None
-
         return _dict
 
     @classmethod

@@ -21,15 +21,16 @@ from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, Stri
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class OpenPortDto(BaseModel):
     """
     OpenPortDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The URL, hostname, IPv4, or IPv6 address to be checked")
-    top_ports: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Scan only the top N ports (optional)", alias="topPorts")
-    port_ranges: Optional[StrictStr] = Field(default=None, description="Custom port ranges to scan, e.g., \"80,443,1000-1010\"", alias="portRanges")
-    detect_services: Optional[StrictBool] = Field(default=False, description="When true, also runs service/version detection (nmap -sV) on the ports found open. Slower than the base scan since it probes each open port individually — best-effort: if it fails, the port list is still returned without service info.", alias="detectServices")
+    url: StrictStr = Field(description="The URL, hostname, IPv4, or IPv6 address to be checked", json_schema_extra={"examples": ["https://example.com"]})
+    top_ports: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Scan only the top N ports (optional)", alias="topPorts", json_schema_extra={"examples": [100]})
+    port_ranges: Optional[StrictStr] = Field(default=None, description="Custom port ranges to scan, e.g., \"80,443,1000-1010\"", alias="portRanges", json_schema_extra={"examples": ["80,443,1000-1010"]})
+    detect_services: Optional[StrictBool] = Field(default=False, description="When true, also runs service/version detection (nmap -sV) on the ports found open. Slower than the base scan since it probes each open port individually — best-effort: if it fails, the port list is still returned without service info.", alias="detectServices", json_schema_extra={"examples": [False]})
     __properties: ClassVar[List[str]] = ["url", "topPorts", "portRanges", "detectServices"]
 
     @field_validator('top_ports')
@@ -43,7 +44,8 @@ class OpenPortDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -55,8 +57,7 @@ class OpenPortDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

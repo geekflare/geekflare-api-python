@@ -6,7 +6,7 @@
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **title** | **str** | Title/key of the extracted field | 
-**value** | **object** |  | 
+**value** | [**DefaultExtractionFieldDtoValue**](DefaultExtractionFieldDtoValue.md) |  | 
 **name** | **str** | Field name in the extracted JSON | 
 **selector** | **str** | Selector or XPath to extract value | 
 **type** | **str** | Type of data to extract | 

@@ -5,9 +5,9 @@
 
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
-**negotiated_cipher** | **object** |  | 
-**ephemeral_key_type** | **object** |  | 
-**ephemeral_key_size** | **object** |  | 
+**negotiated_cipher** | **str** | Cipher suite negotiated on the primary handshake | 
+**ephemeral_key_type** | **str** | Ephemeral key exchange type (e.g. ECDH, DH), null if the cipher does not provide forward secrecy | 
+**ephemeral_key_size** | **float** | Ephemeral key size in bits | 
 
 ## Example
 

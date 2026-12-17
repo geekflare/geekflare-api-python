@@ -22,20 +22,22 @@ from typing import Any, ClassVar, Dict, List, Optional
 from geekflare_api.models.test_meta_dto import TestMetaDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class MtrMetaDto(BaseModel):
     """
     MtrMetaDto
     """ # noqa: E501
-    url: StrictStr = Field(description="The tested URL or IP address")
-    proxy_country: Optional[StrictStr] = Field(default=None, description="Country used for proxy", alias="proxyCountry")
-    follow_redirect: Optional[StrictBool] = Field(default=None, description="Indicates if redirects should be followed", alias="followRedirect")
-    redirected_url: StrictStr = Field(description="Final URL after redirection (if any)", alias="redirectedURL")
+    url: StrictStr = Field(description="The tested URL or IP address", json_schema_extra={"examples": ["example.com"]})
+    proxy_country: Optional[StrictStr] = Field(default=None, description="Country used for proxy", alias="proxyCountry", json_schema_extra={"examples": ["United States"]})
+    follow_redirect: Optional[StrictBool] = Field(default=None, description="Indicates if redirects should be followed", alias="followRedirect", json_schema_extra={"examples": [True]})
+    redirected_url: StrictStr = Field(description="Final URL after redirection (if any)", alias="redirectedURL", json_schema_extra={"examples": ["https://example.com/"]})
     test: TestMetaDto = Field(description="Metadata about the test execution")
     __properties: ClassVar[List[str]] = ["url", "proxyCountry", "followRedirect", "redirectedURL", "test"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -47,8 +49,7 @@ class MtrMetaDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:

@@ -23,6 +23,7 @@ from typing import Any, ClassVar, Dict, List, Optional, Union
 from geekflare_api.models.discovered_url_dto import DiscoveredUrlDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class DiscoveryJobResponseDto(BaseModel):
     """
@@ -35,7 +36,7 @@ class DiscoveryJobResponseDto(BaseModel):
     partial: Optional[StrictBool] = None
     urls: Optional[List[DiscoveredUrlDto]] = None
     estimated_credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Estimated minimum credits a crawl of the discovered URLs would cost. Present once the job is completed. Proxy surcharges are not included.", alias="estimatedCredits")
-    error: Optional[Any] = None
+    error: Optional[StrictStr] = None
     credits: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Credits charged for this discovery job")
     started_at: Optional[datetime] = Field(default=None, alias="startedAt")
     completed_at: Optional[datetime] = Field(default=None, alias="completedAt")
@@ -50,7 +51,8 @@ class DiscoveryJobResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -62,8 +64,7 @@ class DiscoveryJobResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -92,14 +93,8 @@ class DiscoveryJobResponseDto(BaseModel):
         _items = []
         if self.urls:
             for _item_urls in self.urls:
-                if _item_urls:
-                    _items.append(_item_urls.to_dict())
+                _items.append(_item_urls.to_dict() if _item_urls is not None else None)
             _dict['urls'] = _items
-        # set to None if error (nullable) is None
-        # and model_fields_set contains the field
-        if self.error is None and "error" in self.model_fields_set:
-            _dict['error'] = None
-
         return _dict
 
     @classmethod

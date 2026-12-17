@@ -7,13 +7,13 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **url** | **str** |  | 
 **depth** | **float** |  | 
-**error_type** | **object** |  | 
-**error_message** | **object** |  | 
-**http_status_code** | **object** |  | [optional] 
+**error_type** | **str** |  | 
+**error_message** | **str** |  | 
+**http_status_code** | **float** |  | [optional] 
 **retry_count** | **float** |  | 
 **proxy_used** | **bool** |  | 
-**duration_ms** | **object** |  | [optional] 
-**failed_at** | **object** |  | [optional] 
+**duration_ms** | **float** |  | [optional] 
+**failed_at** | **datetime** |  | [optional] 
 
 ## Example
 

@@ -17,38 +17,40 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Union
 from geekflare_api.models.tls_certificate_chain_dto import TlsCertificateChainDto
 from geekflare_api.models.tls_certificate_issuer_dto import TlsCertificateIssuerDto
 from geekflare_api.models.tls_forward_secrecy_dto import TlsForwardSecrecyDto
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class TlsCertificateDto(BaseModel):
     """
     TlsCertificateDto
     """ # noqa: E501
-    common_name: StrictStr = Field(description="Common name (CN) on the certificate", alias="commonName")
-    subject_alt_name: StrictStr = Field(description="Subject Alternative Names (SAN)", alias="subjectAltName")
+    common_name: StrictStr = Field(description="Common name (CN) on the certificate", alias="commonName", json_schema_extra={"examples": ["sni.cloudflaressl.com"]})
+    subject_alt_name: StrictStr = Field(description="Subject Alternative Names (SAN)", alias="subjectAltName", json_schema_extra={"examples": ["DNS:*.example.com, DNS:sni.cloudflaressl.com, DNS:example.com"]})
     issuer: TlsCertificateIssuerDto = Field(description="Issuer details")
-    expiry: StrictStr = Field(description="Certificate expiry date")
+    expiry: StrictStr = Field(description="Certificate expiry date", json_schema_extra={"examples": ["Jun  6 23:59:59 2023 GMT"]})
     valid_from: StrictStr = Field(description="Certificate valid-from date", alias="validFrom")
     is_expired: StrictBool = Field(description="Whether the certificate has expired", alias="isExpired")
     is_not_yet_valid: StrictBool = Field(description="Whether the certificate is not yet valid", alias="isNotYetValid")
     hostname_matches: StrictBool = Field(description="Whether the requested hostname matches the certificate (CN/SAN)", alias="hostnameMatches")
     self_signed: StrictBool = Field(description="Whether the leaf certificate is self-signed", alias="selfSigned")
-    key_bits: Optional[Any] = Field(alias="keyBits")
-    weak_key: Optional[Any] = Field(alias="weakKey")
-    weak_signature_algorithm: Optional[Any] = Field(alias="weakSignatureAlgorithm")
+    key_bits: Union[StrictFloat, StrictInt] = Field(description="Public key size in bits, null if not an RSA key", alias="keyBits")
+    weak_key: StrictBool = Field(description="Whether the key size is considered weak (RSA < 2048 bits), null if not applicable", alias="weakKey")
+    weak_signature_algorithm: StrictBool = Field(description="Whether the certificate uses a weak signature algorithm (SHA-1/MD5); heuristic OID scan, null if undeterminable", alias="weakSignatureAlgorithm")
     chain: TlsCertificateChainDto = Field(description="Certificate chain analysis")
     forward_secrecy: TlsForwardSecrecyDto = Field(description="Forward secrecy signal from the negotiated handshake", alias="forwardSecrecy")
     trusted: StrictBool = Field(description="Whether the chain validates against Node/OpenSSL's built-in trust store")
-    authorization_error: Optional[Any] = Field(alias="authorizationError")
+    authorization_error: StrictStr = Field(description="Node TLS authorization error code/message if not trusted, null otherwise", alias="authorizationError")
     __properties: ClassVar[List[str]] = ["commonName", "subjectAltName", "issuer", "expiry", "validFrom", "isExpired", "isNotYetValid", "hostnameMatches", "selfSigned", "keyBits", "weakKey", "weakSignatureAlgorithm", "chain", "forwardSecrecy", "trusted", "authorizationError"]
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -60,8 +62,7 @@ class TlsCertificateDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
@@ -95,26 +96,6 @@ class TlsCertificateDto(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of forward_secrecy
         if self.forward_secrecy:
             _dict['forwardSecrecy'] = self.forward_secrecy.to_dict()
-        # set to None if key_bits (nullable) is None
-        # and model_fields_set contains the field
-        if self.key_bits is None and "key_bits" in self.model_fields_set:
-            _dict['keyBits'] = None
-
-        # set to None if weak_key (nullable) is None
-        # and model_fields_set contains the field
-        if self.weak_key is None and "weak_key" in self.model_fields_set:
-            _dict['weakKey'] = None
-
-        # set to None if weak_signature_algorithm (nullable) is None
-        # and model_fields_set contains the field
-        if self.weak_signature_algorithm is None and "weak_signature_algorithm" in self.model_fields_set:
-            _dict['weakSignatureAlgorithm'] = None
-
-        # set to None if authorization_error (nullable) is None
-        # and model_fields_set contains the field
-        if self.authorization_error is None and "authorization_error" in self.model_fields_set:
-            _dict['authorizationError'] = None
-
         return _dict
 
     @classmethod

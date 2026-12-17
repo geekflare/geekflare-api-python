@@ -21,16 +21,17 @@ from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, Stric
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
+from pydantic_core import to_jsonable_python
 
 class BaseErrorResponseDto(BaseModel):
     """
     BaseErrorResponseDto
     """ # noqa: E501
-    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds")
-    api_status: StrictStr = Field(description="API status message", alias="apiStatus")
-    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode")
-    message: StrictStr = Field(description="Error message")
-    details: Optional[StrictStr] = Field(default=None, description="Detailed error information")
+    timestamp: Union[StrictFloat, StrictInt] = Field(description="Timestamp of the request in milliseconds", json_schema_extra={"examples": [1778737930991]})
+    api_status: StrictStr = Field(description="API status message", alias="apiStatus", json_schema_extra={"examples": ["success"]})
+    api_code: Union[StrictFloat, StrictInt] = Field(description="API status code", alias="apiCode", json_schema_extra={"examples": [200]})
+    message: StrictStr = Field(description="Error message", json_schema_extra={"examples": ["Invalid URL provided"]})
+    details: Optional[StrictStr] = Field(default=None, description="Detailed error information", json_schema_extra={"examples": ["The URL must be a valid HTTP or HTTPS URL"]})
     __properties: ClassVar[List[str]] = ["timestamp", "apiStatus", "apiCode", "message", "details"]
 
     @field_validator('api_status')
@@ -41,7 +42,8 @@ class BaseErrorResponseDto(BaseModel):
         return value
 
     model_config = ConfigDict(
-        populate_by_name=True,
+        validate_by_name=True,
+        validate_by_alias=True,
         validate_assignment=True,
         protected_namespaces=(),
     )
@@ -53,8 +55,7 @@ class BaseErrorResponseDto(BaseModel):
 
     def to_json(self) -> str:
         """Returns the JSON representation of the model using alias"""
-        # TODO: pydantic v2: use .model_dump_json(by_alias=True, exclude_unset=True) instead
-        return json.dumps(self.to_dict())
+        return json.dumps(to_jsonable_python(self.to_dict()))
 
     @classmethod
     def from_json(cls, json_str: str) -> Optional[Self]:
